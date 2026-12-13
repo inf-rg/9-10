@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Geheim ist geheim? – Lernkarten Kryptographie</title>
+<link href="assets/css/fonts.css" rel="stylesheet">
+<link href="assets/css/karte.css" rel="stylesheet">
+<style>
+#main{bottom:0}
+.start{position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;gap:0}
+.left{background:var(--deep);color:#fff;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.left h2{color:#fff;font-size:27px}
+.left p{color:#d6e4f2;font-weight:600}
+.left .lf{background:#0d2846;border-radius:12px;padding:12px 14px;font-weight:800;font-size:17px;color:var(--acc)}
+.left .btn{width:100%;min-height:46px}
+.left .nm{font-weight:800;color:#fff}
+.left .foot{margin-top:auto;font-size:12.5px;color:#9fb8d1;font-weight:700}
+.left .foot a{color:#cfe2f3}
+.right{padding:18px 22px;overflow:auto}
+.right h3{margin:0 0 10px}
+.extra{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.extra a{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:var(--soft);color:var(--deep);text-decoration:none;font-weight:900;font-size:14px;border:2px solid var(--line)}
+.extra img{width:30px;height:30px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">UV 9.4</span>
+    <h1>Geheim ist geheim? Sichere Kommunikation mit Kryptographie</h1>
+  </header>
+  <nav id="menu" aria-label="Menü"></nav>
+  <main id="main">
+    <div class="start">
+      <div class="left">
+        <h2>Willkommen!</h2>
+        <p>In den nächsten drei Wochen entwickelst du Geheimschriften, knackst sie wie ein Angreifer und überträgst das auf Messenger und Passwörter.</p>
+        <div class="lf">Wann ist eine geheime Nachricht wirklich geheim – damals und heute?</div>
+        <div id="wer"></div>
+        <a class="btn or" id="weiter" href="karten/karte.html?n=1" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Los geht's →</a>
+        <button class="btn" id="laden">Lernstand laden</button>
+        <div class="foot">Dein Lernstand bleibt nur auf diesem Gerät. Sichere ihn am Ende jeder Stunde über ☰ → »Lernstand speichern«. <a href="datenschutz.html">Datenschutz</a> · <a href="lehrkraft.html">Für Lehrkräfte</a><br>CC BY-NC-SA 4.0 · Rhein-Gymnasium Köln</div>
+      </div>
+      <div class="right">
+        <h3>Deine Lernkarten – eine für jede Stunde</h3>
+        <div class="tiles" id="tiles"></div>
+        <div class="extra">
+          <a href="karten/conceptmap.html"><img src="assets/srl/ziel.svg" alt="">Meine Concept Map</a>
+          <a href="karten/strategiekarte.html"><img src="assets/srl/strategie.svg" alt="">Meine Strategiekarte</a>
+          <a href="karten/lernplan.html"><img src="assets/srl/ueberpruefen.svg" alt="">Lernplan</a>
+          <a href="karten/abschluss.html"><img src="assets/srl/reagieren.svg" alt="">Abschluss der Reihe</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+<script src="assets/js/basis.js"></script>
+<script src="assets/js/daten.js"></script>
+<script>
+(function(){
+  var L = KR.laden(), naechste = null, html = '';
+  DATEN.KARTEN.forEach(function(k){
+    var st = KR.status(k.n);
+    if (!naechste && st !== 'done') naechste = k.n;
+    html += '<a class="tile" data-n="' + k.n + '" href="karten/karte.html?n=' + k.n + '"><div class="hd"><span class="n ' + st + '">' + (st === 'done' ? '✔' : k.n) + '</span><span class="sub">Stunde ' + k.n + '</span></div><div class="tt">' + KR.esc(k.titel) + '</div><div class="sub">' + KR.esc(k.kurz) + '</div></a>';
+  });
+  document.getElementById('tiles').innerHTML = html;
+  if (naechste){
+    var t = document.querySelector('.tile[data-n="' + naechste + '"]'); if (t) t.classList.add('next');
+    var w = document.getElementById('weiter'); w.href = 'karten/karte.html?n=' + naechste;
+    if (L.karten[1]) w.textContent = 'Weiter mit Stunde ' + naechste + ' →';
+  } else { var w2 = document.getElementById('weiter'); w2.href = 'karten/abschluss.html'; w2.textContent = 'Zum Abschluss der Reihe →'; }
+  document.getElementById('wer').innerHTML = L.name ? '<span class="nm">Hallo ' + KR.esc(L.name) + '!</span>' : '';
+  document.getElementById('laden').onclick = function(){ KR.importieren(); };
+  KR.menu('start');
+})();
+</script>
+</body>
+</html>

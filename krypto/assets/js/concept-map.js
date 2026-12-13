@@ -1,0 +1,185 @@
+/* Concept Map der Reihe: eine gemeinsame Karte über alle Stunden, in jeder Stunde ergänzt.
+   Begriffe aus der Ablage antippen, ziehen, verbinden (Verbindungswort aus der Liste oder eigenes), löschen.
+   Daten: Lernstand.conceptmap = { knoten:[{id,text,x,y,art,karte}], kanten:[{id,a,b,wort,karte}] }.
+   Lizenz: CC BY-NC-SA 4.0, Carsten Reinhardt, Rhein-Gymnasium Köln. */
+var CM = (function(){
+  'use strict';
+  var esc = KR.esc, h = KR.h, $ = KR.$, $all = KR.$all;
+
+  function daten(){ var L = KR.laden(); if (!L.conceptmap) L.conceptmap = {knoten:[], kanten:[]}; return L.conceptmap; }
+  function nid(){ return 'k' + Date.now().toString(36) + Math.floor(Math.random() * 1000); }
+  function finde(D, text){ for (var i = 0; i < D.knoten.length; i++) if (D.knoten[i].art !== 'frage' && D.knoten[i].text === text) return D.knoten[i]; return null; }
+  function grad(D, id){ return D.kanten.filter(function(k){ return k.a === id || k.b === id; }).length; }
+
+  /* Stand einer Stunde: wie viele neue Begriffe liegen in der Map und sind verbunden? */
+  function stand(n, neu){
+    var D = daten(), ok = 0;
+    neu.forEach(function(t){ var k = finde(D, t); if (k && grad(D, k.id) > 0) ok++; });
+    return { ok:ok, gesamt:neu.length };
+  }
+
+  function mount(root, cfg){
+    var D = daten();
+    var W = 774, H = 648;
+    if (cfg.zentrum && !finde(D, cfg.zentrum)) D.knoten.push({id:nid(), text:cfg.zentrum, x:W / 2, y:H / 2, art:'zentrum', karte:cfg.karte});
+    var modus = null, wahl = null, erster = null;
+
+    var wrap = h('div', {class:'cm'});
+    wrap.innerHTML = '<div class="cm-area"><svg></svg><div class="cm-hint"></div><div class="cm-status"></div></div>' +
+      '<div class="cm-side"><div class="hd">Begriffe</div><div class="list"></div>' +
+      '<div class="cm-tools"><button class="btn" data-t="verb">↔ Verbinden</button><button class="btn" data-t="del">Löschen</button><button class="btn ghost" data-t="eigen">+ Eigener Begriff</button><button class="btn ghost" data-t="frage">+ Offene Frage</button></div></div>';
+    root.appendChild(wrap);
+    var area = $('.cm-area', wrap), svg = $('svg', area), list = $('.list', wrap);
+    $('.cm-hint', area).textContent = cfg.frage || 'Ordne die Begriffe und verbinde sie.';
+
+    function speichern(){ KR.speichern(); }
+    function breite(t){ return String(t).length * 8.5 + 30; }
+    function freiePos(text){
+      var bw = breite(text);
+      for (var ring = 1; ring < 9; ring++){
+        var schritte = 6 + ring * 4;
+        for (var a = 0; a < schritte; a++){
+          var w = a / schritte * 2 * Math.PI + ring * .7;
+          var x = W / 2 + Math.cos(w) * ring * 105, y = H / 2 + Math.sin(w) * ring * 75;
+          if (x - bw / 2 < 8 || x + bw / 2 > W - 8 || y < 50 || y > H - 50) continue;
+          var frei = D.knoten.every(function(k){ return Math.abs(k.x - x) > (bw + breite(k.text)) / 2 + 14 || Math.abs(k.y - y) > 62; });
+          if (frei) return {x:x, y:y};
+        }
+      }
+      return {x:W / 2 + (Math.random() - .5) * 400, y:H / 2 + (Math.random() - .5) * 400};
+    }
+    function neuerKnoten(text, art){
+      var p = freiePos(text), k = {id:nid(), text:text, x:p.x, y:p.y, art:art, karte:cfg.karte};
+      D.knoten.push(k); speichern(); zeichnen(); seite();
+    }
+
+    function seite(){
+      var html = '';
+      if (cfg.neu && cfg.neu.length){
+        html += '<div class="small" style="margin:2px 0">Neu in dieser Stunde</div>';
+        cfg.neu.forEach(function(t){ html += '<button class="item neu' + (finde(D, t) ? ' used' : '') + '" data-t="' + esc(t) + '">' + esc(t) + (finde(D, t) ? ' ✔' : '') + '</button>'; });
+      }
+      var frueher = (cfg.begriffe || []).filter(function(b){ return !cfg.neu || cfg.neu.indexOf(b.text) < 0; });
+      if (frueher.length){
+        html += '<div class="small" style="margin:8px 0 2px">Begriffe aus früheren Stunden</div>';
+        frueher.forEach(function(b){ html += '<button class="item' + (finde(D, b.text) ? ' used' : '') + '" data-t="' + esc(b.text) + '">' + esc(b.text) + '</button>'; });
+      }
+      list.innerHTML = html;
+    }
+    list.onclick = function(e){
+      var x = e.target.closest('button'); if (!x) return;
+      var t = x.getAttribute('data-t'), k = finde(D, t);
+      if (k){ wahl = k.id; zeichnen(); return; }
+      neuerKnoten(t, 'begriff');
+    };
+
+    $('.cm-tools', wrap).onclick = function(e){
+      var x = e.target.closest('button'); if (!x) return; var t = x.getAttribute('data-t');
+      if (t === 'verb'){ modus = modus === 'verb' ? null : 'verb'; erster = null; werkzeuge(); zeichnen(); }
+      if (t === 'del') loeschen();
+      if (t === 'eigen') eingabe('Eigener Begriff', 'z. B. Passwort, Messenger, Enigma …', function(v){ neuerKnoten(v, 'eigen'); });
+      if (t === 'frage') eingabe('Offene Frage', 'Was möchtest du noch herausfinden?', function(v){ neuerKnoten(v, 'frage'); });
+    };
+    function werkzeuge(){
+      $('[data-t=verb]', wrap).classList.toggle('on', modus === 'verb');
+      $('.cm-hint', area).textContent = modus === 'verb' ? (erster ? 'Tippe jetzt den zweiten Begriff an.' : 'Verbinden: Tippe den ersten Begriff an.') : (cfg.frage || '');
+    }
+    function loeschen(){
+      if (!wahl) { alert('Tippe zuerst einen Begriff an, den du löschen willst.'); return; }
+      var k = D.knoten.filter(function(x){ return x.id === wahl; })[0];
+      if (!k) return;
+      if (k.art === 'zentrum'){ alert('Der Begriff in der Mitte bleibt.'); return; }
+      D.knoten = D.knoten.filter(function(x){ return x.id !== wahl; });
+      D.kanten = D.kanten.filter(function(x){ return x.a !== wahl && x.b !== wahl; });
+      wahl = null; speichern(); zeichnen(); seite();
+    }
+    function eingabe(titel, ph, fertig){
+      var d = KR.dialog('<h2>' + esc(titel) + '</h2><div class="row"><input type="text" id="cmin" placeholder="' + esc(ph) + '" style="flex:1" maxlength="60"><button class="btn or" id="cmok">Hinzufügen</button></div>');
+      var i = $('#cmin', d.el); i.focus();
+      function ok(){ var v = i.value.trim(); if (v){ d.zu(); fertig(v); } }
+      $('#cmok', d.el).onclick = ok; i.onkeydown = function(e){ if (e.key === 'Enter') ok(); };
+    }
+    function wortWahl(a, b, alt){
+      var ka = knoten(a), kb = knoten(b);
+      var d = KR.dialog('<h2>Verbindung</h2><p class="lead"><b>' + esc(ka.text) + '</b> … <b>' + esc(kb.text) + '</b></p><p class="small">Wähle ein Verbindungswort oder schreibe ein eigenes. Die Verbindung liest man in Pfeilrichtung.</p>' +
+        '<div class="chips" id="ww">' + DATEN.WOERTER.map(function(w){ return '<button class="chip' + (alt && alt.wort === w ? ' on' : '') + '">' + esc(w) + '</button>'; }).join('') + '</div>' +
+        '<div class="row" style="margin-top:10px"><input type="text" id="wwe" placeholder="eigenes Verbindungswort" style="flex:1" maxlength="40"><button class="btn or" id="wwok">Übernehmen</button></div>' +
+        (alt ? '<div class="row" style="margin-top:12px"><button class="btn ghost" id="wwdreh">Richtung umdrehen</button><button class="btn ghost" id="wwdel" style="color:var(--red)">Verbindung löschen</button></div>' : ''));
+      function setze(w){
+        if (alt){ alt.wort = w; }
+        else D.kanten.push({id:nid(), a:a, b:b, wort:w, karte:cfg.karte});
+        d.zu(); speichern(); zeichnen(); seite();
+      }
+      $('#ww', d.el).onclick = function(e){ var x = e.target.closest('button'); if (x) setze(x.textContent); };
+      var e2 = $('#wwe', d.el); if (alt && DATEN.WOERTER.indexOf(alt.wort) < 0) e2.value = alt.wort;
+      $('#wwok', d.el).onclick = function(){ var v = e2.value.trim(); if (v) setze(v); };
+      if (alt){
+        $('#wwdel', d.el).onclick = function(){ D.kanten = D.kanten.filter(function(k){ return k !== alt; }); d.zu(); speichern(); zeichnen(); seite(); };
+        $('#wwdreh', d.el).onclick = function(){ var t = alt.a; alt.a = alt.b; alt.b = t; d.zu(); speichern(); zeichnen(); };
+      }
+    }
+    function knoten(id){ for (var i = 0; i < D.knoten.length; i++) if (D.knoten[i].id === id) return D.knoten[i]; return null; }
+
+    /* Zeichnen */
+    function zeichnen(){
+      $all('.cm-node', area).forEach(function(x){ x.remove(); });
+      var neu = cfg.neu || [];
+      D.knoten.forEach(function(k){
+        var cls = 'cm-node' + (k.art === 'zentrum' ? ' zentrum' : '') + (k.art === 'eigen' ? ' eigen' : '') + (k.art === 'frage' ? ' frage' : '') + (neu.indexOf(k.text) >= 0 ? ' neu' : '') + (wahl === k.id || erster === k.id ? ' sel' : '');
+        var el = h('div', {class:cls, 'data-id':k.id}, (k.art === 'frage' ? '? ' : '') + esc(k.text));
+        el.style.left = k.x + 'px'; el.style.top = k.y + 'px';
+        area.appendChild(el); ziehbar(el, k);
+      });
+      kanten();
+      var st = stand(cfg.karte, neu);
+      $('.cm-status', area).innerHTML = neu.length ? 'Neue Begriffe eingebaut und verbunden: <b>' + st.ok + ' von ' + st.gesamt + '</b>' + (st.ok === st.gesamt ? ' ✔' : '') : 'Begriffe: ' + D.knoten.length + ' · Verbindungen: ' + D.kanten.length;
+    }
+    function rand(k, zx, zy){
+      var el = $('[data-id="' + k.id + '"]', area), w = el ? el.offsetWidth / 2 + 4 : 50, hh = el ? el.offsetHeight / 2 + 4 : 16;
+      var dx = zx - k.x, dy = zy - k.y; if (!dx && !dy) return {x:k.x, y:k.y};
+      var s = Math.min(w / Math.abs(dx || 1e-9), hh / Math.abs(dy || 1e-9));
+      return {x:k.x + dx * s, y:k.y + dy * s};
+    }
+    function kanten(){
+      var g = '<defs><marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12355b"/></marker></defs>';
+      D.kanten.forEach(function(e){
+        var a = knoten(e.a), b = knoten(e.b); if (!a || !b) return;
+        var p = rand(a, b.x, b.y), q = rand(b, a.x, a.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, tw = e.wort.length * 7 + 14;
+        g += '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '" stroke="#12355b" stroke-width="2.2" marker-end="url(#pf)"/>';
+        g += '<g data-e="' + e.id + '" style="cursor:pointer"><rect x="' + (mx - tw / 2) + '" y="' + (my - 11) + '" width="' + tw + '" height="22" rx="11" fill="#fff" stroke="#7fc4ea" stroke-width="2"/><text x="' + mx + '" y="' + (my + 5) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12.5" fill="#12355b">' + esc(e.wort) + '</text></g>';
+      });
+      svg.innerHTML = g;
+      $all('[data-e]', svg).forEach(function(x){ x.addEventListener('click', function(ev){ ev.stopPropagation(); var e = D.kanten.filter(function(k){ return k.id === x.getAttribute('data-e'); })[0]; if (e) wortWahl(e.a, e.b, e); }); });
+    }
+    function ziehbar(el, k){
+      var start = null, moved = false;
+      el.addEventListener('pointerdown', function(e){ start = {x:e.clientX, y:e.clientY, kx:k.x, ky:k.y, s:skala()}; moved = false; el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', function(e){
+        if (!start) return;
+        var dx = (e.clientX - start.x) / start.s, dy = (e.clientY - start.y) / start.s;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        if (!moved) return;
+        k.x = Math.max(50, Math.min(W - 50, start.kx + dx)); k.y = Math.max(20, Math.min(H - 20, start.ky + dy));
+        el.style.left = k.x + 'px'; el.style.top = k.y + 'px'; kanten();
+      });
+      el.addEventListener('pointerup', function(){
+        if (!start) return; start = null;
+        if (moved){ speichern(); return; }
+        if (modus === 'verb'){
+          if (!erster){ erster = k.id; werkzeuge(); zeichnen(); }
+          else if (erster !== k.id){
+            var a = erster; erster = null; modus = null; werkzeuge();
+            var vorh = D.kanten.filter(function(x){ return (x.a === a && x.b === k.id) || (x.b === a && x.a === k.id); })[0];
+            wortWahl(a, k.id, vorh); zeichnen();
+          }
+        } else { wahl = wahl === k.id ? null : k.id; zeichnen(); }
+      });
+    }
+    function skala(){ var st = document.getElementById('stage'); var m = /scale\(([\d.]+)\)/.exec(st ? st.style.transform : ''); return m ? +m[1] : 1; }
+    area.addEventListener('click', function(e){ if (e.target === area || e.target === svg){ wahl = null; if (!modus) zeichnen(); } });
+
+    speichern(); seite(); zeichnen(); werkzeuge();
+  }
+
+  return { mount:mount, stand:stand, daten:daten };
+})();

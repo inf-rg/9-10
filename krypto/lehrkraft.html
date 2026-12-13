@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lehrkraft-Ansicht – Geheim ist geheim?</title>
+<link href="assets/css/fonts.css" rel="stylesheet">
+<style>
+:root{--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--line:#d5dee8;--green:#2f9e55;--red:#c0392b;--orange:#f58220;--grey:#5b6f86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);font:15px/1.45 Nunito,system-ui,sans-serif;color:#14233a}
+header{background:var(--deep);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:21px;flex:1}
+header a{color:#cfe2f3;font-weight:700}
+main{padding:16px 22px 40px;max-width:1400px;margin:0 auto}
+.drop{border:3px dashed #9fb8d1;border-radius:14px;background:#fff;padding:18px;text-align:center;font-weight:800;color:var(--deep)}
+.drop.over{background:#fff6d6;border-color:var(--acc)}
+.btn{border:0;border-radius:9px;min-height:36px;padding:0 14px;background:#7fc4ea;color:var(--deep);font:900 14px Nunito,sans-serif;cursor:pointer}
+.btn.or{background:var(--orange);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:18px;padding:7px 14px;background:#fff;color:var(--deep);font:900 14px Nunito,sans-serif;cursor:pointer;border:2px solid var(--line)}
+.tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+table{border-collapse:collapse;background:#fff;width:100%;margin:6px 0 16px}
+th,td{border:1.5px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#e6eef6;color:var(--deep)}
+td.c{text-align:center}
+.ok{color:var(--green);font-weight:900}.no{color:var(--red);font-weight:900}.w{color:var(--orange);font-weight:900}
+.small{font-size:13px;color:var(--grey);font-weight:700}
+select,textarea{font:inherit;border:2px solid #b9c8d8;border-radius:8px;padding:4px 6px}
+textarea{width:100%;min-height:50px}
+.hint{background:#fff;border-left:5px solid var(--acc);padding:10px 14px;border-radius:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<header><h1>Lehrkraft-Ansicht · Geheim ist geheim? (UV 9.4)</h1><a href="index.html">Zu den Lernkarten</a><a href="datenschutz.html">Datenschutz</a></header>
+<main>
+  <div class="drop" id="drop">Lernstand-Dateien (.json) hierher ziehen oder <button class="btn" id="wahl">Dateien auswählen</button><input type="file" id="file" accept=".json,application/json" multiple hidden>
+    <div class="small" style="margin-top:6px">Die Dateien werden nur in diesem Browser gelesen. Es wird nichts gespeichert oder hochgeladen.</div></div>
+  <div id="out"></div>
+</main>
+<script src="assets/js/basis.js"></script>
+<script src="assets/js/daten.js"></script>
+<script src="assets/js/aufgaben.js"></script>
+<script>
+(function(){
+  'use strict';
+  var esc = KR.esc, $ = KR.$, $all = KR.$all;
+  var SUS = [], tab = 'ueber', karteWahl = 1;
+
+  function lese(files){
+    var rest = files.length;
+    Array.prototype.forEach.call(files, function(f){
+      var r = new FileReader();
+      r.onload = function(){
+        try { var d = JSON.parse(r.result); if (d.app !== 'inf-rg-9-10') throw 0;
+          SUS = SUS.filter(function(s){ return s.datei !== f.name; });
+          SUS.push({datei:f.name, d:d}); } catch(e){ alert(f.name + ' ist keine Lernstand-Datei der Kryptographie-Karten.'); }
+        if (--rest === 0){ SUS.sort(function(a, b){ return name(a).localeCompare(name(b)); }); zeigen(); }
+      };
+      r.readAsText(f);
+    });
+  }
+  function name(s){ return s.d.name || s.datei.replace(/\.json$/, ''); }
+  $('#wahl').onclick = function(){ $('#file').click(); };
+  $('#file').onchange = function(){ lese(this.files); };
+  var dr = $('#drop');
+  dr.addEventListener('dragover', function(e){ e.preventDefault(); dr.classList.add('over'); });
+  dr.addEventListener('dragleave', function(){ dr.classList.remove('over'); });
+  dr.addEventListener('drop', function(e){ e.preventDefault(); dr.classList.remove('over'); lese(e.dataTransfer.files); });
+
+  function k(s, n){ return (s.d.karten || {})[n]; }
+  function kartenWahl(){
+    return '<p><b>Stunde:</b> <select id="kw">' + DATEN.KARTEN.map(function(x){ return '<option value="' + x.n + '"' + (x.n === karteWahl ? ' selected' : '') + '>' + x.n + ': ' + esc(x.titel) + '</option>'; }).join('') + '</select></p>';
+  }
+  function bloecke(K){ var a = []; K.schritte.forEach(function(st){ st.bloecke.forEach(function(b){ a.push(b); }); }); return a; }
+  function cmStand(s, K){
+    var D = s.d.conceptmap || {knoten:[], kanten:[]}, ok = 0;
+    K.begriffe.forEach(function(t){ var kn = D.knoten.filter(function(x){ return x.text === t && x.art !== 'frage'; })[0]; if (kn && D.kanten.some(function(e){ return e.a === kn.id || e.b === kn.id; })) ok++; });
+    return ok + '/' + K.begriffe.length;
+  }
+
+  var VIEWS = {
+    ueber: function(){
+      var t = '<table><tr><th>Name</th>' + DATEN.KARTEN.map(function(x){ return '<th class="c" title="' + esc(x.titel) + '">' + x.n + '</th>'; }).join('') + '<th>Hilfe</th><th>Ampel vorher → nachher (🟢)</th><th>Ziel</th><th>Zuletzt geändert</th></tr>';
+      SUS.forEach(function(s){
+        var hil = 0, R = s.d.reihe || {};
+        t += '<tr><td><b>' + esc(name(s)) + '</b></td>';
+        DATEN.KARTEN.forEach(function(K){
+          var kk = k(s, K.n); if (kk) hil += (kk.hilfe || []).length;
+          var p = AUFGABEN.pruefStand(K, kk);
+          t += '<td class="c">' + (!kk ? '–' : (kk.fertig ? '<span class="ok">✔</span>' : '<span class="w">…</span>') + '<div class="small">' + p.ok + '/' + p.gesamt + ' · CM ' + cmStand(s, K) + '</div>') + '</td>';
+        });
+        var gv = 0, gn = 0; Object.keys(R.ampelVorher || {}).forEach(function(i){ if (R.ampelVorher[i] === 's') gv++; }); Object.keys(R.ampelNachher || {}).forEach(function(i){ if (R.ampelNachher[i] === 's') gn++; });
+        t += '<td class="c">' + hil + '</td><td class="c">' + gv + ' → ' + gn + ' von 10</td><td>' + esc(R.ziel || '') + (R.zielErreicht ? '<div class="small">erreicht: ' + esc(R.zielErreicht) + '</div>' : '') + '</td><td class="small">' + esc((s.d.geaendert || '').slice(0, 16).replace('T', ' ')) + '</td></tr>';
+      });
+      return t + '</table><p class="small">Je Stunde: ✔ abgeschlossen · … begonnen · Zahlen = gelöste Prüfaufgaben und neue Begriffe, die in der Concept Map verbunden sind.</p>';
+    },
+    pruef: function(){
+      var K = DATEN.karte(karteWahl), ids = AUFGABEN.pruefIds(K), qs = {};
+      bloecke(K).forEach(function(b){ if (b.id) qs[b.id] = b.q || b.id; if (b.texte) b.texte.forEach(function(x){ qs[x.id] = 'Werkstatt Text ' + x.nr; }); if (b.tool === 'schloss') qs[b.id] = 'Simulation Schlösser'; });
+      var t = kartenWahl() + '<table><tr><th>Name</th>' + ids.map(function(id){ return '<th style="max-width:160px;font-size:12.5px">' + esc(qs[id] || id) + '</th>'; }).join('') + '</tr>';
+      SUS.forEach(function(s){ var kk = k(s, karteWahl) || {}; var g = kk.geprueft || {};
+        t += '<tr><td><b>' + esc(name(s)) + '</b></td>' + ids.map(function(id){ var x = g[id]; return '<td class="c">' + (!x ? '–' : (x.ok ? '<span class="ok">✔</span>' : '<span class="no">✘</span>') + '<div class="small">' + x.versuche + ' Vers.</div>') + '</td>'; }).join('') + '</tr>'; });
+      return t + '</table>';
+    },
+    antw: function(){
+      var K = DATEN.karte(karteWahl), t = kartenWahl();
+      bloecke(K).forEach(function(b){
+        if (!(b.t === 'text' || b.t === 'tabelle' || b.t === 'zahl' || b.t === 'skala' || (b.t === 'wahl' && b.frei) || (b.t === 'tool' && b.tool === 'passwort'))) return;
+        t += '<h3 style="margin:14px 0 4px;color:var(--deep)">' + esc(b.q || 'Passwortrechner') + '</h3><table><tr><th style="width:170px">Name</th><th>Antwort</th></tr>';
+        SUS.forEach(function(s){ var a = ((k(s, karteWahl) || {}).antworten || {})[b.id]; t += '<tr><td><b>' + esc(name(s)) + '</b></td><td>' + format(b, a) + '</td></tr>'; });
+        t += '</table>';
+      });
+      return t;
+    },
+    strat: function(){
+      var t = '<table><tr><th>Name</th>' + DATEN.KARTEN.filter(function(x){ return x.strategien; }).map(function(x){ return '<th>' + x.n + ': ' + esc(x.titel) + '</th>'; }).join('') + '<th>Strategiekarte (Stunde 6)</th></tr>';
+      SUS.forEach(function(s){
+        t += '<tr><td><b>' + esc(name(s)) + '</b></td>';
+        DATEN.KARTEN.filter(function(x){ return x.strategien; }).forEach(function(K){
+          var kk = k(s, K.n) || {}, p = kk.plan || {}, r = kk.rueck || {};
+          t += '<td>' + (p.strategie ? '<b>' + esc(DATEN.STRATEGIEN[p.strategie].name) + '</b>' : '–') + (p.warum ? '<div class="small">' + esc(p.warum) + '</div>' : '') + (r.wirkung ? '<div>wirkte: ' + esc(r.wirkung) + '</div>' : '') + (r.weiter ? '<div>nächstes Mal: ' + esc(r.weiter) + (r.wie ? ' – ' + esc(r.wie) : '') + '</div>' : '') + '</td>';
+        });
+        var sk = s.d.strategiekarte || {};
+        t += '<td>' + WR.map(function(x){ var v = sk[x[0]]; return v ? '<div><b>' + x[1] + ':</b> passt, wenn ' + esc(v.passt || '…') + '; nicht, wenn ' + esc(v.nicht || '…') + '</div>' : ''; }).join('') + '</td></tr>';
+      });
+      return t + '</table>';
+    },
+    cm: function(){
+      var t = '';
+      SUS.forEach(function(s){
+        var D = s.d.conceptmap || {knoten:[], kanten:[]}, byId = {};
+        D.knoten.forEach(function(x){ byId[x.id] = x; });
+        t += '<h3 style="margin:14px 0 4px;color:var(--deep)">' + esc(name(s)) + ' <span class="small">' + D.knoten.length + ' Begriffe · ' + D.kanten.length + ' Verbindungen</span></h3><table><tr><th>Verbindungen</th><th style="width:30%">Eigene Begriffe</th><th style="width:30%">Offene Fragen</th></tr><tr><td>' +
+          D.kanten.map(function(e){ var a = byId[e.a], b = byId[e.b]; return a && b ? esc(a.text) + ' <i>' + esc(e.wort) + '</i> ' + esc(b.text) : ''; }).filter(Boolean).join('<br>') + '</td><td>' +
+          D.knoten.filter(function(x){ return x.art === 'eigen'; }).map(function(x){ return esc(x.text); }).join(', ') + '</td><td>' +
+          D.knoten.filter(function(x){ return x.art === 'frage'; }).map(function(x){ return esc(x.text); }).join('<br>') + '</td></tr></table>';
+      });
+      return t;
+    },
+    rueck: function(){
+      var t = kartenWahl() + '<div class="hint">Schreibe zu dieser Stunde eine Rückmeldung je Person und lade die Datei herunter. Sie hat denselben Namen wie die abgegebene Datei. Gib sie über den schulischen Weg zurück. Nach »Lernstand laden« sehen die Lernenden die Rückmeldung zu Beginn und am Ende der Stunde.</div><table><tr><th style="width:170px">Name</th><th>Rückmeldung zu Stunde ' + karteWahl + '</th><th style="width:150px"></th></tr>';
+      SUS.forEach(function(s, i){ var r = (s.d.rueckmeldung || {})[karteWahl]; t += '<tr><td><b>' + esc(name(s)) + '</b></td><td><textarea data-i="' + i + '">' + esc(r ? (r.text || r) : '') + '</textarea></td><td><button class="btn or" data-dl="' + i + '">Datei herunterladen</button></td></tr>'; });
+      return t + '</table>';
+    }
+  };
+  var WR = [['laenge','Länge untersuchen'],['probieren','Alle Schlüssel ausprobieren'],['haeufigkeit','Buchstaben zählen'],['muster','Musterwörter suchen']];
+  function format(b, a){
+    if (a == null || a === '') return '<span class="small">–</span>';
+    if (b.t === 'tabelle') return '<table style="margin:0">' + a.map(function(z, ri){ return '<tr>' + b.cols.map(function(c, ci){ return '<td>' + esc(b.frei.indexOf(ci) >= 0 ? (z && z[ci]) || '' : (b.zeilen[ri] || [])[ci] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    if (b.t === 'wahl'){ var o = {}; b.opts.forEach(function(x){ o[x[0]] = x[1]; }); return [].concat(a).map(function(x){ return esc(o[x] || x); }).join(', '); }
+    if (b.t === 'tool') return ['a','b','c'].map(function(x){ var r = a[x] || {}; return '(' + x + ') ' + esc(r.anz || '–') + (r.ok ? ' <span class="ok">✔</span>' : '') + ' · ' + esc(r.zeit || '–'); }).join('<br>');
+    if (b.t === 'skala') return esc(a) + ' von 100 (' + esc(b.links) + ' → ' + esc(b.rechts) + ')';
+    return esc(a).replace(/\n/g, '<br>');
+  }
+
+  function zeigen(){
+    if (!SUS.length){ $('#out').innerHTML = ''; return; }
+    var T = [['ueber','Überblick'],['pruef','Prüfaufgaben'],['antw','Antworten'],['strat','Strategien'],['cm','Concept Maps'],['rueck','Rückmeldung']];
+    $('#out').innerHTML = '<div class="tabs">' + T.map(function(x){ return '<button data-t="' + x[0] + '"' + (tab === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '<span class="small" style="align-self:center;margin-left:8px">' + SUS.length + ' Datei(en) geladen</span></div><div id="view">' + VIEWS[tab]() + '</div>';
+    $all('.tabs button[data-t]').forEach(function(b){ b.onclick = function(){ tab = b.getAttribute('data-t'); zeigen(); }; });
+    var kw = $('#kw'); if (kw) kw.onchange = function(){ karteWahl = +kw.value; zeigen(); };
+    $all('textarea[data-i]').forEach(function(x){ x.oninput = function(){ var s = SUS[+x.getAttribute('data-i')]; s.d.rueckmeldung = s.d.rueckmeldung || {}; s.d.rueckmeldung[karteWahl] = {text:x.value, datum:KR.heute()}; }; });
+    $all('[data-dl]').forEach(function(b){ b.onclick = function(){ var s = SUS[+b.getAttribute('data-dl')];
+      var blob = new Blob([JSON.stringify(s.d, null, 1)], {type:'application/json'}), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = s.datei; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }; });
+  }
+})();
+</script>
+</body>
+</html>

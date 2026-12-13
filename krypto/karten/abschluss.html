@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Abschluss der Reihe – Geheim ist geheim?</title>
+<link href="../assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/karte.css" rel="stylesheet">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">Abschluss</span>
+    <h1>Abschluss der Reihe</h1>
+  </header>
+  <nav id="menu" aria-label="Menü"></nav>
+  <main id="main"></main>
+  <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
+</div></div>
+<script src="../assets/js/basis.js"></script>
+<script src="../assets/js/daten.js"></script>
+<script src="../assets/js/aufgaben.js"></script>
+<script src="../assets/js/concept-map.js"></script>
+<script>
+(function(){
+  var L = KR.laden(), R = L.reihe, sc = KR.h('div', {class:'scroll'}); document.getElementById('main').appendChild(sc);
+  if (!R.ampelNachher) R.ampelNachher = {};
+  var AMP = {r:'🔴', g:'🟡', s:'🟢'};
+  function ampel(v){ return [['r','🔴 noch nicht'],['g','🟡 teilweise'],['s','🟢 sicher']].map(function(a){ return '<button class="chip' + (v === a[0] ? ' on' : '') + '" data-v="' + a[0] + '" style="padding:2px 9px;font-size:13.5px;min-height:32px">' + a[1] + '</button>'; }).join(''); }
+  var t = '<h2>Abschluss der Reihe</h2><div class="task"><div class="q">Wie sicher bist du jetzt? Vergleiche mit deiner Einschätzung aus Stunde 1.</div><table class="t"><tr><th>Ich kann …</th><th style="width:70px">vorher</th><th style="width:350px">jetzt</th></tr>';
+  DATEN.KANN_REIHE.forEach(function(k, i){ var v = (R.ampelVorher || {})[i]; t += '<tr><td>… ' + KR.esc(k) + '</td><td style="text-align:center;font-size:18px">' + (AMP[v] || '–') + '</td><td><div class="chips" data-i="' + i + '">' + ampel(R.ampelNachher[i]) + '</div></td></tr>'; });
+  t += '</table></div><div class="cols"><div>';
+  t += '<div class="task"><div class="q">Mein Ziel für die Reihe</div><p style="margin:0 0 8px">' + (R.ziel ? '»' + KR.esc(R.ziel) + '«' : '<span class="small">In Stunde 1 hast du kein Ziel notiert.</span>') + '</p><div class="chips" id="ze">' + ['ja','teilweise','nein'].map(function(x){ return '<button class="chip' + (R.zielErreicht === x ? ' on' : '') + '" data-v="' + x + '">' + (x === 'ja' ? 'erreicht' : x === 'teilweise' ? 'teilweise erreicht' : 'nicht erreicht') + '</button>'; }).join('') + '</div>' +
+    '<p class="small" style="margin:10px 0 4px">… weil</p><textarea id="zw" rows="2"></textarea></div>';
+  t += '</div><div><div class="task"><div class="q">Welche Lernstrategie hat dir in dieser Reihe am meisten geholfen? Woran merkst du das?</div><textarea id="hs" rows="2"></textarea></div>';
+  t += '<div class="task"><div class="q">Wenn ich das nächste Mal ein Thema lerne, will ich …</div><textarea id="nm" rows="2"></textarea></div>';
+  var ok = 0, ges = 0, cmok = 0, cmg = 0, fertig = 0;
+  DATEN.KARTEN.forEach(function(k){ var p = AUFGABEN.pruefStand(k, L.karten[k.n]); ok += p.ok; ges += p.gesamt; var c = CM.stand(k.n, k.begriffe); cmok += c.ok; cmg += c.gesamt; if (L.karten[k.n] && L.karten[k.n].fertig) fertig++; });
+  t += '<div class="box"><b>Deine Reihe in Zahlen</b><ul style="margin:6px 0 0;padding-left:20px"><li>Stunden abgeschlossen: <b>' + fertig + ' von 9</b></li><li>Prüfaufgaben gelöst: <b>' + ok + ' von ' + ges + '</b></li><li>Begriffe in der Concept Map verbunden: <b>' + cmok + ' von ' + cmg + '</b></li></ul>' +
+    '<div class="row" style="margin-top:8px"><a class="btn" href="conceptmap.html" style="display:inline-flex;align-items:center;text-decoration:none">Meine Concept Map</a><a class="btn" href="strategiekarte.html" style="display:inline-flex;align-items:center;text-decoration:none">Meine Strategiekarte</a></div></div>';
+  t += '<div class="box yellow"><b>Feedback zur Reihe</b><p style="margin:4px 0 0">Deine Lehrkraft gibt dir dafür einen anonymen Bogen. Sichere jetzt deinen Lernstand (☰ → »Lernstand speichern«) und gib die Datei ab.</p></div></div></div>';
+  sc.innerHTML = t;
+  KR.$all('.chips[data-i]', sc).forEach(function(c){ c.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; R.ampelNachher[c.getAttribute('data-i')] = b.getAttribute('data-v'); c.innerHTML = ampel(b.getAttribute('data-v')); KR.speichern(); }; });
+  KR.$('#ze').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; R.zielErreicht = b.getAttribute('data-v'); KR.$all('#ze .chip').forEach(function(x){ x.classList.toggle('on', x === b); }); KR.speichern(); };
+  [['zw','zielWeil'],['hs','hilfreicheStrategie'],['nm','vorsatz']].forEach(function(p){ var x = KR.$('#' + p[0]); x.value = R[p[1]] || ''; x.oninput = function(){ R[p[1]] = x.value; KR.speichern(); }; });
+  var d = KR.h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); }; document.getElementById('mid').appendChild(d);
+  var s = KR.h('button', {class:'btn or'}, 'Lernstand speichern'); s.onclick = KR.exportieren; document.getElementById('mid').appendChild(s);
+  KR.menu('ab');
+})();
+</script>
+</body>
+</html>

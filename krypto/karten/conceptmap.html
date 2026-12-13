@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Meine Concept Map – Geheim ist geheim?</title>
+<link href="../assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/karte.css" rel="stylesheet">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">Concept Map</span>
+    <h1>Meine Concept Map zur ganzen Reihe</h1>
+  </header>
+  <nav id="menu" aria-label="Menü"></nav>
+  <main id="main"></main>
+  <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
+</div></div>
+<script src="../assets/js/basis.js"></script>
+<script src="../assets/js/daten.js"></script>
+<script src="../assets/js/concept-map.js"></script>
+<script>
+(function(){
+  var L = KR.laden(), max = 1;
+  Object.keys(L.karten).forEach(function(k){ max = Math.max(max, +k); });
+  var alle = [];
+  DATEN.KARTEN.forEach(function(k){ if (k.n <= max) k.begriffe.forEach(function(b){ alle.push({text:b, karte:k.n}); }); });
+  CM.mount(document.getElementById('main'), { karte:0, begriffe:alle, neu:[], zentrum:DATEN.karte(1).zentrum, frage:'Deine Concept Map über alle Stunden. Ordne neu, ergänze Verbindungen und beantworte offene Fragen.' });
+  var d = KR.h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); };
+  document.getElementById('mid').appendChild(d);
+  KR.menu('cm');
+})();
+</script>
+</body>
+</html>

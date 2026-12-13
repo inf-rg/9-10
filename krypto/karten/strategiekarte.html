@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Meine Strategiekarte – Geheim ist geheim?</title>
+<link href="../assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/karte.css" rel="stylesheet">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">Strategien</span>
+    <h1>Meine Strategiekarte: Geheimtexte knacken</h1>
+  </header>
+  <nav id="menu" aria-label="Menü"></nav>
+  <main id="main"></main>
+  <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
+</div></div>
+<script src="../assets/js/basis.js"></script>
+<script src="../assets/js/daten.js"></script>
+<script src="../assets/js/aufgaben.js"></script>
+<script src="../assets/js/werkzeuge.js"></script>
+<script>
+(function(){
+  var L = KR.laden(), main = document.getElementById('main'), sc = KR.h('div', {class:'scroll'}); main.appendChild(sc);
+  sc.innerHTML = '<h2>Erst hinschauen, dann wählen</h2><p class="lead">Wie lang ist der Text? Gibt es Leerzeichen? Wie häufig ist der häufigste Buchstabe? Gibt es kurze Wörter mit zwei oder drei Buchstaben?</p>';
+  var t = KR.h('div', {class:'task'}); sc.appendChild(t); WERKZEUGE.strategieregeln(t);
+  var ue = '<div class="box"><b>Meine Strategien in den Stunden</b><table class="t"><tr><th>Stunde</th><th>Strategie</th><th>Hat funktioniert?</th><th>Beim nächsten Mal</th></tr>';
+  var leer = true;
+  DATEN.KARTEN.forEach(function(k){ var s = L.karten[k.n]; if (!k.strategien || !s || !s.plan || !s.plan.strategie) return; leer = false;
+    ue += '<tr><td>' + k.n + ': ' + KR.esc(k.titel) + '</td><td>' + KR.esc(DATEN.STRATEGIEN[s.plan.strategie].name) + '</td><td>' + KR.esc((s.rueck && s.rueck.wirkung) || '–') + '</td><td>' + KR.esc((s.rueck && s.rueck.weiter) || '–') + (s.rueck && s.rueck.wie ? ': ' + KR.esc(s.rueck.wie) : '') + '</td></tr>'; });
+  ue += '</table>' + (leer ? '<p class="small">Noch keine Strategie gewählt. Das machst du im Schritt »Plan« der Stunden 2 bis 5.</p>' : '') + '</div>';
+  sc.appendChild(KR.h('div', null, ue));
+  var d = KR.h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); }; document.getElementById('mid').appendChild(d);
+  KR.menu('sk');
+})();
+</script>
+</body>
+</html>

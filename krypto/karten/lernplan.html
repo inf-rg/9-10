@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lernplan – Geheim ist geheim?</title>
+<link href="../assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/karte.css" rel="stylesheet">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">Lernplan</span>
+    <h1>Lernplan UV 9.4</h1>
+  </header>
+  <nav id="menu" aria-label="Menü"></nav>
+  <main id="main"></main>
+  <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
+</div></div>
+<script src="../assets/js/basis.js"></script>
+<script src="../assets/js/daten.js"></script>
+<script src="../assets/js/aufgaben.js"></script>
+<script src="../assets/js/concept-map.js"></script>
+<script>
+(function(){
+  /* Lernzeit-Aufgaben und Hilfen je Stunde (aus dem Lernplan der Reihe) */
+  var LZ = {
+    1:['Concept Map zu »Geheimhaltung« mit eigenen Begriffen und offenen Fragen fertigstellen.','Ein eigenes Beispiel finden, bei dem das Verfahren bekannt ist, der Schlüssel aber geheim (z. B. Fahrradschloss mit Zahlencode).'],
+    2:['Bei welcher Textlänge zwischen 20 und 40 Buchstaben muss ein Angreifer die meisten Stabdicken ausprobieren? Was passiert bei 23 oder 29 Buchstaben? Begründe.'],
+    3:['Eigenen Algorithmus nach der Partnerkorrektur überarbeiten.','Umkehrung: Algorithmus zum Entschlüsseln formulieren.'],
+    4:['Finde eine Kombination aus zwei Verfahren, die mehr als 1000 Versuche erfordert.'],
+    5:['Schreibe einen eigenen Satz, bei dem die Häufigkeitsanalyse in die Irre führt.'],
+    6:['Offene Texte aus der Werkstatt weiterbearbeiten.','Strategiekarte ergänzen.'],
+    7:['Erkläre das Schloss-Prinzip einem jüngeren Geschwisterkind oder einer Mitschülerin in drei Sätzen.'],
+    8:['Prüfe eines deiner eigenen Passwörter nach deiner Regel, ohne es aufzuschreiben.'],
+    9:['Urteil mit der Checkliste überarbeiten.','Concept Map ergänzen und den Abschluss der Reihe ausfüllen.']
+  };
+  var HI = {1:'Fachbegriffe, Tippkarte',2:'Skytale-Raster, Tippkarte',3:'Alphabet-Tabelle, Partnerkorrektur, Tippkarte',4:'Caesar-Scheibe, Tippkarte',5:'Häufigkeitstabelle, Werkzeug, Tippkarte, SRL-Poster »Aufgabe zu schwer?«',6:'Werkstatt, Strategiekarte, Tippkarte',7:'Schloss-Simulation, Tippkarte',8:'Taschenrechner, Passwortrechner, Tippkarte',9:'Denkanstöße, Checkliste, Tippkarte'};
+  var L = KR.laden(), sc = KR.h('div', {class:'scroll'}); document.getElementById('main').appendChild(sc);
+  var t = '<h2>Lernplan: Geheim ist geheim?</h2><p>Der Lernplan zeigt, was du in jeder Stunde lernst, womit du in der Lernzeit weiterarbeitest und wo du Hilfe findest. Die letzte Spalte füllt sich von selbst.</p>' +
+    '<table class="t"><tr><th style="width:150px">Stunde</th><th>Ich lerne …</th><th>Lernzeit</th><th style="width:150px">Hilfen</th><th style="width:130px">Stand</th></tr>';
+  DATEN.KARTEN.forEach(function(k){
+    var s = L.karten[k.n], pr = AUFGABEN.pruefStand(k, s), cm = CM.stand(k.n, k.begriffe);
+    var stand = !s ? '<span class="small">noch nicht begonnen</span>' : (s.fertig ? '<b style="color:var(--green)">✔ abgeschlossen</b>' : '<b style="color:var(--orange)">begonnen</b>') + (s ? '<br><span class="small">Prüfaufgaben ' + pr.ok + '/' + pr.gesamt + '<br>Concept Map ' + cm.ok + '/' + cm.gesamt + '</span>' : '');
+    t += '<tr><td><a href="karte.html?n=' + k.n + '" style="color:var(--deep);font-weight:900">' + k.n + ': ' + KR.esc(k.titel) + '</a></td><td>' + k.kann.map(function(x){ return KR.esc(x.replace(/^Ich kann /, '… ')); }).join('<br>') +
+      (k.strategien ? '<br><span class="small">▶ ' + k.strategien.map(function(s){ return DATEN.STRATEGIEN[s].name; }).join(', ') + '</span>' : '') + '</td><td>' + LZ[k.n].map(KR.esc).join('<br>') + '</td><td class="small">' + HI[k.n] + '</td><td>' + stand + '</td></tr>';
+  });
+  sc.innerHTML = t + '</table><p class="small">▶ = fachliche Lernstrategie</p>';
+  var d = KR.h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); }; document.getElementById('mid').appendChild(d);
+  KR.menu('lp');
+})();
+</script>
+</body>
+</html>
