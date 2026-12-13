@@ -23,11 +23,23 @@ var KR = (function(){
   function param(name){ var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
   function heute(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 
-  /* ---------- Skalierung 1024 × 768 ---------- */
+  /* ---------- Anpassung an den Bildschirm ----------
+     Ausgelegt ist alles für das iPad quer (1024 × 768). Auf anderen Geräten füllt die Karte den ganzen Bildschirm:
+     Die Schrift wird so skaliert, dass mindestens 800 Pixel Breite und 768 Pixel Höhe Platz haben – auf einem
+     Breitbild wird die Karte breiter, im Hochformat höher. Auf kleinen Bildschirmen (Smartphone) gibt es keine
+     Skalierung, sondern eine einspaltige Ansicht (Klasse »klein« am <html>). */
+  var SKALA = 1;
   function scale(){
     var st = document.getElementById('stage'); if (!st) return;
-    var s = Math.min(window.innerWidth / 1024, window.innerHeight / 768);
-    st.style.transform = 'scale(' + s + ')';
+    var w = window.innerWidth, hh = window.innerHeight;
+    var klein = w < 640 || hh < 480;
+    document.documentElement.classList.toggle('klein', klein);
+    SKALA = klein ? 1 : Math.min(w / 800, hh / 768);
+    document.documentElement.classList.toggle('hoch', !klein && hh / SKALA > w / SKALA * 1.1);
+    st.style.width = (w / SKALA) + 'px';
+    st.style.height = (hh / SKALA) + 'px';
+    st.style.transform = SKALA === 1 ? 'none' : 'scale(' + SKALA + ')';
+    try { window.dispatchEvent(new CustomEvent('kartegroesse')); } catch(e){}
   }
   window.addEventListener('resize', scale);
 
@@ -164,7 +176,8 @@ var KR = (function(){
   }
 
   document.addEventListener('DOMContentLoaded', scale);
-  return { esc:esc, $:$, $all:$all, h:h, param:param, scale:scale, sha256:sha256, norm:norm, pruefe:pruefe,
+  if (document.getElementById('stage')) scale();
+  return { skala:function(){ return SKALA; }, esc:esc, $:$, $all:$all, h:h, param:param, scale:scale, sha256:sha256, norm:norm, pruefe:pruefe,
     laden:laden, speichern:speichern, sofort:sofort, karte:karte, status:status, exportieren:exportieren,
     importieren:importieren, abmelden:abmelden, neu:neu, menu:menu, dialog:dialog, pfad:pfad, heute:heute };
 })();

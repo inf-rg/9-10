@@ -30,7 +30,8 @@
   function stepNav(){
     var nav = $('#steps'); nav.innerHTML = '';
     STEPS.forEach(function(st, i){
-      var b = h('button', { title:st.titel, 'aria-label':'Schritt ' + (i+1) + ': ' + st.titel }, i === cur ? esc(st.titel) : String(i + 1));
+      var klein = document.documentElement.classList.contains('klein');
+      var b = h('button', { title:st.titel, 'aria-label':'Schritt ' + (i+1) + ': ' + st.titel }, i === cur && !klein ? esc(st.titel) : String(i + 1));
       if (i === cur) b.className = 'cur'; else if (S.besucht && S.besucht[i]) b.className = 'done';
       b.onclick = function(){ gehe(i); };
       nav.appendChild(b);
@@ -218,4 +219,5 @@
   if (!S.schrittZeit[cur]) S.schrittZeit[cur] = Date.now();
   KR.speichern();
   zeigen();
+  window.addEventListener('kartegroesse', stepNav);
 })();

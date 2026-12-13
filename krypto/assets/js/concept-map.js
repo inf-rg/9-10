@@ -25,11 +25,22 @@ var CM = (function(){
     var modus = null, wahl = null, erster = null;
 
     var wrap = h('div', {class:'cm'});
-    wrap.innerHTML = '<div class="cm-area"><svg></svg><div class="cm-hint"></div><div class="cm-status"></div></div>' +
+    wrap.innerHTML = '<div class="cm-area"><div class="cm-canvas"><svg></svg></div><div class="cm-hint"></div><div class="cm-status"></div></div>' +
       '<div class="cm-side"><div class="hd">Begriffe</div><div class="list"></div>' +
       '<div class="cm-tools"><button class="btn" data-t="verb">↔ Verbinden</button><button class="btn" data-t="del">Löschen</button><button class="btn ghost" data-t="eigen">+ Eigener Begriff</button><button class="btn ghost" data-t="frage">+ Offene Frage</button></div></div>';
     root.appendChild(wrap);
-    var area = $('.cm-area', wrap), svg = $('svg', area), list = $('.list', wrap);
+    var area = $('.cm-area', wrap), canvas = $('.cm-canvas', area), svg = $('svg', area), list = $('.list', wrap);
+    /* Die Leinwand hat immer 774 × 648 Punkte und wird in die verfügbare Fläche eingepasst –
+       so sieht die Map auf iPad, Laptop und Smartphone gleich aus. */
+    var F = 1;
+    function einpassen(){
+      var aw = area.clientWidth, ah = area.clientHeight - 30; if (!aw || ah <= 0) return;
+      F = Math.max(0.75, Math.min(aw / W, ah / H));   // nie kleiner als 75 %, sonst ist die Schrift zu klein – dann wird gescrollt
+      canvas.style.transform = 'scale(' + F + ')';
+      canvas.style.left = Math.max(0, (aw - W * F) / 2) + 'px';
+      canvas.style.top = (26 + Math.max(0, (ah - H * F) / 2)) + 'px';
+    }
+    window.addEventListener('resize', einpassen); window.addEventListener('kartegroesse', einpassen);
     $('.cm-hint', area).textContent = cfg.frage || 'Ordne die Begriffe und verbinde sie.';
 
     function speichern(){ KR.speichern(); }
@@ -122,20 +133,20 @@ var CM = (function(){
 
     /* Zeichnen */
     function zeichnen(){
-      $all('.cm-node', area).forEach(function(x){ x.remove(); });
+      $all('.cm-node', canvas).forEach(function(x){ x.remove(); });
       var neu = cfg.neu || [];
       D.knoten.forEach(function(k){
         var cls = 'cm-node' + (k.art === 'zentrum' ? ' zentrum' : '') + (k.art === 'eigen' ? ' eigen' : '') + (k.art === 'frage' ? ' frage' : '') + (neu.indexOf(k.text) >= 0 ? ' neu' : '') + (wahl === k.id || erster === k.id ? ' sel' : '');
         var el = h('div', {class:cls, 'data-id':k.id}, (k.art === 'frage' ? '? ' : '') + esc(k.text));
         el.style.left = k.x + 'px'; el.style.top = k.y + 'px';
-        area.appendChild(el); ziehbar(el, k);
+        canvas.appendChild(el); ziehbar(el, k);
       });
       kanten();
       var st = stand(cfg.karte, neu);
       $('.cm-status', area).innerHTML = neu.length ? 'Neue Begriffe eingebaut und verbunden: <b>' + st.ok + ' von ' + st.gesamt + '</b>' + (st.ok === st.gesamt ? ' ✔' : '') : 'Begriffe: ' + D.knoten.length + ' · Verbindungen: ' + D.kanten.length;
     }
     function rand(k, zx, zy){
-      var el = $('[data-id="' + k.id + '"]', area), w = el ? el.offsetWidth / 2 + 4 : 50, hh = el ? el.offsetHeight / 2 + 4 : 16;
+      var el = $('[data-id="' + k.id + '"]', canvas), w = el ? el.offsetWidth / 2 + 4 : 50, hh = el ? el.offsetHeight / 2 + 4 : 16;
       var dx = zx - k.x, dy = zy - k.y; if (!dx && !dy) return {x:k.x, y:k.y};
       var s = Math.min(w / Math.abs(dx || 1e-9), hh / Math.abs(dy || 1e-9));
       return {x:k.x + dx * s, y:k.y + dy * s};
@@ -175,10 +186,10 @@ var CM = (function(){
         } else { wahl = wahl === k.id ? null : k.id; zeichnen(); }
       });
     }
-    function skala(){ var st = document.getElementById('stage'); var m = /scale\(([\d.]+)\)/.exec(st ? st.style.transform : ''); return m ? +m[1] : 1; }
-    area.addEventListener('click', function(e){ if (e.target === area || e.target === svg){ wahl = null; if (!modus) zeichnen(); } });
+    function skala(){ return KR.skala() * F; }
+    area.addEventListener('click', function(e){ if (e.target === area || e.target === canvas || e.target === svg){ wahl = null; if (!modus) zeichnen(); } });
 
-    speichern(); seite(); zeichnen(); werkzeuge();
+    speichern(); seite(); zeichnen(); werkzeuge(); einpassen(); setTimeout(einpassen, 0);
   }
 
   return { mount:mount, stand:stand, daten:daten };

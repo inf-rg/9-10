@@ -104,7 +104,7 @@ var AUFGABEN = (function(){
 
   R.zuord = function(b, S, ctx){
     var t = task(b, ctx), paar = Object.assign({}, S.antworten[b.id] || {}), aktiv = null;
-    var g = h('div', {style:'display:grid;grid-template-columns:200px 1fr;gap:8px 14px;align-items:start'});
+    var g = h('div', {class:'zgrid'});
     var L = h('div', {style:'display:flex;flex-direction:column;gap:6px'}), Rr = h('div', {style:'display:flex;flex-direction:column;gap:6px'});
     g.appendChild(L); g.appendChild(Rr); t.appendChild(g);
     var f = h('div', {class:'fb'}), btn = h('button', {class:'btn deep', style:'margin-top:10px'}, 'Prüfen');

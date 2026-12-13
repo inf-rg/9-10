@@ -4,8 +4,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
 body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-#wrap{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
-#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1024px;height:768px;background:var(--card);overflow:hidden;transform-origin:0 0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -109,8 +109,9 @@ small,.small{font-size:13.5px;color:var(--grey);font-weight:700}
 
 /* Concept Map */
 .cm{position:absolute;inset:0;display:grid;grid-template-columns:1fr 250px}
-.cm-area{position:relative;overflow:hidden;background:#f7fafc;background-image:radial-gradient(#d5dee8 1px,transparent 1px);background-size:22px 22px;touch-action:none}
-.cm-area svg{position:absolute;inset:0;width:100%;height:100%}
+.cm-area{position:relative;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;background:#f7fafc;background-image:radial-gradient(#d5dee8 1px,transparent 1px);background-size:22px 22px;touch-action:pan-x pan-y}
+.cm-canvas{position:absolute;left:0;top:0;width:774px;height:648px;transform-origin:0 0}
+.cm-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cm-node{position:absolute;transform:translate(-50%,-50%);padding:6px 11px;border-radius:10px;background:#fff;border:2.5px solid var(--deep);font-weight:900;font-size:14.5px;color:var(--deep);white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .cm-node.neu{background:#fff3b0}
 .cm-node.eigen{border-style:dashed}
@@ -132,7 +133,38 @@ small,.small{font-size:13.5px;color:var(--grey);font-weight:700}
 @media print{
   html,body{overflow:visible;height:auto;background:#fff}
   #wrap{position:static;display:block}
-  #stage{transform:none!important;width:auto;height:auto;box-shadow:none;border-radius:0}
+  #stage{transform:none!important;width:auto!important;height:auto!important;position:static}
   .top,.bar,#menu{display:none}
   #main{position:static}.scroll{position:static;overflow:visible}
 }
+
+/* Zuordnen */
+.zgrid{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;align-items:start}
+.task{overflow-x:auto}
+
+/* Kleine Bildschirme (Smartphone): keine Skalierung, eine Spalte */
+html.klein .top{height:52px;padding:0 10px;gap:8px}
+html.klein .top h1{display:none}
+html.klein .steps{flex:1;overflow-x:auto;justify-content:flex-end}
+html.klein .steps button{min-width:26px;height:28px;padding:0 7px;font-size:12px}
+html.klein #main{top:52px;bottom:58px}
+html.klein .scroll{padding:12px 12px 20px}
+html.klein h2{font-size:20px}
+html.klein .lead{font-size:16px}
+html.klein .cols,html.klein .cols.w3{grid-template-columns:1fr;gap:0}
+html.klein .tiles{grid-template-columns:1fr 1fr}
+html.klein .zgrid{grid-template-columns:1fr}
+html.klein .bar{height:58px;padding:0 8px;gap:6px}
+html.klein .bar .btn{padding:0 10px;font-size:14px}
+html.klein .strat{padding:4px 6px;max-width:44px}
+html.klein .strat span{display:none}
+html.klein .dlg,html.klein .dlg.wide{width:94vw;max-height:88vh;padding:14px}
+html.klein table.t{display:block;overflow-x:auto}
+html.klein #menu{left:6px;right:6px;width:auto;max-height:80vh}
+html.klein .cm-hint{font-size:12.5px}
+
+/* Hochformat (z. B. iPad hochkant): Begriffsliste unter der Concept Map */
+html.hoch .cm,html.klein .cm{grid-template-columns:1fr;grid-template-rows:1fr 210px}
+html.hoch .cm-side,html.klein .cm-side{border-left:0;border-top:2px solid var(--line)}
+html.hoch .cm-side .list,html.klein .cm-side .list{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+html.hoch .cm-side .list .small,html.klein .cm-side .list .small{width:100%}
