@@ -2,7 +2,7 @@
 
 Materialien für das Wahlpflichtfach Mathematik-Informatik. Die Seiten laufen im Browser, sind für das iPad im 4:3-Format gebaut und funktionieren ohne Installation.
 
-**Online:** <https://inf-rg.de/9-10/> · Einstieg für Schülerinnen und Schüler über <https://inf-rg.de/9/>
+**Online:** <https://inf-rg.github.io/9-10/krypto/> · Einstieg für Schülerinnen und Schüler über <https://inf-rg.github.io/9/> (oder inf-rg.de → Jahrgangsstufe 9)
 
 ## Projekte
 
@@ -38,7 +38,7 @@ Das Repository ist öffentlich. Lösungen stehen deshalb **nicht im Klartext** i
 
 ## Nutzung
 
-- **Online:** über GitHub Pages (inf-rg.de)
+- **Online:** über GitHub Pages (<https://inf-rg.github.io/9-10/krypto/>)
 - **Lokal:** Ordner herunterladen und `krypto/index.html` in Edge, Chrome oder Safari öffnen. Alle Verweise sind relativ, es wird kein Server benötigt.
 
 ## Datenschutz
