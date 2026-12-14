@@ -81,7 +81,7 @@
     if (cur < STEPS.length - 1){ wei = h('button', {class:'btn or'}, 'Weiter →'); wei.onclick = function(){ gehe(cur + 1); }; }
     else {
       var nx = DATEN.karte(n + 1);
-      wei = h('a', {class:'btn or', href: nx ? 'karte.html?n=' + (n + 1) : 'abschluss.html', style:'display:inline-flex;align-items:center;text-decoration:none'}, nx ? 'Nächste Stunde →' : 'Abschluss der Reihe →');
+      wei = h('a', {class:'btn or', href: nx ? 'karte.html?n=' + (n + 1) : 'abschluss.html', style:'display:inline-flex;align-items:center;text-decoration:none'}, nx ? 'Nächstes Thema →' : 'Abschluss der Reihe →');
     }
     bar.appendChild(zur); bar.appendChild(mid); bar.appendChild(wei);
   }
@@ -162,7 +162,7 @@
 
   /* ---------- Abschluss ---------- */
   function zeigeEnde(sc){
-    sc.appendChild(h('h2', null, 'Abschluss der Stunde'));
+    sc.appendChild(h('h2', null, 'Abschluss des Themas'));
     var c = h('div', {class:'cols'}); sc.appendChild(c);
     var li = h('div'), re = h('div'); c.appendChild(li); c.appendChild(re);
 
@@ -190,8 +190,8 @@
     (K.strategien ? re : li).appendChild(h('div', null, ub));
     var fin = h('div', {class:'task' + (S.fertig ? ' ok' : '')});
     function fz(){
-      fin.innerHTML = S.fertig ? '<div class="q">✔ Stunde abgeschlossen</div><p class="small">Du kannst jederzeit zurückkehren und weiterarbeiten.</p>'
-        : '<div class="q">Fertig für heute?</div>' + (cm.ok < cm.gesamt ? '<p class="small">Tipp: Baue vorher noch die neuen Begriffe in deine Concept Map ein.</p>' : '') + '<button class="btn or" id="fertig">Stunde abschließen ✔</button>';
+      fin.innerHTML = S.fertig ? '<div class="q">✔ Thema abgeschlossen</div><p class="small">Du kannst jederzeit zurückkehren und weiterarbeiten.</p>'
+        : '<div class="q">Fertig für heute?</div>' + (cm.ok < cm.gesamt ? '<p class="small">Tipp: Baue vorher noch die neuen Begriffe in deine Concept Map ein.</p>' : '') + '<button class="btn or" id="fertig">Thema abschließen ✔</button>';
       var b = $('#fertig', fin); if (b) b.onclick = function(){ S.fertig = true; S.zeit.ende = new Date().toISOString(); KR.sofort(); fin.className = 'task ok'; fz(); stepNav(); };
     }
     fz(); (K.strategien ? re : li).appendChild(fin);

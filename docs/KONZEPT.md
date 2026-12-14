@@ -30,7 +30,7 @@ Stand: 13.12.2026 · Grundlage: Leitlinien aus `inf-rg/5-6` (`docs/ROADMAP.md`, 
 | Plan (Stunden 2–5) | Strategie wählen und begründen, »Wenn ich nicht weiterkomme, dann …« | Planung |
 | Aufgaben | kognitiv aktivierende Aufgaben mit Werkzeugen, Prüfen über Hash, Tippkarten | Handlung |
 | Concept Map | neue Begriffe der Stunde einbauen und beschriftet verbinden, eigene Begriffe, offene Fragen | Handlung / Reflexion |
-| Abschluss | Rückblick auf die Strategie (nur Stunden 2–5), Stand, Kann-Sätze, »Stunde abschließen« | Reflexion |
+| Abschluss | Rückblick auf die Strategie (nur Stunden 2–5), Stand, Kann-Sätze, »Thema abschließen« | Reflexion |
 
 **Metareflexion (verbindlich laut Zielvereinbarung):** Stunde 6 »Welche Strategie passt?« – Strategie je Geheimtext planen, in der Werkstatt anwenden, nach 5 Minuten innehalten, auswerten und Wenn-dann-Regeln auf der Strategiekarte festhalten.
 
