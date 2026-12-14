@@ -46,7 +46,7 @@ Das Repository ist öffentlich. Lösungen stehen deshalb **nicht im Klartext** i
 
 Der Lernstand wird **nur auf dem eigenen Gerät** gespeichert (Browser-Speicher, Schlüssel mit dem Präfix `inf-rg-9-10:`) und auf Wunsch als JSON-Datei (Menü ☰ → »Lernstand speichern«). Es werden keine Daten an einen Server übertragen. Auf geteilten iPads: Menü ☰ → »Sichern & abmelden«. Ausführlich: [krypto/datenschutz.html](krypto/datenschutz.html).
 
-Die Schriften (Lato, Nunito, Carlito) liegen im Repository (SIL Open Font License 1.1). Es werden keine fremden Server angesprochen.
+Die Schriften (Lato, Nunito, Carlito) liegen im Repository (SIL Open Font License 1.1). Es werden keine fremden Server angesprochen – mit einer Ausnahme: Das YouTube-Video in Karte 2 wird erst nach einem Klick auf »Video laden« über youtube-nocookie.com geladen.
 
 ## Prüfung
 

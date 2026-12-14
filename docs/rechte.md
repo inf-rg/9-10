@@ -19,6 +19,7 @@ Stand: 13.12.2026 · Lizenz des Repositorys: [CC BY-NC-SA 4.0](https://creativec
 | Schriften Lato, Nunito, Carlito | `krypto/assets/fonts/` | jeweilige Urheber | SIL Open Font License 1.1 (`OFL-*.txt`) |
 | Ideen aus dem Themenheft »Selbstreguliertes Lernen fördern« (Lesperance, Holzmeier, Munk, Holzberger 2023, Waxmann) | Konzept, Plan und Rückblick | Autorinnen und Autoren, Waxmann | CC BY-NC-SA 4.0; nur Ideen mit Quellenangabe, keine Texte oder Abbildungen |
 | Ideen aus »Kognitive Aktivierung im Unterricht« (Fauth & Leuders 2018, Landesinstitut für Schulentwicklung) | Aufgabengestaltung | Landesinstitut für Schulentwicklung Stuttgart | nur Ideen, keine Texte oder Abbildungen |
+| YouTube-Video zur Skytale (`EhS2KN1mgVA`, ab 1:20) | Karte 2, eingebettet nach Klick | Kanalbetreiber auf YouTube | nur eingebettet (YouTube-Einbettungsfunktion), nicht kopiert |
 | Buchstabenhäufigkeiten im Deutschen | `krypto/assets/js/werkzeuge.js` | allgemein bekannte statistische Werte | keine Schöpfungshöhe |
 
 ## Nicht im Repository

@@ -90,17 +90,28 @@
   function zeigeStart(sc){
     sc.innerHTML =
       '<div class="cols w3"><div>' +
-      '<h2>' + esc(K.titel) + '</h2>' + K.einstieg + '</div><div>' +
+      '<h2>' + esc(K.titel) + '</h2>' + K.einstieg + (K.video ? '<div class="video" id="vid"></div>' : '') + '</div><div>' +
       '<div class="box blue"><b>Leitfrage der Stunde</b><p class="lead" style="margin:4px 0 0">' + esc(K.leitfrage) + '</p></div>' +
       '<div class="box"><b>Das lernst du heute</b><ul class="kann">' + K.kann.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="box"><b>Ablauf</b><ol style="margin:4px 0 0;padding-left:20px">' + STEPS.slice(1).map(function(s){ return '<li>' + esc(s.titel) + '</li>'; }).join('') + '</ol></div>' +
       (rueckmeldung() ? '<div class="box green"><b>Rückmeldung deiner Lehrkraft</b><p style="margin:4px 0 0">' + esc(rueckmeldung()) + '</p></div>' : '') +
       '</div></div>';
+    if (K.video) videoPlatz($('#vid'), K.video);
     if (n === 1 && !L.name){
       var box = h('div', {class:'box yellow'}, '<b>Wie heißt du?</b> Der Name steht nur in deiner Lernstand-Datei.<div class="row" style="margin-top:6px"><input type="text" id="nm" placeholder="Vorname Nachname" style="flex:1"><button class="btn deep" id="nmok">Speichern</button></div>');
       sc.querySelector('.cols>div').appendChild(box);
       $('#nmok').onclick = function(){ var v = $('#nm').value.trim(); if (v){ L.name = v; KR.speichern(); box.innerHTML = '<b>Hallo ' + esc(v) + '!</b>'; } };
     }
+  }
+  /* Video erst nach Klick laden (Zwei-Klick-Lösung, youtube-nocookie) */
+  function videoPlatz(el, v){
+    var url = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?start=' + (v.start || 0) + '&autoplay=1&rel=0';
+    el.innerHTML = '<div class="video-hinweis"><b>▶ ' + esc(v.titel || 'Video') + '</b>' +
+      '<p class="small">Das Video liegt bei YouTube. Erst wenn du auf »Video laden« tippst, wird eine Verbindung zu YouTube (Google) hergestellt.</p>' +
+      '<button class="btn or">Video laden</button></div>';
+    el.querySelector('button').onclick = function(){
+      el.innerHTML = '<iframe src="' + url + '" title="' + esc(v.titel || 'Video') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    };
   }
   function rueckmeldung(){ var r = L.rueckmeldung && L.rueckmeldung[n]; return r ? (r.text || r) : ''; }
 

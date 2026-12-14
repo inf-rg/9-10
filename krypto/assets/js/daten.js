@@ -83,6 +83,7 @@ var DATEN = (function(){
   /* ===================================================== Karte 2 */
   { n:2, titel:'Die Skytale', kurz:'Verschlüsseln durch Umstellen',
     leitfrage:'Wie kann man eine Skytale-Nachricht ohne den passenden Stab lesen?',
+    video:{ id:'EhS2KN1mgVA', start:80, titel:'Video zur Skytale (ab 1:20)' },
     kann:['Ich kann die Skytale als Transpositionsverfahren erklären.',
           'Ich kann den Schlüsselraum der Skytale aus der Textlänge bestimmen.'],
     einstieg:'<p class="lead">Im antiken Sparta (ca. 5. Jahrhundert v. Chr.) wickelte man einen Lederstreifen um einen Holzstab, die <b>Skytale</b>.</p><p>Die Nachricht wurde längs des Stabs geschrieben. Abgewickelt zeigte der Streifen nur Buchstabensalat. Wer einen Stab gleicher Dicke besaß, konnte die Nachricht wieder lesen.</p><p>Wickelt einen Papierstreifen um einen Stift, schreibt eine kurze Nachricht darauf und lasst euren Nachbarn versuchen, sie mit einem anders dicken Stift zu lesen.</p>',
