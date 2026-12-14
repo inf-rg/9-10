@@ -3,39 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Meine Strategiekarte – Geheim ist geheim?</title>
-<link href="../assets/css/fonts.css?v=20261214x" rel="stylesheet">
-<link href="../assets/css/karte.css?v=20261214x" rel="stylesheet">
+<title>Strategiekarten – Geheim ist geheim?</title>
+<link href="../assets/css/fonts.css?v=20261214y" rel="stylesheet">
+<link href="../assets/css/karte.css?v=20261214y" rel="stylesheet">
 </head>
 <body>
 <div id="wrap"><div id="stage">
   <header class="top">
     <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
-    <span class="tag">Strategien</span>
-    <h1>Meine Strategiekarte: Geheimtexte knacken</h1>
+    <span class="tag" id="tagx">Strategien</span>
+    <h1 id="titel">Strategiekarten</h1>
   </header>
   <nav id="menu" aria-label="Menü"></nav>
   <main id="main"></main>
   <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
 </div></div>
-<script src="../assets/js/basis.js?v=20261214x"></script>
-<script src="../assets/js/daten.js?v=20261214x"></script>
-<script src="../assets/js/editor.js?v=20261214x"></script>
-<script src="../assets/js/aufgaben.js?v=20261214x"></script>
-<script src="../assets/js/werkzeuge.js?v=20261214x"></script>
+<script src="../assets/js/basis.js?v=20261214y"></script>
+<script src="../assets/js/daten.js?v=20261214y"></script>
+<script src="../assets/js/editor.js?v=20261214y"></script>
+<script src="../assets/js/aufgaben.js?v=20261214y"></script>
+<script src="../assets/js/werkzeuge.js?v=20261214y"></script>
+<script src="../assets/js/strategiekarten.js?v=20261214y"></script>
 <script>
 (function(){
-  var L = KR.laden(), main = document.getElementById('main'), sc = KR.h('div', {class:'scroll'}); main.appendChild(sc);
-  sc.innerHTML = '<h2>Erst hinschauen, dann wählen</h2><p class="lead">Wie lang ist der Text? Gibt es Leerzeichen? Wie häufig ist der häufigste Buchstabe? Gibt es kurze Wörter mit zwei oder drei Buchstaben?</p>';
-  var t = KR.h('div', {class:'task'}); sc.appendChild(t); WERKZEUGE.strategieregeln(t);
-  var ue = '<div class="box"><b>Meine Strategien in den Stunden</b><table class="t"><tr><th>Stunde</th><th>Strategie</th><th>Hat funktioniert?</th><th>Beim nächsten Mal</th></tr>';
-  var leer = true;
-  DATEN.KARTEN.forEach(function(k){ var s = L.karten[k.n]; if (!k.strategien || !s || !s.plan || !s.plan.strategie) return; leer = false;
-    ue += '<tr><td>' + k.n + ': ' + KR.esc(k.titel) + '</td><td>' + KR.esc(DATEN.STRATEGIEN[s.plan.strategie].name) + '</td><td>' + KR.esc((s.rueck && s.rueck.wirkung) || '–') + '</td><td>' + KR.esc((s.rueck && s.rueck.weiter) || '–') + (s.rueck && s.rueck.wie ? ': ' + KR.esc(s.rueck.wie) : '') + '</td></tr>'; });
-  ue += '</table>' + (leer ? '<p class="small">Noch keine Strategie gewählt. Das machst du im Schritt »Plan« der Stunden 2 bis 5.</p>' : '') + '</div>';
-  sc.appendChild(KR.h('div', null, ue));
-  var d = KR.h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); }; document.getElementById('mid').appendChild(d);
-  KR.menu('sk');
+  /* Strategiekarten zu jedem Thema (?n=1 … 9) und »Meine Wenn-dann-Regeln« (?n=regeln) */
+  var esc = KR.esc, h = KR.h, $ = KR.$, $all = KR.$all;
+  var L = KR.laden(), main = document.getElementById('main'), sc = h('div', {class:'scroll'}); main.appendChild(sc);
+  if (!L.strategiekarten) L.strategiekarten = {};
+  var wahl = KR.param('n');
+  if (!wahl){ wahl = 'regeln'; DATEN.KARTEN.forEach(function(k){ if (L.karten[k.n]) wahl = String(k.n); }); if (wahl === 'regeln') wahl = '1'; }
+  var SK = STRATEGIEKARTEN, A = SK.ARTEN;
+
+  function auswahl(){
+    return '<div class="sk-wahl"><label for="skw">Strategiekarte:</label><select id="skw">' +
+      DATEN.KARTEN.map(function(k){ return '<option value="' + k.n + '"' + (wahl === String(k.n) ? ' selected' : '') + '>Stunde ' + k.n + ': ' + esc(k.titel) + '</option>'; }).join('') +
+      '<option value="regeln"' + (wahl === 'regeln' ? ' selected' : '') + '>◆ Meine Wenn-dann-Regeln (Stunde 6)</option></select></div>';
+  }
+  function regeln(){
+    document.getElementById('titel').textContent = 'Meine Wenn-dann-Regeln';
+    document.getElementById('tagx').textContent = 'Strategien';
+    sc.innerHTML = auswahl() + '<h2>Erst hinschauen, dann wählen</h2><p class="lead">Wie lang ist der Text? Gibt es Leerzeichen? Wie häufig ist der häufigste Buchstabe? Gibt es kurze Wörter mit zwei oder drei Buchstaben?</p>';
+    var t = h('div', {class:'task'}); sc.appendChild(t); WERKZEUGE.strategieregeln(t);
+    var ue = '<div class="box"><b>Meine Strategien in den Stunden</b><table class="t"><tr><th>Stunde</th><th>Strategie</th><th>Hat funktioniert?</th><th>Beim nächsten Mal</th></tr>';
+    var leer = true;
+    DATEN.KARTEN.forEach(function(k){ var s = L.karten[k.n]; if (!k.strategien || !s || !s.plan || !s.plan.strategie) return; leer = false;
+      ue += '<tr><td>' + k.n + ': ' + esc(k.titel) + '</td><td>' + esc(DATEN.STRATEGIEN[s.plan.strategie].name) + '</td><td>' + esc((s.rueck && s.rueck.wirkung) || '–') + '</td><td>' + esc((s.rueck && s.rueck.weiter) || '–') + (s.rueck && s.rueck.wie ? ': ' + esc(s.rueck.wie) : '') + '</td></tr>'; });
+    ue += '</table>' + (leer ? '<p class="small">Noch keine Strategie gewählt. Das machst du im Schritt »Plan« der Stunden 2 bis 5.</p>' : '') + '</div>';
+    sc.appendChild(h('div', null, ue));
+  }
+  function karte(n){
+    var K = DATEN.karte(n), D = SK.K[n], M = L.strategiekarten[n] || (L.strategiekarten[n] = {});
+    var S = L.karten[n] || {}, gew = S.plan && S.plan.strategie;
+    document.getElementById('titel').textContent = 'Strategiekarte: ' + K.titel;
+    document.getElementById('tagx').textContent = 'Stunde ' + n;
+    var t = auswahl() + '<div class="sk-leit"><img src="../assets/srl/strategie.svg" alt=""><div><b>Darauf kommt es heute an</b><p>' + esc(D.leit) + '</p></div></div><div class="sk-grid">';
+    D.karten.forEach(function(c, i){
+      var a = A[c.art], st = M[c.id];
+      t += '<article class="sk-karte" style="--f:' + a.farbe + '"><div class="sk-kopf"><span class="sk-art">' + esc(a.name) + '</span><span class="sk-nr">' + (i + 1) + '</span></div>' +
+        '<h3>' + esc(c.name) + '</h3><p>' + esc(c.wie) + '</p><div class="sk-hilft">' + esc(c.hilft) + '</div>' +
+        (c.bsp ? '<div class="sk-bsp"><b>In dieser Stunde:</b> ' + esc(c.bsp) + '</div>' : '') +
+        (c.link === 'regeln' ? '<a class="sk-link" href="strategiekarte.html?n=regeln">◆ Zu meinen Wenn-dann-Regeln</a>' : '') +
+        '<div class="sk-knoepfe" data-id="' + c.id + '"><button class="' + (st === 'probe' ? 'on' : '') + '" data-v="probe">☆ probiere ich aus</button><button class="' + (st === 'hilft' ? 'on' : '') + '" data-v="hilft">✔ hat mir geholfen</button></div></article>';
+    });
+    t += '</div>';
+    if (K.strategien) t += '<div class="box"><b>Deine Strategie aus dem Plan:</b> ' + (gew ? esc(DATEN.STRATEGIEN[gew].name) + (S.rueck && S.rueck.wirkung ? ' – hat funktioniert: ' + esc(S.rueck.wirkung) : '') : '<span class="small">noch nicht gewählt</span>') + '</div>';
+    t += '<div class="row" style="margin-top:4px"><a class="btn deep" href="karte.html?n=' + n + '" style="display:inline-flex;align-items:center;text-decoration:none">Zur Lernkarte »' + esc(K.titel) + '« →</a></div>';
+    sc.innerHTML = t;
+    $all('.sk-knoepfe', sc).forEach(function(g){ g.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; var id = g.getAttribute('data-id'), v = b.getAttribute('data-v');
+      M[id] = M[id] === v ? null : v; if (!M[id]) delete M[id]; KR.speichern(); $all('button', g).forEach(function(x){ x.classList.toggle('on', M[id] === x.getAttribute('data-v')); }); }; });
+  }
+  if (wahl === 'regeln') regeln(); else karte(+wahl);
+  sc.addEventListener('change', function(e){ if (e.target.id === 'skw') location.href = 'strategiekarte.html?n=' + e.target.value; });
+  var d = h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); }; document.getElementById('mid').appendChild(d);
+  KR.menu(wahl === 'regeln' ? 'sk' : 'sk' + wahl);
 })();
 </script>
 </body>

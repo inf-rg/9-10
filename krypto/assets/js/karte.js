@@ -94,6 +94,7 @@
       '<h2>' + esc(K.titel) + '</h2>' + K.einstieg + (K.video ? '<div class="video" id="vid"></div>' : '') + '</div><div>' +
       '<div class="box blue"><b>Leitfrage der Stunde</b><p class="lead" style="margin:4px 0 0">' + esc(K.leitfrage) + '</p></div>' +
       '<div class="box"><b>Das lernst du heute</b><ul class="kann">' + K.kann.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>' +
+      '<a class="box sk-start" href="strategiekarte.html?n=' + n + '"><img src="../assets/srl/strategie.svg" alt=""><span><b>Strategiekarte zu diesem Thema</b><br><span class="small">Welche Lernstrategien helfen dir heute?</span></span></a>' +
       '<div class="box"><b>Ablauf</b><ol style="margin:4px 0 0;padding-left:20px">' + STEPS.slice(1).map(function(s){ return '<li>' + esc(s.titel) + '</li>'; }).join('') + '</ol></div>' +
       (rueckmeldung() ? '<div class="box green"><b>Rückmeldung deiner Lehrkraft</b><p style="margin:4px 0 0">' + esc(rueckmeldung()) + '</p></div>' : '') +
       '</div></div>';

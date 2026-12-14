@@ -265,3 +265,32 @@ td.ed-zelle textarea{padding-right:34px}
 .srl-zyklus span{display:flex;flex-direction:column;align-items:center;gap:2px;width:33%;font-size:11.5px;font-weight:800;text-align:center;color:var(--grey)}
 .srl-zyklus img{width:32px;height:32px}
 html.klein .srl.voll,html.hoch .srl.voll{grid-template-columns:1fr}
+
+/* Strategiekarten */
+.sk-wahl{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sk-wahl label{font-weight:900;color:var(--deep)}
+.sk-wahl select{flex:1;max-width:520px;font:800 15px Nunito,sans-serif;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--deep)}
+.sk-leit{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.sk-leit img{width:48px;height:48px;flex:none}
+.sk-leit p{margin:2px 0 0;font-weight:700}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.sk-karte{border:2px solid var(--line);border-top:6px solid var(--f);border-radius:12px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.sk-kopf{display:flex;justify-content:space-between;align-items:center}
+.sk-art{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--f)}
+.sk-nr{font-weight:900;color:var(--grey);font-size:13px}
+.sk-karte h3{margin:0;font-size:16.5px;color:var(--ink)}
+.sk-karte p{margin:0;font-size:14.5px;line-height:1.4}
+.sk-hilft{background:var(--soft);border-radius:8px;padding:5px 8px;font-size:13.5px;font-weight:700;color:#3d5269}
+.sk-bsp{font-size:13px;color:var(--grey)}
+.sk-link{font-size:13.5px;font-weight:800;color:var(--deep)}
+.sk-knoepfe{display:flex;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.sk-knoepfe button{flex:1;min-width:120px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 6px;font:800 13px Nunito,sans-serif;color:var(--deep);cursor:pointer}
+.sk-knoepfe button.on[data-v="probe"]{background:#fff3d6;border-color:var(--acc)}
+.sk-knoepfe button.on[data-v="hilft"]{background:#e3f5e9;border-color:var(--green);color:#1d6b38}
+html.klein .sk-grid,html.hoch .sk-grid{grid-template-columns:1fr}
+@media print{.sk-knoepfe,.sk-wahl{display:none}.sk-grid{grid-template-columns:repeat(3,1fr)}}
+#menu .sk-menu{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:8px;color:var(--deep);font-weight:800;font-size:14.5px;flex-wrap:wrap}
+#menu .sk-menu.cur{background:var(--soft)}
+#menu .sk-menu select{flex:1 1 100%;margin-left:36px;font:700 14px Nunito,sans-serif;padding:5px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--deep);max-width:calc(100% - 36px)}
+.sk-start{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.sk-start img{width:40px;height:40px;flex:none}

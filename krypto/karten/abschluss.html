@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Abschluss der Reihe – Geheim ist geheim?</title>
-<link href="../assets/css/fonts.css?v=20261214x" rel="stylesheet">
-<link href="../assets/css/karte.css?v=20261214x" rel="stylesheet">
+<link href="../assets/css/fonts.css?v=20261214y" rel="stylesheet">
+<link href="../assets/css/karte.css?v=20261214y" rel="stylesheet">
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -18,11 +18,11 @@
   <main id="main"></main>
   <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
 </div></div>
-<script src="../assets/js/basis.js?v=20261214x"></script>
-<script src="../assets/js/daten.js?v=20261214x"></script>
-<script src="../assets/js/editor.js?v=20261214x"></script>
-<script src="../assets/js/aufgaben.js?v=20261214x"></script>
-<script src="../assets/js/concept-map.js?v=20261214x"></script>
+<script src="../assets/js/basis.js?v=20261214y"></script>
+<script src="../assets/js/daten.js?v=20261214y"></script>
+<script src="../assets/js/editor.js?v=20261214y"></script>
+<script src="../assets/js/aufgaben.js?v=20261214y"></script>
+<script src="../assets/js/concept-map.js?v=20261214y"></script>
 <script>
 (function(){
   var L = KR.laden(), R = L.reihe, sc = KR.h('div', {class:'scroll'}); document.getElementById('main').appendChild(sc);
@@ -43,7 +43,7 @@
   var ok = 0, ges = 0, cmok = 0, cmg = 0, fertig = 0;
   DATEN.KARTEN.forEach(function(k){ var p = AUFGABEN.pruefStand(k, L.karten[k.n]); ok += p.ok; ges += p.gesamt; var c = CM.stand(k.n, k.begriffe); cmok += c.ok; cmg += c.gesamt; if (L.karten[k.n] && L.karten[k.n].fertig) fertig++; });
   t += '<div class="box"><b>Deine Reihe in Zahlen</b><ul style="margin:6px 0 0;padding-left:20px"><li>Themen abgeschlossen: <b>' + fertig + ' von 9</b></li><li>Prüfaufgaben gelöst: <b>' + ok + ' von ' + ges + '</b></li><li>Neue Begriffe in der Concept Map verwendet: <b>' + cmok + ' von ' + cmg + '</b></li></ul>' +
-    '<div class="row" style="margin-top:8px"><a class="btn" href="conceptmap.html" style="display:inline-flex;align-items:center;text-decoration:none">Meine Concept Map</a><a class="btn" href="strategiekarte.html" style="display:inline-flex;align-items:center;text-decoration:none">Meine Strategiekarte</a></div></div>';
+    '<div class="row" style="margin-top:8px"><a class="btn" href="conceptmap.html" style="display:inline-flex;align-items:center;text-decoration:none">Meine Concept Map</a><a class="btn" href="strategiekarte.html?n=regeln" style="display:inline-flex;align-items:center;text-decoration:none">Meine Wenn-dann-Regeln</a></div></div>';
   t += '<div class="box yellow"><b>Feedback zur Reihe</b><p style="margin:4px 0 0">Deine Lehrkraft gibt dir dafür einen anonymen Bogen. Sichere jetzt deinen Lernstand (☰ → »Lernstand speichern«) und gib die Datei ab.</p></div></div></div>';
   sc.innerHTML = t;
   KR.$all('.chips[data-i]', sc).forEach(function(c){ c.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; R.ampelNachher[c.getAttribute('data-i')] = b.getAttribute('data-v'); c.innerHTML = ampel(b.getAttribute('data-v')); KR.speichern(); }; });
