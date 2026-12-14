@@ -91,10 +91,10 @@ var DATEN = (function(){
     schritte:[
       { titel:'Ohne Stab knacken', bloecke:[
         {t:'info', html:'Ein Bote wurde mit diesem Streifen abgefangen. Ein Stab wurde nicht gefunden.'},
-        {t:'geheim', text:'DINEEFNNRFTFABMRNEOUGGRERIGH'},
+        {t:'geheim', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'},
         {t:'info', html:'Auf dem Papier lässt sich ein Stab nachbauen: Passen um den Stab <i>n</i> Buchstaben, schreibst du den Geheimtext in Spalten mit je <i>n</i> Buchstaben nebeneinander und liest dann zeilenweise. Das Werkzeug macht genau das für dich.'},
-        {t:'tool', tool:'skytale', text:'DINEEFNNRFTFABMRNEOUGGRERIGH'},
-        {t:'check', id:'k2.klartext', q:'Wie lautet die Nachricht?', mono:true, hash:'101914d64507a9ce97e98d955f39947c9f86000d009dcdfb9d89c32246328c82'}
+        {t:'tool', tool:'skytale', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'},
+        {t:'check', id:'k2.klartext', q:'Wie lautet die Nachricht?', mono:true, hash:'0f46070d7498e1bb171cc508773c4fad4f76acd3509515a0709888dd8c4ac38a'}
       ]},
       { titel:'Abkürzung finden', bloecke:[
         {t:'info', html:'Der Geheimtext hat 28 Buchstaben.'},

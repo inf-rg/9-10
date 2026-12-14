@@ -38,7 +38,7 @@ Im antiken Sparta wickelte man einen Lederstreifen um einen Holzstab (die Skytal
 **Aufgabe 2 (Ohne Stab knacken):** Ein Bote wurde mit diesem Streifen abgefangen, ein Stab wurde nicht gefunden:
 
 ```
-DINEEFNNRFTFABMRNEOUGGRERIGH
+DLNEEUNNRGTFABMRUEOUSGREFIGH
 ```
 
 Auf dem Papier lässt sich ein Stab nachbauen: Passen um den Stab *n* Buchstaben, schreibt ihr den Geheimtext in Spalten mit je *n* Buchstaben untereinander und lest dann zeilenweise.
