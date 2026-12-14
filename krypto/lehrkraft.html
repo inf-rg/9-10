@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lehrkraft-Ansicht – Geheim ist geheim?</title>
-<link href="assets/css/fonts.css?v=20261214t" rel="stylesheet">
-<link href="assets/css/struktogramm.css?v=20261214t" rel="stylesheet">
+<link href="assets/css/fonts.css?v=20261214v" rel="stylesheet">
+<link href="assets/css/diagramm.css?v=20261214v" rel="stylesheet">
 <style>
 :root{--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--line:#d5dee8;--green:#2f9e55;--red:#c0392b;--orange:#f58220;--grey:#5b6f86}
 *{box-sizing:border-box}
@@ -40,11 +40,11 @@ textarea{width:100%;min-height:50px}
     <div class="small" style="margin-top:6px">Die Dateien werden nur in diesem Browser gelesen. Es wird nichts gespeichert oder hochgeladen.</div></div>
   <div id="out"></div>
 </main>
-<script src="assets/js/basis.js?v=20261214t"></script>
-<script src="assets/js/daten.js?v=20261214t"></script>
-<script src="assets/js/editor.js?v=20261214t"></script>
-<script src="assets/js/struktogramm.js?v=20261214t"></script>
-<script src="assets/js/aufgaben.js?v=20261214t"></script>
+<script src="assets/js/basis.js?v=20261214v"></script>
+<script src="assets/js/daten.js?v=20261214v"></script>
+<script src="assets/js/editor.js?v=20261214v"></script>
+<script src="assets/js/diagramm.js?v=20261214v"></script>
+<script src="assets/js/aufgaben.js?v=20261214v"></script>
 <script>
 (function(){
   'use strict';
@@ -110,9 +110,9 @@ textarea{width:100%;min-height:50px}
     antw: function(){
       var K = DATEN.karte(karteWahl), t = kartenWahl();
       bloecke(K).forEach(function(b){
-        if (!(b.t === 'text' || b.t === 'struktogramm' || b.t === 'tabelle' || b.t === 'zahl' || b.t === 'skala' || (b.t === 'wahl' && b.frei) || (b.t === 'tool' && b.tool === 'passwort'))) return;
+        if (!(b.t === 'text' || b.t === 'diagramm' || b.t === 'tabelle' || b.t === 'zahl' || b.t === 'skala' || (b.t === 'wahl' && b.frei) || (b.t === 'tool' && b.tool === 'passwort'))) return;
         t += '<h3 style="margin:14px 0 4px;color:var(--deep)">' + esc(b.q || 'Passwortrechner') + '</h3><table><tr><th style="width:170px">Name</th><th>Antwort</th></tr>';
-        SUS.forEach(function(s){ var a = ((k(s, karteWahl) || {}).antworten || {})[b.id]; t += '<tr><td><b>' + esc(name(s)) + '</b></td><td>' + format(b, a) + '</td></tr>'; });
+        SUS.forEach(function(s){ var aa = (k(s, karteWahl) || {}).antworten || {}, a = aa[b.id]; t += '<tr><td><b>' + esc(name(s)) + '</b></td><td>' + (b.t === 'diagramm' ? diagramm(aa, b.id) : format(b, a)) + '</td></tr>'; });
         t += '</table>';
       });
       return t;
@@ -149,12 +149,19 @@ textarea{width:100%;min-height:50px}
     }
   };
   var WR = [['laenge','Länge untersuchen'],['probieren','Alle Schlüssel ausprobieren'],['haeufigkeit','Buchstaben zählen'],['muster','Musterwörter suchen']];
+  function diagramm(aa, id){
+    var t = '';
+    [['stg', id, 'Struktogramm'], ['pap', id + '.pap', 'Programmablaufplan']].forEach(function(x){
+      var D = aa[x[1]]; if (!DIAGRAMM.anzahl(D)) return;
+      t += '<div class="small"><b>' + x[2] + '</b></div>' + DIAGRAMM.html(x[0], D) + '<details><summary class="small">als Text</summary><pre style="white-space:pre-wrap;margin:4px 0">' + esc(DIAGRAMM.alsText(D)) + '</pre></details>';
+    });
+    return t || '<span class="small">–</span>';
+  }
   function format(b, a){
     if (a == null || a === '') return '<span class="small">–</span>';
     if (b.t === 'tabelle') return '<table style="margin:0">' + a.map(function(z, ri){ return '<tr>' + b.cols.map(function(c, ci){ return '<td>' + (b.frei.indexOf(ci) >= 0 ? EDITOR.zuHtml((z && z[ci]) || '') : esc((b.zeilen[ri] || [])[ci] || '')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     if (b.t === 'wahl'){ var o = {}; b.opts.forEach(function(x){ o[x[0]] = x[1]; }); return [].concat(a).map(function(x){ return esc(o[x] || x); }).join(', '); }
     if (b.t === 'tool') return ['a','b','c'].map(function(x){ var r = a[x] || {}; return '(' + x + ') ' + esc(r.anz || '–') + (r.ok ? ' <span class="ok">✔</span>' : '') + ' · ' + esc(r.zeit || '–'); }).join('<br>');
-    if (b.t === 'struktogramm') return a.seq && a.seq.length ? STG.html(a) + '<details><summary class="small">als Text</summary><pre style="white-space:pre-wrap;margin:4px 0">' + esc(STG.alsText(a)) + '</pre></details>' : '<span class="small">–</span>';
     if (b.t === 'skala') return esc(a) + ' von 100 (' + esc(b.links) + ' → ' + esc(b.rechts) + ')';
     return '<div class="antwort">' + EDITOR.zuHtml(String(a)) + '</div>';
   }

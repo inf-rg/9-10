@@ -138,8 +138,8 @@ var DATEN = (function(){
       ]},
       { titel:'Algorithmus formulieren', bloecke:[
         {t:'info', html:'Ein Roboter soll beliebige Nachrichten mit beliebiger Verschiebung <i>k</i> verschlüsseln. Er kennt nur die Nummern der Buchstaben aus der Tabelle (A = 1 … Z = 26).'},
-        {t:'info', html:'Ein <b>Struktogramm</b> zeigt eine Handlungsanweisung als Bausteine: <b>Anweisung</b> (ein Schritt), <b>Schleife</b> (Schritte, die wiederholt werden) und <b>Verzweigung</b> (je nach Bedingung »ja« oder »nein«).'},
-        {t:'struktogramm', id:'k3.stg', q:'Baue eine genaue Handlungsanweisung als Struktogramm. Denke an den Übergang von Z nach A und an Leerzeichen.'},
+        {t:'info', html:'Eine Handlungsanweisung lässt sich als Diagramm darstellen. Du kannst wählen:<ul style="margin:6px 0 0;padding-left:20px"><li><b>Struktogramm</b>: Bausteine stehen als Kästen untereinander und ineinander.</li><li><b>Programmablaufplan</b>: Formen werden mit Pfeilen verbunden (Rechteck = Anweisung, Raute = Entscheidung, Parallelogramm = Ein-/Ausgabe).</li></ul>Beide kennen <b>Anweisung</b>, <b>Schleife</b> (Schritte werden wiederholt) und <b>Verzweigung</b> (je nach Bedingung »ja« oder »nein«).'},
+        {t:'diagramm', id:'k3.stg', q:'Stelle eine genaue Handlungsanweisung als Struktogramm oder als Programmablaufplan dar. Denke an den Übergang von Z nach A und an Leerzeichen.'},
         {t:'text', id:'k3.algo', q:'Notizen oder Handlungsanweisung in nummerierten Schritten (freiwillig)', rows:3, mono:true}
       ]},
       { titel:'Mias Fehler', bloecke:[

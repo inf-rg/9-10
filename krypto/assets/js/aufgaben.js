@@ -74,9 +74,10 @@ var AUFGABEN = (function(){
     return el;
   };
 
-  R.struktogramm = function(b, S, ctx){
+  /* Handlungsanweisung als Struktogramm oder Programmablaufplan (Editor im eigenen Fenster) */
+  R.diagramm = function(b, S, ctx){
     var t = task(b, ctx);
-    if (window.STG) STG.editor(t, b, S); else t.appendChild(h('div', null, 'Struktogramm-Editor fehlt.'));
+    if (window.DIAGRAMM) DIAGRAMM.block(t, b, S); else t.appendChild(h('div', null, 'Diagramm-Editor fehlt.'));
     return t;
   };
 
