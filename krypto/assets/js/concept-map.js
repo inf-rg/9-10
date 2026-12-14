@@ -24,12 +24,12 @@ var CM = (function(){
     var D = daten();
     var W = 774, H = 648;
     if (cfg.zentrum && !finde(D, cfg.zentrum)) D.knoten.push({id:nid(), text:cfg.zentrum, x:W / 2, y:H / 2, art:'zentrum', karte:cfg.karte});
-    var modus = null, wahl = null, erster = null;
+    var modus = null, wahl = null, erster = null, letzterTipp = {id:null, zeit:0};
 
     var wrap = h('div', {class:'cm'});
     wrap.innerHTML = '<div class="cm-area"><div class="cm-canvas"><svg></svg></div><div class="cm-hint"></div><div class="cm-status"></div></div>' +
       '<div class="cm-side"><div class="hd">Begriffe <span class="small" style="font-weight:700">– antippen zum Einfügen, auch mehrfach</span></div><div class="list"></div>' +
-      '<div class="cm-tools"><button class="btn" data-t="verb">↔ Verbinden</button><button class="btn" data-t="del">Löschen</button><button class="btn ghost" data-t="eigen">+ Eigener Begriff</button><button class="btn ghost" data-t="frage">+ Offene Frage</button></div></div>';
+      '<div class="cm-tools"><button class="btn" data-t="verb">↔ Verbinden</button><button class="btn" data-t="edit">Bearbeiten</button><button class="btn" data-t="del">Löschen</button><button class="btn ghost" data-t="eigen">+ Eigener Begriff</button><button class="btn ghost" data-t="text">+ Freier Text</button><button class="btn ghost" data-t="frage">+ Offene Frage</button></div></div>';
     root.appendChild(wrap);
     var area = $('.cm-area', wrap), canvas = $('.cm-canvas', area), svg = $('svg', area), list = $('.list', wrap);
     /* Die Leinwand hat immer 774 × 648 Punkte und wird in die verfügbare Fläche eingepasst –
@@ -46,16 +46,17 @@ var CM = (function(){
     $('.cm-hint', area).textContent = cfg.frage || 'Ordne die Begriffe und verbinde sie.';
 
     function speichern(){ KR.speichern(); }
-    function breite(t){ return String(t).length * 8.5 + 30; }
+    function breite(t){ var l = Math.max.apply(null, String(t).split('\n').map(function(z){ return z.length; })); return Math.min(l * 8.5 + 30, 250); }
+    function hoehe(text){ return String(text).split('\n').length * 19 + 24; }
     function freiePos(text){
-      var bw = breite(text);
+      var bw = breite(text), bh = hoehe(text);
       for (var ring = 1; ring < 9; ring++){
         var schritte = 6 + ring * 4;
         for (var a = 0; a < schritte; a++){
           var w = a / schritte * 2 * Math.PI + ring * .7;
           var x = W / 2 + Math.cos(w) * ring * 105, y = H / 2 + Math.sin(w) * ring * 75;
-          if (x - bw / 2 < 8 || x + bw / 2 > W - 8 || y < 50 || y > H - 50) continue;
-          var frei = D.knoten.every(function(k){ return Math.abs(k.x - x) > (bw + breite(k.text)) / 2 + 14 || Math.abs(k.y - y) > 62; });
+          if (x - bw / 2 < 8 || x + bw / 2 > W - 8 || y - bh / 2 < 34 || y + bh / 2 > H - 40) continue;
+          var frei = D.knoten.every(function(k){ return Math.abs(k.x - x) > (bw + breite(k.text)) / 2 + 14 || Math.abs(k.y - y) > (bh + hoehe(k.text)) / 2 + 36; });
           if (frei) return {x:x, y:y};
         }
       }
@@ -91,6 +92,8 @@ var CM = (function(){
       if (t === 'del') loeschen();
       if (t === 'eigen') eingabe('Eigener Begriff', 'z. B. Passwort, Messenger, Enigma …', function(v){ neuerKnoten(v, 'eigen'); });
       if (t === 'frage') eingabe('Offene Frage', 'Was möchtest du noch herausfinden?', function(v){ neuerKnoten(v, 'frage'); });
+      if (t === 'text') eingabe('Freier Text', 'z. B. eine Erklärung, ein Beispiel oder eine Begründung …', function(v){ neuerKnoten(v, 'text'); }, true);
+      if (t === 'edit') bearbeiten();
     };
     function werkzeuge(){
       $('[data-t=verb]', wrap).classList.toggle('on', modus === 'verb');
@@ -105,11 +108,22 @@ var CM = (function(){
       D.kanten = D.kanten.filter(function(x){ return x.a !== wahl && x.b !== wahl; });
       wahl = null; speichern(); zeichnen(); seite();
     }
-    function eingabe(titel, ph, fertig){
-      var d = KR.dialog('<h2>' + esc(titel) + '</h2><div class="row"><input type="text" id="cmin" placeholder="' + esc(ph) + '" style="flex:1" maxlength="60"><button class="btn or" id="cmok">Hinzufügen</button></div>');
-      var i = $('#cmin', d.el); i.focus();
-      function ok(){ var v = i.value.trim(); if (v){ d.zu(); fertig(v); } }
-      $('#cmok', d.el).onclick = ok; i.onkeydown = function(e){ if (e.key === 'Enter') ok(); };
+    function eingabe(titel, ph, fertig, mehrzeilig, start, knopf){
+      var feld = mehrzeilig ? '<textarea id="cmin" rows="5" maxlength="300" placeholder="' + esc(ph) + '" style="width:100%"></textarea>'
+                            : '<input type="text" id="cmin" placeholder="' + esc(ph) + '" style="flex:1" maxlength="60">';
+      var d = KR.dialog('<h2>' + esc(titel) + '</h2><div class="row"' + (mehrzeilig ? ' style="flex-direction:column;align-items:stretch"' : '') + '>' + feld +
+        '<button class="btn or" id="cmok"' + (mehrzeilig ? ' style="align-self:flex-end"' : '') + '>' + (knopf || 'Hinzufügen') + '</button></div>');
+      var i = $('#cmin', d.el); if (start) i.value = start; i.focus();
+      function ok(){ var v = i.value.replace(/\s+$/, '').replace(/^\s+/, ''); if (v){ d.zu(); fertig(v); } }
+      $('#cmok', d.el).onclick = ok; i.onkeydown = function(e){ if (e.key === 'Enter' && (!mehrzeilig || e.ctrlKey || e.metaKey)){ e.preventDefault(); ok(); } };
+    }
+    /* Freie Texte, eigene Begriffe und Fragen lassen sich ändern; Begriffe aus der Liste nicht */
+    function bearbeiten(id){
+      var k = knoten(id || wahl);
+      if (!k){ alert('Tippe zuerst einen freien Text, einen eigenen Begriff oder eine Frage an.'); return; }
+      if (k.art !== 'text' && k.art !== 'eigen' && k.art !== 'frage'){ alert('Begriffe aus der Liste und der Begriff in der Mitte lassen sich nicht umbenennen. Ergänze lieber einen freien Text.'); return; }
+      var titel = {text:'Freien Text bearbeiten', eigen:'Eigenen Begriff bearbeiten', frage:'Frage bearbeiten'}[k.art];
+      eingabe(titel, '', function(v){ k.text = v; speichern(); zeichnen(); seite(); }, k.art === 'text', k.text, 'Übernehmen');
     }
     function wortWahl(a, b, alt){
       var ka = knoten(a), kb = knoten(b);
@@ -137,7 +151,7 @@ var CM = (function(){
       $all('.cm-node', canvas).forEach(function(x){ x.remove(); });
       var neu = cfg.neu || [];
       D.knoten.forEach(function(k){
-        var cls = 'cm-node' + (k.art === 'zentrum' ? ' zentrum' : '') + (k.art === 'eigen' ? ' eigen' : '') + (k.art === 'frage' ? ' frage' : '') + (neu.indexOf(k.text) >= 0 ? ' neu' : '') + (wahl === k.id || erster === k.id ? ' sel' : '');
+        var cls = 'cm-node' + (k.art === 'zentrum' ? ' zentrum' : '') + (k.art === 'eigen' ? ' eigen' : '') + (k.art === 'frage' ? ' frage' : '') + (k.art === 'text' ? ' text' : '') + ((k.art === 'begriff' && neu.indexOf(k.text) >= 0) || (k.art === 'eigen' && cfg.karte && k.karte === cfg.karte) ? ' neu' : '') + (wahl === k.id || erster === k.id ? ' sel' : '');
         var el = h('div', {class:cls, 'data-id':k.id}, (k.art === 'frage' ? '? ' : '') + esc(k.text));
         el.style.left = k.x + 'px'; el.style.top = k.y + 'px';
         canvas.appendChild(el); ziehbar(el, k);
@@ -184,7 +198,15 @@ var CM = (function(){
             var vorh = D.kanten.filter(function(x){ return (x.a === a && x.b === k.id) || (x.b === a && x.a === k.id); })[0];
             wortWahl(a, k.id, vorh); zeichnen();
           }
-        } else { wahl = wahl === k.id ? null : k.id; zeichnen(); }
+        } else {
+          // Doppeltipp (zweimal dieselbe Karte innerhalb von 450 ms): bearbeiten
+          var jetzt = Date.now();
+          if (letzterTipp.id === k.id && jetzt - letzterTipp.zeit < 450 && (k.art === 'text' || k.art === 'eigen' || k.art === 'frage')){
+            letzterTipp = {id:null, zeit:0}; wahl = k.id; zeichnen(); bearbeiten(k.id); return;
+          }
+          letzterTipp = {id:k.id, zeit:jetzt};
+          wahl = wahl === k.id ? null : k.id; zeichnen();
+        }
       });
     }
     function skala(){ return KR.skala() * F; }

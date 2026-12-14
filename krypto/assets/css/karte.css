@@ -117,6 +117,7 @@ small,.small{font-size:13.5px;color:var(--grey);font-weight:700}
 .cm-node.neu{background:#fff3b0}
 .cm-node.eigen{border-style:dashed}
 .cm-node.frage{border-style:dashed;border-color:#8a99ab;color:#4b5c70;font-style:italic}
+.cm-node.text{white-space:pre-wrap;max-width:250px;text-align:left;font-weight:600;font-size:13.5px;line-height:1.35;background:#fffdf6;border:2px solid #c9b77a;border-radius:6px;color:#3a3220}
 .cm-node.zentrum{background:var(--deep);color:#fff;font-size:16px}
 .cm-node.sel{box-shadow:0 0 0 4px var(--acc)}
 .cm-side{border-left:2px solid var(--line);background:#fff;display:flex;flex-direction:column;overflow:hidden}

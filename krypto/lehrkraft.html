@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lehrkraft-Ansicht – Geheim ist geheim?</title>
-<link href="assets/css/fonts.css?v=20261214d" rel="stylesheet">
+<link href="assets/css/fonts.css?v=20261214f" rel="stylesheet">
 <style>
 :root{--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--line:#d5dee8;--green:#2f9e55;--red:#c0392b;--orange:#f58220;--grey:#5b6f86}
 *{box-sizing:border-box}
@@ -39,10 +39,10 @@ textarea{width:100%;min-height:50px}
     <div class="small" style="margin-top:6px">Die Dateien werden nur in diesem Browser gelesen. Es wird nichts gespeichert oder hochgeladen.</div></div>
   <div id="out"></div>
 </main>
-<script src="assets/js/basis.js?v=20261214d"></script>
-<script src="assets/js/daten.js?v=20261214d"></script>
-<script src="assets/js/editor.js?v=20261214d"></script>
-<script src="assets/js/aufgaben.js?v=20261214d"></script>
+<script src="assets/js/basis.js?v=20261214f"></script>
+<script src="assets/js/daten.js?v=20261214f"></script>
+<script src="assets/js/editor.js?v=20261214f"></script>
+<script src="assets/js/aufgaben.js?v=20261214f"></script>
 <script>
 (function(){
   'use strict';
@@ -133,9 +133,9 @@ textarea{width:100%;min-height:50px}
       SUS.forEach(function(s){
         var D = s.d.conceptmap || {knoten:[], kanten:[]}, byId = {};
         D.knoten.forEach(function(x){ byId[x.id] = x; });
-        t += '<h3 style="margin:14px 0 4px;color:var(--deep)">' + esc(name(s)) + ' <span class="small">' + D.knoten.length + ' Begriffe · ' + D.kanten.length + ' Verbindungen</span></h3><table><tr><th>Verbindungen</th><th style="width:30%">Eigene Begriffe</th><th style="width:30%">Offene Fragen</th></tr><tr><td>' +
+        t += '<h3 style="margin:14px 0 4px;color:var(--deep)">' + esc(name(s)) + ' <span class="small">' + D.knoten.length + ' Begriffe · ' + D.kanten.length + ' Verbindungen</span></h3><table><tr><th>Verbindungen</th><th style="width:30%">Eigene Begriffe und freie Texte</th><th style="width:30%">Offene Fragen</th></tr><tr><td>' +
           D.kanten.map(function(e){ var a = byId[e.a], b = byId[e.b]; return a && b ? esc(a.text) + ' <i>' + esc(e.wort) + '</i> ' + esc(b.text) : ''; }).filter(Boolean).join('<br>') + '</td><td>' +
-          D.knoten.filter(function(x){ return x.art === 'eigen'; }).map(function(x){ return esc(x.text); }).join(', ') + '</td><td>' +
+          D.knoten.filter(function(x){ return x.art === 'eigen'; }).map(function(x){ return esc(x.text); }).join(', ') + D.knoten.filter(function(x){ return x.art === 'text'; }).map(function(x){ return '<div style="margin-top:4px;padding:3px 6px;background:#fffdf6;border:1px solid #c9b77a;border-radius:4px;white-space:pre-wrap">' + esc(x.text) + '</div>'; }).join('') + '</td><td>' +
           D.knoten.filter(function(x){ return x.art === 'frage'; }).map(function(x){ return esc(x.text); }).join('<br>') + '</td></tr></table>';
       });
       return t;
