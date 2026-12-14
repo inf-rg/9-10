@@ -90,11 +90,14 @@ var DATEN = (function(){
     strategien:['laenge','probieren'],
     schritte:[
       { titel:'Ohne Stab knacken', bloecke:[
-        {t:'info', html:'Ein Bote wurde mit diesem Streifen abgefangen. Ein Stab wurde nicht gefunden.'},
-        {t:'geheim', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'},
-        {t:'info', html:'Auf dem Papier lässt sich ein Stab nachbauen: Passen um den Stab <i>n</i> Buchstaben, schreibst du den Geheimtext in Spalten mit je <i>n</i> Buchstaben nebeneinander und liest dann zeilenweise. Das Werkzeug macht genau das für dich.'},
-        {t:'tool', tool:'skytale', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'},
-        {t:'check', id:'k2.klartext', q:'Wie lautet die Nachricht?', mono:true, hash:'0f46070d7498e1bb171cc508773c4fad4f76acd3509515a0709888dd8c4ac38a'}
+        {t:'info', html:'Ein Bote wurde mit einem Papierstreifen abgefangen. Einen Stab hatte er nicht dabei. <b>Ihr erhaltet eine Kopie dieses Streifens.</b>'},
+        {t:'streifen', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH', unter:'Der abgefangene Streifen – so liegt er vor euch.'},
+        {t:'info', html:'<b>Knackt die Nachricht mit dem Papierstreifen.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Wickelt den Streifen um Stifte unterschiedlicher Dicke (Bleistift, Textmarker, Klebestift …), bis ihr längs des Stifts lesen könnt.</li><li>Oder schneidet den Streifen in gleich lange Stücke, legt sie senkrecht nebeneinander und lest zeilenweise quer.</li></ul>Notiert, wie viele Buchstaben um den Stab passen.'},
+        {t:'digital', id:'k2.digital', knopf:'Überprüfe digital', bloecke:[
+          {t:'info', html:'Auf dem Bildschirm lässt sich ein Stab nachbauen: Passen um den Stab <i>n</i> Buchstaben, schreibst du den Geheimtext in Spalten mit je <i>n</i> Buchstaben nebeneinander und liest dann zeilenweise. Das Werkzeug macht genau das für dich.'},
+          {t:'tool', tool:'skytale', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'},
+          {t:'check', id:'k2.klartext', q:'Wie lautet die Nachricht?', mono:true, hash:'0f46070d7498e1bb171cc508773c4fad4f76acd3509515a0709888dd8c4ac38a'}
+        ]}
       ]},
       { titel:'Abkürzung finden', bloecke:[
         {t:'info', html:'Der Geheimtext hat 28 Buchstaben.'},
@@ -113,7 +116,7 @@ var DATEN = (function(){
       ]}
     ],
     tipps:{
-      0:['Was weißt du sicher über den Geheimtext? Zähle nach.','Stelle n im Werkzeug nacheinander ein. Achte darauf, ob die letzte Spalte voll wird.','Probiere n = 4 und lies die erste Zeile.'],
+      0:['Was weißt du sicher über den Streifen? Zähle die Buchstaben.','Probiert nacheinander Stücke mit 2, 3, 4 … Buchstaben. Achtet darauf, ob das letzte Stück voll wird.','Probiert Stücke mit je 4 Buchstaben (bzw. einen Stift, um den genau 4 Buchstaben passen) und lest die erste Zeile.'],
       1:['Wenn in jede Spalte n Buchstaben passen, müssen alle Spalten voll werden.','Für welche Zahlen geht 28 ohne Rest auf?','1 und 28 zählen nicht: Dann ändert sich gar nichts.']
     },
     begriffe:['Skytale','Transposition','Schlüsselraum'],

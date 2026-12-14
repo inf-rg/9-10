@@ -159,7 +159,8 @@
     sc.appendChild(h('h2', null, esc(schritt.titel)));
     var nr = 0;
     schritt.bloecke.forEach(function(b){
-      var el = AUFGABEN.block(b, S, {karte:n, nr: (b.t === 'info' || b.t === 'geheim' || b.t === 'tool') ? 0 : ++nr, schrittStart:S.schrittZeit[cur]});
+      var el = AUFGABEN.block(b, S, {karte:n, nr: (b.t === 'info' || b.t === 'geheim' || b.t === 'tool' || b.t === 'streifen') ? 0 : (b.t === 'digital' ? nr : ++nr), schrittStart:S.schrittZeit[cur]});
+      if (b.t === 'digital') nr += b.bloecke.filter(function(x){ return !/^(info|geheim|tool|streifen)$/.test(x.t); }).length;
       if (el) sc.appendChild(el);
     });
   }

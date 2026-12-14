@@ -23,6 +23,50 @@ var AUFGABEN = (function(){
   R.info = function(b){ return h('div', {class:'box ' + (b.cls || '')}, b.html); };
   R.geheim = function(b){ var p = h('pre', {class:'geheim'}); p.textContent = b.text; if (b.code){ p.style.color = '#d7ecff'; p.style.fontSize = '15px'; p.style.letterSpacing = '0'; } return p; };
 
+  /* Stilisierter Papierstreifen (Skytale) */
+  R.streifen = function(b){
+    var t = String(b.text), cw = 26, pad = 18, w = t.length * cw + 2 * pad, hh = 46, y0 = 10;
+    var zz = function(x0, links){ var d = '', k; for (k = 0; k <= 6; k++){ var y = y0 + k * hh / 6, dx = (k % 2 ? 5 : 0); d += (k ? ' L' : 'M') + (links ? x0 + dx : x0 - dx) + ' ' + y; } return d; };
+    var rand = zz(4, true).replace(/^M/, 'M') + ' L' + (w - 4) + ' ' + (y0 + hh) + ' ' + zz(w - 4, false).split(' L').reverse().join(' L').replace(/^M/, '') + ' Z';
+    var pfad = 'M4 ' + y0 + ' L' + (w - 4) + ' ' + y0 + ' L' + (w - 9) + ' ' + (y0 + hh / 6) + ' L' + (w - 4) + ' ' + (y0 + hh / 3) + ' L' + (w - 9) + ' ' + (y0 + hh / 2) + ' L' + (w - 4) + ' ' + (y0 + 2 * hh / 3) + ' L' + (w - 9) + ' ' + (y0 + 5 * hh / 6) + ' L' + (w - 4) + ' ' + (y0 + hh) +
+      ' L4 ' + (y0 + hh) + ' L9 ' + (y0 + 5 * hh / 6) + ' L4 ' + (y0 + 2 * hh / 3) + ' L9 ' + (y0 + hh / 2) + ' L4 ' + (y0 + hh / 3) + ' L9 ' + (y0 + hh / 6) + ' Z';
+    var g = '';
+    for (var i = 0; i < t.length; i++){
+      var x = pad + i * cw + cw / 2, rot = ((i * 37) % 7 - 3) * 0.9;
+      g += '<text x="' + x + '" y="' + (y0 + hh / 2 + 8) + '" transform="rotate(' + rot + ' ' + x + ' ' + (y0 + hh / 2) + ')">' + esc(t[i]) + '</text>';
+    }
+    var svg = '<svg class="streifen" viewBox="0 0 ' + w + ' ' + (hh + 2 * y0 + 6) + '" role="img" aria-label="Papierstreifen mit dem Text ' + esc(t) + '">' +
+      '<g transform="rotate(-1.2 ' + w / 2 + ' ' + (y0 + hh / 2) + ')">' +
+      '<path d="' + pfad + '" fill="#000" opacity=".12" transform="translate(3 4)"/>' +
+      '<path d="' + pfad + '" fill="#f3e3bf" stroke="#c9ad78" stroke-width="1.2"/>' +
+      '<path d="M12 ' + (y0 + 6) + ' L' + (w - 12) + ' ' + (y0 + 6) + '" stroke="#e2cc9c" stroke-width="1"/>' +
+      '<path d="M12 ' + (y0 + hh - 6) + ' L' + (w - 12) + ' ' + (y0 + hh - 6) + '" stroke="#e2cc9c" stroke-width="1"/>' +
+      '<g class="buchst">' + g + '</g></g></svg>';
+    var el = h('div', {class:'streifen-box'}, svg + (b.unter ? '<div class="small" style="text-align:center">' + b.unter + '</div>' : ''));
+    return el;
+  };
+
+  /* Aufklappbarer Teil »Überprüfe digital« */
+  R.digital = function(b, S, ctx){
+    var el = h('div', {class:'digital'});
+    var inner = h('div', {class:'digital-inhalt'});
+    var knopf = h('button', {class:'btn deep'}, '💻 ' + esc(b.knopf || 'Überprüfe digital'));
+    function oeffnen(){
+      if (inner.childNodes.length) return;
+      var nr = ctx.nr || 0;
+      b.bloecke.forEach(function(x){
+        var e = block(x, S, {karte:ctx.karte, nr:(x.t === 'info' || x.t === 'geheim' || x.t === 'tool' || x.t === 'streifen') ? 0 : ++nr, schrittStart:ctx.schrittStart});
+        if (e) inner.appendChild(e);
+      });
+      knopf.style.display = 'none';
+      if (KR.fuelleSpaeter) KR.fuelleSpaeter(inner);
+    }
+    knopf.onclick = function(){ S.antworten[b.id] = true; KR.speichern(); oeffnen(); };
+    el.appendChild(knopf); el.appendChild(inner);
+    if (S.antworten[b.id] || (S.geprueft && b.bloecke.some(function(x){ return x.id && S.geprueft[x.id]; }))) oeffnen();
+    return el;
+  };
+
   R.text = function(b, S, ctx){
     var t = task(b, ctx), ta = h('textarea', {rows:b.rows || 3, class:'fill' + (b.mono ? ' mono' : '')});
     ta.value = S.antworten[b.id] || '';
@@ -186,7 +230,8 @@ var AUFGABEN = (function(){
   /* Wie viele Prüfaufgaben einer Karte sind gelöst? (für Abschluss, Lernplan, Lehrkraft-Ansicht) */
   function pruefIds(K){
     var ids = [];
-    K.schritte.forEach(function(s){ s.bloecke.forEach(function(b){
+    function alle(bl){ var a = []; bl.forEach(function(b){ a.push(b); if (b.bloecke) a = a.concat(alle(b.bloecke)); }); return a; }
+    K.schritte.forEach(function(s){ alle(s.bloecke).forEach(function(b){
       if ((b.t === 'check' || b.t === 'zuord' || (b.t === 'wahl' && b.hash)) && b.id) ids.push(b.id);
       if (b.t === 'tool' && b.texte) b.texte.forEach(function(x){ ids.push(x.id); });
       if (b.t === 'tool' && b.tool === 'schloss') ids.push(b.id);
