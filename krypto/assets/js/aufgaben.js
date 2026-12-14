@@ -30,7 +30,7 @@ var AUFGABEN = (function(){
     ta.oninput = function(){ S.antworten[b.id] = ta.value; KR.speichern(); tab(); };
     tab();
     t.appendChild(ta);
-    if (!b.mono && window.EDITOR){ var r = h('div', {class:'ed-zeile'}); r.appendChild(EDITOR.knopf(ta, b.q)); t.appendChild(r); }
+    if (window.EDITOR){ var r = h('div', {class:'ed-zeile'}); r.appendChild(EDITOR.knopf(ta, b.q)); t.appendChild(r); }
     return t;
   };
 
@@ -154,6 +154,7 @@ var AUFGABEN = (function(){
       tb += '</tr>';
     });
     t.appendChild(h('div', null, tb + '</table>'));
+    if (window.EDITOR) EDITOR.zellen(t, b.q);
     $all('[data-r]', t).forEach(function(x){
       var ev = x.tagName === 'SELECT' ? 'change' : 'input';
       x.addEventListener(ev, function(){

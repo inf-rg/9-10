@@ -197,3 +197,7 @@ textarea.hat-tabelle{font-family:Consolas,'Courier New',monospace;font-size:15px
 .ed-groesse{font-weight:900;color:var(--deep)}
 html.klein .dlg.editor{width:98vw;height:94vh}
 html.klein .ed-fuss .small{display:none}
+td.ed-zelle{position:relative}
+td.ed-zelle textarea{padding-right:34px}
+.ed-mini{position:absolute;right:10px;top:9px;width:28px;height:28px;padding:0;border:1.5px solid #b9c8d8;border-radius:7px;background:var(--soft);color:var(--deep);font-size:14px;line-height:1}
+.ed-mono .ed-flaeche{font-family:Consolas,'Courier New',monospace;font-size:15px;white-space:pre-wrap}

@@ -162,6 +162,7 @@ var WERKZEUGE = (function(){
     var t = '<p class="small" style="margin:0 0 6px">Formuliere für jede Strategie, wann sie passt und wann nicht. Die Karte findest du später im Menü unter »Meine Strategiekarte«.</p><table class="t"><tr><th style="width:180px">Strategie</th><th>Passt, wenn …</th><th>Passt nicht, wenn …</th></tr>';
     REGELN.forEach(function(r){ var v = L.strategiekarte[r[0]] || {}; t += '<tr><td><b>' + esc(r[1]) + '</b></td><td><textarea data-s="' + r[0] + '" data-f="passt" rows="2">' + esc(v.passt || '') + '</textarea></td><td><textarea data-s="' + r[0] + '" data-f="nicht" rows="2">' + esc(v.nicht || '') + '</textarea></td></tr>'; });
     el.appendChild(h('div', null, t + '</table>'));
+    if (window.EDITOR) EDITOR.zellen(el, 'Strategiekarte');
     $all('textarea', el).forEach(function(x){ x.oninput = function(){ var s = x.getAttribute('data-s'); L.strategiekarte[s] = L.strategiekarte[s] || {}; L.strategiekarte[s][x.getAttribute('data-f')] = x.value; KR.speichern(); }; });
   }
 

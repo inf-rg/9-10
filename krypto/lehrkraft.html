@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lehrkraft-Ansicht – Geheim ist geheim?</title>
-<link href="assets/css/fonts.css?v=20261214b" rel="stylesheet">
+<link href="assets/css/fonts.css?v=20261214c" rel="stylesheet">
 <style>
 :root{--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--line:#d5dee8;--green:#2f9e55;--red:#c0392b;--orange:#f58220;--grey:#5b6f86}
 *{box-sizing:border-box}
@@ -39,10 +39,10 @@ textarea{width:100%;min-height:50px}
     <div class="small" style="margin-top:6px">Die Dateien werden nur in diesem Browser gelesen. Es wird nichts gespeichert oder hochgeladen.</div></div>
   <div id="out"></div>
 </main>
-<script src="assets/js/basis.js?v=20261214b"></script>
-<script src="assets/js/daten.js?v=20261214b"></script>
-<script src="assets/js/editor.js?v=20261214b"></script>
-<script src="assets/js/aufgaben.js?v=20261214b"></script>
+<script src="assets/js/basis.js?v=20261214c"></script>
+<script src="assets/js/daten.js?v=20261214c"></script>
+<script src="assets/js/editor.js?v=20261214c"></script>
+<script src="assets/js/aufgaben.js?v=20261214c"></script>
 <script>
 (function(){
   'use strict';
@@ -124,7 +124,7 @@ textarea{width:100%;min-height:50px}
           t += '<td>' + (p.strategie ? '<b>' + esc(DATEN.STRATEGIEN[p.strategie].name) + '</b>' : '–') + (p.warum ? '<div class="small">' + esc(p.warum) + '</div>' : '') + (r.wirkung ? '<div>wirkte: ' + esc(r.wirkung) + '</div>' : '') + (r.weiter ? '<div>nächstes Mal: ' + esc(r.weiter) + (r.wie ? ' – ' + esc(r.wie) : '') + '</div>' : '') + '</td>';
         });
         var sk = s.d.strategiekarte || {};
-        t += '<td>' + WR.map(function(x){ var v = sk[x[0]]; return v ? '<div><b>' + x[1] + ':</b> passt, wenn ' + esc(v.passt || '…') + '; nicht, wenn ' + esc(v.nicht || '…') + '</div>' : ''; }).join('') + '</td></tr>';
+        t += '<td>' + WR.map(function(x){ var v = sk[x[0]]; return v ? '<div class="antwort"><b>' + x[1] + ':</b> passt, wenn ' + EDITOR.zuHtml(v.passt || '…') + ' nicht, wenn ' + EDITOR.zuHtml(v.nicht || '…') + '</div>' : ''; }).join('') + '</td></tr>';
       });
       return t + '</table>';
     },
@@ -149,7 +149,7 @@ textarea{width:100%;min-height:50px}
   var WR = [['laenge','Länge untersuchen'],['probieren','Alle Schlüssel ausprobieren'],['haeufigkeit','Buchstaben zählen'],['muster','Musterwörter suchen']];
   function format(b, a){
     if (a == null || a === '') return '<span class="small">–</span>';
-    if (b.t === 'tabelle') return '<table style="margin:0">' + a.map(function(z, ri){ return '<tr>' + b.cols.map(function(c, ci){ return '<td>' + esc(b.frei.indexOf(ci) >= 0 ? (z && z[ci]) || '' : (b.zeilen[ri] || [])[ci] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    if (b.t === 'tabelle') return '<table style="margin:0">' + a.map(function(z, ri){ return '<tr>' + b.cols.map(function(c, ci){ return '<td>' + (b.frei.indexOf(ci) >= 0 ? EDITOR.zuHtml((z && z[ci]) || '') : esc((b.zeilen[ri] || [])[ci] || '')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     if (b.t === 'wahl'){ var o = {}; b.opts.forEach(function(x){ o[x[0]] = x[1]; }); return [].concat(a).map(function(x){ return esc(o[x] || x); }).join(', '); }
     if (b.t === 'tool') return ['a','b','c'].map(function(x){ var r = a[x] || {}; return '(' + x + ') ' + esc(r.anz || '–') + (r.ok ? ' <span class="ok">✔</span>' : '') + ' · ' + esc(r.zeit || '–'); }).join('<br>');
     if (b.t === 'skala') return esc(a) + ' von 100 (' + esc(b.links) + ' → ' + esc(b.rechts) + ')';

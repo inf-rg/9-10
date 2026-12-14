@@ -223,17 +223,29 @@ var EDITOR = (function(){
         ta.focus();
       } });
     var ed = create({ html:zuHtml(ta.value), rows:8 });
+    if (ta.classList.contains('mono')) ed.classList.add('ed-mono');
     $('.ed-platz', d.el).appendChild(ed);
     $('.ed-ok', d.el).onclick = d.zu;
     setTimeout(ed.fokus, 30);
     return d;
   }
   /* Knopf »✎ Editor« zu einem Textfeld */
-  function knopf(ta, titel){
-    var b = h('button', {type:'button', class:'btn ghost ed-knopf', title:'Im Editor öffnen: Formatierungen und Tabellen'}, '✎ Editor');
+  function knopf(ta, titel, mini){
+    var b = h('button', {type:'button', class:mini ? 'ed-mini' : 'btn ghost ed-knopf', title:'Im Editor öffnen: Formatierungen und Tabellen', 'aria-label':'Im Editor öffnen'}, mini ? '✎' : '✎ Editor');
     b.onclick = function(){ oeffne(ta, titel); };
     return b;
   }
+  /* Kleiner ✎-Knopf in jeder Tabellenzelle mit Textfeld */
+  function zellen(root, titel){
+    $all('td > textarea', root).forEach(function(ta){
+      var td = ta.parentNode; if ($('.ed-mini', td)) return;
+      td.classList.add('ed-zelle');
+      var th = td.closest('table').rows[0].cells[td.cellIndex];
+      var zeile = td.parentNode.cells[0];
+      var t = (titel ? titel + ' – ' : '') + (th ? th.textContent : '') + (zeile && zeile !== td && zeile.textContent.trim() ? ' (' + zeile.textContent.trim() + ')' : '');
+      td.appendChild(knopf(ta, t, true));
+    });
+  }
 
-  return { create:create, oeffne:oeffne, knopf:knopf, bereinige:bereinige, zuText:zuText, zuHtml:zuHtml, istHtml:istHtml };
+  return { create:create, oeffne:oeffne, knopf:knopf, zellen:zellen, bereinige:bereinige, zuText:zuText, zuHtml:zuHtml, istHtml:istHtml };
 })();
