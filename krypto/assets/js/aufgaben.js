@@ -26,8 +26,12 @@ var AUFGABEN = (function(){
   R.text = function(b, S, ctx){
     var t = task(b, ctx), ta = h('textarea', {rows:b.rows || 3, class:'fill' + (b.mono ? ' mono' : '')});
     ta.value = S.antworten[b.id] || '';
-    ta.oninput = function(){ S.antworten[b.id] = ta.value; KR.speichern(); };
-    t.appendChild(ta); return t;
+    function tab(){ ta.classList.toggle('hat-tabelle', /^\s*\|.*\|\s*$/m.test(ta.value)); }
+    ta.oninput = function(){ S.antworten[b.id] = ta.value; KR.speichern(); tab(); };
+    tab();
+    t.appendChild(ta);
+    if (!b.mono && window.EDITOR){ var r = h('div', {class:'ed-zeile'}); r.appendChild(EDITOR.knopf(ta, b.q)); t.appendChild(r); }
+    return t;
   };
 
   R.zahl = function(b, S, ctx){

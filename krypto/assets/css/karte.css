@@ -169,3 +169,31 @@ html.hoch .cm,html.klein .cm{grid-template-columns:1fr;grid-template-rows:1fr 21
 html.hoch .cm-side,html.klein .cm-side{border-left:0;border-top:2px solid var(--line)}
 html.hoch .cm-side .list,html.klein .cm-side .list{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
 html.hoch .cm-side .list .small,html.klein .cm-side .list .small{width:100%}
+
+/* Editor (eigenes Fenster zu einem Textfeld) */
+.ed-zeile{display:flex;justify-content:flex-end;margin-top:6px}
+.ed-knopf{min-height:34px;font-size:14px;padding:0 12px}
+.dlg.editor{width:94%;height:92%;max-height:none;display:flex;flex-direction:column}
+.dlg.editor .close{align-self:flex-end;margin-bottom:-38px}
+.dlg.editor h2{margin-right:140px}
+textarea.hat-tabelle{font-family:Consolas,'Courier New',monospace;font-size:15px;white-space:pre;overflow-x:auto}
+.ed-platz{flex:1;min-height:0;display:flex}
+.ed{flex:1;display:flex;flex-direction:column;border:2px solid #b9c8d8;border-radius:10px;overflow:hidden;background:#fff}
+.ed-leiste{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;background:var(--soft);border-bottom:2px solid var(--line)}
+.ed-leiste button{min-width:40px;height:38px;padding:0 10px;border:2px solid #b9c8d8;border-radius:8px;background:#fff;color:var(--deep);font:800 15px Nunito,sans-serif}
+.ed-leiste button.an{background:var(--deep);border-color:var(--deep);color:#fff}
+.ed-sep{width:2px;height:26px;background:var(--line);margin:0 4px}
+.ed-tab{display:none;gap:4px;flex-wrap:wrap;padding-left:6px;border-left:2px solid var(--line)}
+.ed.in-tabelle .ed-tab{display:flex}
+.ed-tab button{background:#fff6d6;border-color:#f3d77a}
+.ed-flaeche{flex:1;overflow:auto;padding:10px 12px;font-size:16px;line-height:1.5;outline:none;-webkit-user-select:text;user-select:text}
+.ed-flaeche table,.antwort table{border-collapse:collapse;margin:6px 0;min-width:40%}
+.ed-flaeche td,.ed-flaeche th,.antwort td,.antwort th{border:1.5px solid #8aa0b8;padding:4px 8px;min-width:60px;vertical-align:top}
+.ed-flaeche ul,.ed-flaeche ol{margin:4px 0;padding-left:26px}
+.ed-fuss{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.ed-raster{display:grid;grid-template-columns:repeat(6,44px);gap:5px;margin:8px 0}
+.ed-raster button{width:44px;height:44px;border:2px solid #b9c8d8;border-radius:6px;background:#fff}
+.ed-raster button.an{background:var(--blue);border-color:var(--deep)}
+.ed-groesse{font-weight:900;color:var(--deep)}
+html.klein .dlg.editor{width:98vw;height:94vh}
+html.klein .ed-fuss .small{display:none}

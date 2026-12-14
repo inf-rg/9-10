@@ -187,9 +187,10 @@ var KR = (function(){
   /* ---------- Dialog ---------- */
   function dialog(html, opt){
     opt = opt || {};
-    var ov = h('div', {class:'ov'}), d = h('div', {class:'dlg' + (opt.wide ? ' wide' : '')}, '<button class="btn ghost close">Schließen ✕</button>' + html);
+    var ov = h('div', {class:'ov'}), d = h('div', {class:'dlg' + (opt.wide ? ' wide' : '') + (opt.editor ? ' editor' : '')}, '<button class="btn ghost close">Schließen ✕</button>' + html);
     ov.appendChild(d); ($('#stage') || document.body).appendChild(ov);
-    function zu(){ ov.remove(); if (opt.zu) opt.zu(); }
+    var offen = true;
+    function zu(){ if (!offen) return; offen = false; ov.remove(); if (opt.zu) opt.zu(); }
     $('.close', d).onclick = zu;
     ov.addEventListener('click', function(e){ if (e.target === ov) zu(); });
     return { el:d, zu:zu };
