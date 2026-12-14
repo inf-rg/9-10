@@ -1,5 +1,5 @@
 /* Werkzeuge der Lernkarten: Skytale-Raster, Alphabet, Caesar-Scheibe, Häufigkeitsanalyse, Werkstatt (Karte 6)
-   mit Ersetzungstabelle, Strategieregeln, Schloss-Simulation, Metadaten, Passwortrechner.
+   mit Ersetzungstabelle, Strategieregeln, Schloss-Simulation, RSA-Rechner, Metadaten, Passwortrechner.
    Lizenz: CC BY-NC-SA 4.0, Carsten Reinhardt, Rhein-Gymnasium Köln. */
 var WERKZEUGE = (function(){
   'use strict';
@@ -262,6 +262,29 @@ var WERKZEUGE = (function(){
     };
   }
 
-  return { skytale:skytale, alphabet:alphabet, caesar:caesar, haeufigkeit:haeufigkeit, werkstatt:werkstatt,
+  /* ---------- RSA-Rechner (Karte 7) ---------- */
+  function rsa(el){
+    kopf(el, 'RSA-Rechner');
+    var w = h('div'); el.appendChild(w);
+    w.innerHTML = '<div class="row" style="flex-wrap:wrap;gap:8px"><b>Zahl</b><input type="number" inputmode="numeric" min="0" max="32" value="2" class="rz" style="width:90px">' +
+      '<b>hoch</b><div class="chips rk" style="margin:0"><button class="chip on" data-k="3">3 (öffentlich)</button><button class="chip" data-k="7">7 (privat)</button></div>' +
+      '<b>Rest beim Teilen durch 33</b></div><div class="rr" style="margin-top:8px"></div>';
+    var k = 3, z = $('.rz', w);
+    function rechne(){
+      var m = parseInt(z.value, 10), out = $('.rr', w);
+      if (isNaN(m) || m < 0 || m > 32){ out.innerHTML = '<span class="small" style="color:var(--red)">Gib eine ganze Zahl von 0 bis 32 ein.</span>'; return; }
+      var p = 1, i; for (i = 0; i < k; i++) p *= m;        /* höchstens 32^7 ≈ 3,4·10^10, exakt darstellbar */
+      var q = Math.floor(p / 33), r = p - q * 33;
+      var buch = r >= 1 && r <= 26 ? ' = Buchstabe <b>' + ABC[r - 1] + '</b>' : '';
+      out.innerHTML = '<div class="mono" style="font-size:17px;line-height:1.7">' + m + '<sup>' + k + '</sup> = ' + p.toLocaleString('de-DE') + '<br>' +
+        p.toLocaleString('de-DE') + ' : 33 = ' + q.toLocaleString('de-DE') + ' Rest <b style="font-size:20px">' + r + '</b></div>' +
+        '<div style="margin-top:4px">Ergebnis: <b style="font-size:20px">' + r + '</b>' + buch + '</div>';
+    }
+    z.oninput = rechne;
+    $('.rk', w).onclick = function(e){ var x = e.target.closest('button'); if (!x) return; k = +x.getAttribute('data-k'); $all('.rk .chip', w).forEach(function(c){ c.classList.toggle('on', c === x); }); rechne(); };
+    rechne();
+  }
+
+  return { rsa:rsa, skytale:skytale, alphabet:alphabet, caesar:caesar, haeufigkeit:haeufigkeit, werkstatt:werkstatt,
     strategieregeln:strategieregeln, schloss:schloss, metadaten:metadaten, passwort:passwort, REGELN:REGELN };
 })();

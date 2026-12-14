@@ -310,10 +310,11 @@ var DATEN = (function(){
   },
 
   /* ===================================================== Karte 7 */
-  { n:7, titel:'Das Schlüsselproblem', kurz:'Vorhängeschlösser, Ende-zu-Ende',
+  { n:7, titel:'Das Schlüsselproblem', kurz:'Vorhängeschlösser, Ende-zu-Ende, RSA',
     leitfrage:'Wie kommt der Schlüssel sicher zu Ben, wenn der Bote alles mitliest?',
     kann:['Ich kann das Problem der Schlüsselübergabe beschreiben.',
-          'Ich kann die Idee der Ende-zu-Ende-Verschlüsselung erklären.'],
+          'Ich kann die Idee der Ende-zu-Ende-Verschlüsselung erklären.',
+          'Ich kann mit RSA eine kleine Zahl ver- und entschlüsseln und erklären, warum RSA sicher ist.'],
     einstieg:'<p class="lead">Bei Skytale und Caesar müssen beide Seiten vorher denselben Schlüssel kennen.</p><p>Alina möchte Ben den Caesar-Schlüssel schicken. Sie kann ihn nur über den neugierigen Boten senden.</p>',
     schritte:[
       { titel:'Das Problem', bloecke:[
@@ -330,14 +331,31 @@ var DATEN = (function(){
         {t:'text', id:'k7.bote', q:'Was kann der Bote mit einem offenen Schloss von Ben anfangen, was nicht?', rows:2},
         {t:'info', cls:'yellow', html:'Bei Messengern heißt Bens offenes Schloss <b>öffentlicher Schlüssel</b>, sein eigener Schlüssel <b>privater Schlüssel</b>. Wird eine Nachricht auf dem Handy des Absenders verschlossen und erst auf dem Handy des Empfängers geöffnet, spricht man von <b>Ende-zu-Ende-Verschlüsselung</b>.'},
         {t:'text', id:'k7.anbieter', q:'Der Messenger-Anbieter leitet die Nachrichten weiter, wie der Bote. Erkläre mit dem Bild der Schlösser, warum er die Inhalte nicht lesen kann.', rows:3}
+      ]},
+      { titel:'Schlösser aus Zahlen', bloecke:[
+        {t:'info', html:'1977 fanden Rivest, Shamir und Adleman einen Weg, Bens offenes Schloss mit <b>Zahlen</b> zu bauen. Das Verfahren heißt nach ihnen <b>RSA</b>.<ul style="margin:6px 0 0;padding-left:20px"><li>Buchstaben werden zu Zahlen: A = 1, B = 2, … , Z = 26.</li><li>Bens <b>öffentlicher Schlüssel</b> (das offene Schloss): <b>3 und 33</b>. Den darf jeder kennen.</li><li>Bens <b>privater Schlüssel</b>: <b>7 und 33</b>. Den kennt nur Ben.</li></ul>'},
+        {t:'info', cls:'yellow', html:'<b>Verschlüsseln:</b> Zahl hoch 3 rechnen, dann durch 33 teilen. Der <b>Rest</b> ist der Geheimtext.<br><b>Entschlüsseln:</b> Geheimzahl hoch 7 rechnen, dann durch 33 teilen. Der <b>Rest</b> ist wieder die ursprüngliche Zahl.<br><span class="small">Beispiel Rest: 40 : 33 = 1 Rest 7.</span>'},
+        {t:'check', id:'k7.rsa1', q:'Alina will Ben den Buchstaben D (= 4) schicken. Rechne von Hand: 4 hoch 3 = ? Welcher Rest bleibt beim Teilen durch 33?', klein:true, hash:'9e1d3a531e43099a84810b1364d9cbd349b49117e57cbb97e1a40589378b2bc4', hint:'4 · 4 · 4 = 64. Wie oft passt 33 in 64, und was bleibt übrig?'},
+        {t:'tool', tool:'rsa'},
+        {t:'check', id:'k7.rsa2', q:'Ben erhält die Geheimzahl 17. Entschlüssle sie mit dem Rechner. Welcher Buchstabe war es?', klein:true, hash:['16cd2832294a3c502252ae962d68113c6a570b22f89b0d4e12dfff4f5a207533','dffaf5030879f48068a4a1bd78d5dc10112cee2350043b32e5f263b3b5c9afa7'], hint:'Gib 17 ein und wähle Bens privaten Schlüssel (hoch 7). Das Ergebnis ist eine Zahl von 1 bis 26.'},
+        {t:'text', id:'k7.rsabote', q:'Der Bote fängt die 31 ab und kennt Bens öffentlichen Schlüssel (3 und 33). Mit hoch 3 kommt er nicht zurück zum Klartext. Wie könnte er bei einzelnen Buchstaben trotzdem herausfinden, was Alina geschickt hat? Denk an Karte 4.', rows:3}
+      ]},
+      { titel:'Den privaten Schlüssel knacken?', bloecke:[
+        {t:'info', html:'Ben hat seine Schlüssel aus zwei <b>Primzahlen</b> gebaut: Ihr Produkt ist die 33. Wer diese beiden Primzahlen kennt, kann daraus den privaten Schlüssel 7 ausrechnen. Der Bote kennt aber nur die 33.'},
+        {t:'wahl', id:'k7.prim', multi:true, q:'In welche zwei Primzahlen lässt sich 33 zerlegen?', opts:[['2','2'],['3','3'],['5','5'],['7','7'],['11','11'],['13','13']], hash:'27a63a528fe08d7d37666ff1d8dbe56d64c91a929502a9f4e8f9705689760423'},
+        {t:'info', html:'Bei echtem RSA ist die Zahl, die bei uns 33 heißt, das Produkt zweier Primzahlen mit je etwa 300 Stellen. Sie hat über 600 Stellen. Zwei solche Primzahlen <b>multiplizieren</b> kann ein Computer in Sekundenbruchteilen. Die Zahl wieder in ihre Primzahlen <b>zerlegen</b> schafft nach heutigem Wissen kein Computer in absehbarer Zeit.'},
+        {t:'text', id:'k7.rsasicher', q:'Erkläre, warum RSA sicher ist, obwohl der öffentliche Schlüssel für alle sichtbar ist. Verwende die Wörter Primzahlen, multiplizieren und zerlegen.', rows:3},
+        {t:'info', cls:'yellow', html:'<b>Merke:</b> RSA ist ein Verfahren mit <b>öffentlichem und privatem Schlüssel</b>. Verschließen kann jeder, öffnen nur, wer den privaten Schlüssel hat. Die Sicherheit beruht auf einer Rechnung, die in eine Richtung leicht und in die andere sehr schwer ist. Messenger nutzen heute dieselbe Grundidee, rechnen aber mit anderen Verfahren.'}
       ]}
     ],
     tipps:{
       1:['Was darf der Bote nie in die Hände bekommen?','Eine Box darf zwei Schlösser gleichzeitig tragen. Die Box darf mehrmals hin- und hergehen.','Alina schließt ab und schickt. Ben hängt sein Schloss dazu und schickt zurück. Und dann?'],
-      2:['Wer hängt das Schloss an, wer öffnet es?','Alina hat Bens offenes Schloss schon. Was macht sie damit?','Schließen kann jeder, öffnen nur, wer den Schlüssel hat.']
+      2:['Wer hängt das Schloss an, wer öffnet es?','Alina hat Bens offenes Schloss schon. Was macht sie damit?','Schließen kann jeder, öffnen nur, wer den Schlüssel hat.'],
+      3:['Rest beim Teilen: Wie viel bleibt übrig, wenn du so oft wie möglich 33 abziehst?','64 − 33 = 31. Passt 33 noch einmal hinein?','Zum Entschlüsseln brauchst du »hoch 7«. Die Zahl 8 ist der Buchstabe H.'],
+      4:['Eine Primzahl ist nur durch 1 und sich selbst teilbar.','Teile 33 nacheinander durch 2, 3, 5 … Wann geht es ohne Rest?','33 = 3 · 11.']
     },
-    begriffe:['Schlüsselaustausch','öffentlicher Schlüssel','privater Schlüssel','Ende-zu-Ende-Verschlüsselung'],
-    cmFrage:'Wie hängen öffentlicher und privater Schlüssel mit Verschlüsseln und Entschlüsseln zusammen?'
+    begriffe:['Schlüsselaustausch','öffentlicher Schlüssel','privater Schlüssel','Ende-zu-Ende-Verschlüsselung','RSA','Primzahlen'],
+    cmFrage:'Wie hängen öffentlicher und privater Schlüssel mit Verschlüsseln und Entschlüsseln zusammen? Wo passt RSA hinein, und welche Rolle spielen die Primzahlen?'
   },
 
   /* ===================================================== Karte 8 */
