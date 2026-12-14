@@ -46,24 +46,31 @@ var AUFGABEN = (function(){
     return el;
   };
 
-  /* Aufklappbarer Teil »Überprüfe digital« */
+  /* Ein- und ausklappbarer Teil »Überprüfe digital« */
   R.digital = function(b, S, ctx){
     var el = h('div', {class:'digital'});
     var inner = h('div', {class:'digital-inhalt'});
-    var knopf = h('button', {class:'btn deep'}, '💻 ' + esc(b.knopf || 'Überprüfe digital'));
-    function oeffnen(){
-      if (inner.childNodes.length) return;
-      var nr = ctx.nr || 0;
-      b.bloecke.forEach(function(x){
-        var e = block(x, S, {karte:ctx.karte, nr:(x.t === 'info' || x.t === 'geheim' || x.t === 'tool' || x.t === 'streifen') ? 0 : ++nr, schrittStart:ctx.schrittStart});
-        if (e) inner.appendChild(e);
-      });
-      knopf.style.display = 'none';
-      if (KR.fuelleSpaeter) KR.fuelleSpaeter(inner);
+    var titel = esc(b.knopf || 'Überprüfe digital');
+    var knopf = h('button', {class:'btn deep', 'aria-expanded':'false'});
+    var gebaut = false;
+    function zeige(offen){
+      if (offen && !gebaut){
+        gebaut = true;
+        var nr = ctx.nr || 0;
+        b.bloecke.forEach(function(x){
+          var e = block(x, S, {karte:ctx.karte, nr:(x.t === 'info' || x.t === 'geheim' || x.t === 'tool' || x.t === 'streifen') ? 0 : ++nr, schrittStart:ctx.schrittStart});
+          if (e) inner.appendChild(e);
+        });
+      }
+      inner.style.display = offen ? '' : 'none';
+      el.classList.toggle('offen', offen);
+      knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+      knopf.innerHTML = '💻 ' + titel + (offen ? ' ▴' : ' ▾');
+      if (offen && KR.fuelleSpaeter) KR.fuelleSpaeter(inner);
     }
-    knopf.onclick = function(){ S.antworten[b.id] = true; KR.speichern(); oeffnen(); };
+    knopf.onclick = function(){ var o = !el.classList.contains('offen'); S.antworten[b.id] = o; KR.speichern(); zeige(o); };
     el.appendChild(knopf); el.appendChild(inner);
-    if (S.antworten[b.id] || (S.geprueft && b.bloecke.some(function(x){ return x.id && S.geprueft[x.id]; }))) oeffnen();
+    zeige(!!S.antworten[b.id]);
     return el;
   };
 

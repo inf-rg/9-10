@@ -93,10 +93,10 @@ var DATEN = (function(){
         {t:'info', html:'Ein Bote wurde mit einem Papierstreifen abgefangen. Einen Stab hatte er nicht dabei. <b>Ihr erhaltet eine Kopie dieses Streifens.</b>'},
         {t:'streifen', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH', unter:'Der abgefangene Streifen – so liegt er vor euch.'},
         {t:'info', html:'<b>Knackt die Nachricht mit dem Papierstreifen.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Wickelt den Streifen um Stifte unterschiedlicher Dicke (Bleistift, Textmarker, Klebestift …), bis ihr längs des Stifts lesen könnt.</li><li>Oder schneidet den Streifen in gleich lange Stücke, legt sie senkrecht nebeneinander und lest zeilenweise quer.</li></ul>Notiert, wie viele Buchstaben um den Stab passen.'},
+        {t:'check', id:'k2.klartext', q:'Wie lautet die Nachricht?', mono:true, hash:'0f46070d7498e1bb171cc508773c4fad4f76acd3509515a0709888dd8c4ac38a'},
         {t:'digital', id:'k2.digital', knopf:'Überprüfe digital', bloecke:[
           {t:'info', html:'Auf dem Bildschirm lässt sich ein Stab nachbauen: Passen um den Stab <i>n</i> Buchstaben, schreibst du den Geheimtext in Spalten mit je <i>n</i> Buchstaben nebeneinander und liest dann zeilenweise. Das Werkzeug macht genau das für dich.'},
-          {t:'tool', tool:'skytale', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'},
-          {t:'check', id:'k2.klartext', q:'Wie lautet die Nachricht?', mono:true, hash:'0f46070d7498e1bb171cc508773c4fad4f76acd3509515a0709888dd8c4ac38a'}
+          {t:'tool', tool:'skytale', text:'DLNEEUNNRGTFABMRUEOUSGREFIGH'}
         ]}
       ]},
       { titel:'Abkürzung finden', bloecke:[
