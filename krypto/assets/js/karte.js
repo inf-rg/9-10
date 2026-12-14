@@ -114,6 +114,7 @@
       $all('.chips', box).forEach(function(c){ c.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; L.reihe.ampelVorher[c.getAttribute('data-i')] = b.getAttribute('data-v'); c.innerHTML = ampel(b.getAttribute('data-v')); KR.speichern(); }; });
       var zt = h('div', {class:'task'}, '<div class="q">Mein persönliches Ziel für diese Reihe</div><p class="small">Ein gutes Ziel ist individuell, in Teilziele einteilbar, realistisch und nicht zu leicht. Beispiel: »Ich will am Ende einen Caesar-Text ohne Schlüssel in unter 10 Minuten knacken können.«</p><textarea id="ziel" class="fill" rows="2"></textarea>');
       sc.appendChild(zt); var ta = $('#ziel'); ta.value = L.reihe.ziel || ''; ta.oninput = function(){ L.reihe.ziel = ta.value; KR.speichern(); };
+      editorKnopf(ta, 'Mein persönliches Ziel für diese Reihe');
       return;
     }
     var vorschlag = letzteRegulation();
@@ -127,8 +128,10 @@
     sc.appendChild(h('div', null, html));
     $('#strat').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; S.plan.strategie = b.getAttribute('data-v'); $all('#strat .chip').forEach(function(x){ x.classList.toggle('on', x === b); }); KR.speichern(); fuss(); };
     var w = $('#warum'); w.value = S.plan.warum || ''; w.oninput = function(){ S.plan.warum = w.value; KR.speichern(); };
+    editorKnopf(w, 'Warum passt diese Strategie zur heutigen Aufgabe?');
     $('#wenn').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; var v = +b.getAttribute('data-v'); S.plan.wenn = S.plan.wenn || []; var p = S.plan.wenn.indexOf(v); if (p >= 0) S.plan.wenn.splice(p, 1); else S.plan.wenn.push(v); b.classList.toggle('on'); KR.speichern(); };
   }
+  function editorKnopf(ta, titel){ if (!window.EDITOR) return; var r = h('div', {class:'ed-zeile'}); r.appendChild(EDITOR.knopf(ta, titel)); ta.parentNode.insertBefore(r, ta.nextSibling); }
   function ampel(v){
     return [['r','🔴 noch nicht'],['g','🟡 teilweise'],['s','🟢 sicher']].map(function(a){ return '<button class="chip' + (v === a[0] ? ' on' : '') + '" data-v="' + a[0] + '" style="padding:2px 9px;font-size:13.5px;min-height:32px">' + a[1] + '</button>'; }).join('');
   }
