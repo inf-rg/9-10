@@ -1,6 +1,6 @@
 # Reihenplanung UV 9.4: Geheim ist geheim? Sichere Kommunikation mit Kryptographie
 
-Stand: 13.12.2026 · Carsten Reinhardt, Rhein-Gymnasium Köln
+Stand: 14.12.2026 · Carsten Reinhardt, Rhein-Gymnasium Köln
 
 ## Überblick
 
@@ -170,6 +170,64 @@ Die Lernenden erhalten vier neue Geheimtexte: einen langen Caesar-Text, einen se
 - **Lernplan:** Die Kompetenzspalte nennt die fachlichen Lernstrategien aus der Tabelle oben. Die Hilfe-Spalte enthält gestufte Tipps nach Strategie, die Lernzeit-Aufgaben stammen aus AB 2, 4 und 5.
 - **Vorwissen und Abschluss:** Die Concept-Map aus Std. 1 wird in Std. 9 ergänzt und farbig markiert. So sehen die Lernenden ihren Lernzuwachs.
 - **Klassenarbeit:** Eine Aufgabe verlangt, für einen unbekannten Geheimtext eine Strategie zu wählen und die Wahl zu begründen. So spiegelt die Prüfung die Unterrichtskultur wider (Teilziel 3).
+
+## Lernstrategien in den Aufgaben
+
+Jede Aufgabe der Lernkarten verlangt mindestens eine Lernstrategie. Die fachlichen Strategien zum Knacken und Testen werden in den Stunden 2–5 eingeführt und in Stunde 6 bewusst ausgewählt. Allgemeine Lernstrategien ziehen sich durch die ganze Reihe.
+
+**Arten von Lernstrategien**
+
+| Art | Strategien in dieser Reihe |
+| --- | --- |
+| Fachlich (Problemlösen in der Informatik) | Länge untersuchen, alle Schlüssel ausprobieren (Brute Force), nur das erste Wort prüfen, Buchstaben zählen (Häufigkeitsanalyse), Musterwörter suchen, Schritt für Schritt durchspielen, mit Randfällen testen, Problem in Teilschritte zerlegen |
+| Kognitiv: Organisation | Begriffe ordnen, vergleichen und vernetzen (Concept Map, Zuordnung, Tabellen) |
+| Kognitiv: Elaboration | Vermutungen bilden, begründen, verallgemeinern, Analogien nutzen, Gegenbeispiele finden, Perspektive wechseln |
+| Metakognitiv | Planen (Ziel, Strategiewahl), Überwachen (Vorhersage prüfen, innehalten, kriteriengeleitet kontrollieren), Regulieren (Strategie wechseln, überarbeiten), Bewerten (Rückblick, Wenn-dann-Regeln) |
+| Ressourcenbezogen | Hilfe in drei Stufen holen (Partner → Tippkarte → Lehrkraft), arbeitsteilig zusammenarbeiten, Feedback geben und annehmen |
+
+**Durchgängig in jeder Stunde:** Concept Map ergänzen (Organisation), Hilfe in drei Stufen (ressourcenbezogen) und, in den Stunden 2–5, Plan und Rückblick auf die gewählte Strategie (metakognitiv).
+
+**Zuordnung zu den Aufgaben** (Schritte der Lernkarten; AB = Arbeitsblatt)
+
+| Std. | Aufgabe | Lernstrategie, die angewendet werden muss | Art |
+| --- | --- | --- | --- |
+| 1 | Start der Reihe: Ich-kann-Ampel, persönliches Ziel | Lernstand einschätzen, realistisches Ziel setzen | metakognitiv: Planen |
+| 1 | Verfahren erfinden (AB 1, 1–2) | eigene Lösung entwickeln, an Bekanntes anknüpfen | Elaboration |
+| 1 | Angriff (AB 1, 3) | Geheimtext systematisch nach Merkmalen untersuchen (Länge, Wortgrenzen, häufige Zeichen) | fachlich: Muster suchen |
+| 1 | Der Bote kennt das Verfahren (AB 1, 4) | Angreiferperspektive einnehmen, begründen | Elaboration |
+| 1 | Fachbegriffe zuordnen | Begriffe vergleichen und voneinander abgrenzen | Organisation |
+| 1 | Concept Map Vorwissen (M1) | Vorwissen aktivieren, Begriffe ordnen und vernetzen, offene Fragen notieren | Organisation, Planen |
+| 2 | Plan | Strategie wählen und begründen | metakognitiv: Planen |
+| 2 | Ohne Stab knacken (AB 2, 2) | Länge untersuchen, Stabdicken systematisch ausprobieren | fachlich |
+| 2 | Abkürzung finden (AB 2, 3) | vom Einzelfall verallgemeinern (nur Teiler der Länge) | Elaboration |
+| 2 | Vergleich (AB 2, 4) | zählen und vergleichen, Vermutung am Text prüfen | fachlich, Elaboration |
+| 3 | Ausprobieren (XYLOFON) | Randfälle bemerken und lösen | fachlich: Randfälle |
+| 3 | Algorithmus formulieren (AB 3, 2) | Problem in eindeutige Teilschritte zerlegen, als Struktogramm darstellen | fachlich: Zerlegen, Organisation |
+| 3 | Mias Fehler (AB 3, 3) | Algorithmus Schritt für Schritt durchspielen, mit Randfällen testen, Fehlerursache erklären | fachlich, Überwachen |
+| 3 | Partnerkorrektur (M3) | kriteriengeleitet prüfen, Feedback geben und für die Überarbeitung nutzen | Überwachen, Regulieren, Zusammenarbeit |
+| 3 | Umkehrung (AB 3, 4) | Verfahren umkehren, Zusammenhang 3 + x = 26 erkennen | Elaboration |
+| 4 | Plan und Schätzung | Vorhersage treffen, später mit der gemessenen Zeit vergleichen | Überwachen (Kalibrieren) |
+| 4 | Knacken (AB 4, 2) | alle Schlüssel ausprobieren, nur das erste Wort prüfen | fachlich |
+| 4 | Doppelt hält besser? (AB 4, 3) | Behauptung durch Ausprobieren prüfen, Ergebnis verallgemeinern (3 + 5 = 8) | Elaboration |
+| 4 | Besser kombinieren, Ausblick (AB 4, 4–5) | Anzahlen abschätzen und kombinieren, Folgerung ziehen | fachlich, Elaboration |
+| 5 | Vermutung | Hypothese vor der Arbeit formulieren | Elaboration |
+| 5 | Zählen und knacken (AB 5, A 2–3) | Buchstaben zählen, Verteilung mit dem Deutschen vergleichen; arbeitsteilig zählen | fachlich, Zusammenarbeit |
+| 5 | Grenzen (AB 5, A 4) | Scheitern der Strategie erkennen und zu Brute Force oder Musterwörtern wechseln, Bedingungen formulieren | Regulieren, Bewerten |
+| 6 | Viele Schlüssel = sicher? (AB 5, B) | Widerspruch klären, Meinung vorher und nachher vergleichen | Elaboration, Überwachen |
+| 6 | Planen (M4, Schritt 1) | Merkmale jedes Textes analysieren und Strategie begründet auswählen | Planen |
+| 6 | Werkstatt (M4, Schritt 2) | gewählte Strategie anwenden, nach 5 Minuten innehalten, bei Bedarf wechseln | Überwachen, Regulieren |
+| 6 | Auswerten, Strategiekarte (M4 3–4, M5) | Wirksamkeit bewerten, Wenn-dann-Regeln formulieren | Bewerten |
+| 7 | Das Problem (AB 6, 1) | Problem präzisieren (Schlüssel für den Schlüssel) | Elaboration |
+| 7 | Zwei Schlösser (AB 6, 2–3) | Vorgehen modellieren und protokollieren, jeden Transport prüfen | Organisation, Überwachen |
+| 7 | Abkürzung, Übertragung (AB 6, 4–5) | Analogie Schloss → öffentlicher Schlüssel nutzen | Elaboration (Analogie) |
+| 8 | Metadaten (AB 7, A) | Schlüsse aus Daten ziehen und mit Zeilen belegen | Elaboration |
+| 8 | Passwörter (AB 7, B) | Vorhersage vor der Rechnung, Ergebnis vergleichen, eigene Regel ableiten | Überwachen, Elaboration |
+| 9 | Argumente sammeln (AB 8, 1) | Argumente ordnen und jeweils mit einem Fachbegriff stützen | Organisation, Elaboration |
+| 9 | Position beziehen (AB 8, 2) | Perspektiven abwägen, Gegenargument aufnehmen | Elaboration |
+| 9 | Urteil schreiben (AB 8, 3; M6) | Text planen, kriteriengeleitet prüfen und überarbeiten | Planen, Überwachen, Regulieren |
+| 9 | Abschluss der Reihe | Ampel vorher/nachher vergleichen, Ziel prüfen, Vorsatz formulieren | Bewerten |
+
+**In der Klausur** werden die fachlichen Strategien gezielt abgefragt: Aufgabe 2 (Länge untersuchen), Aufgabe 3 (Schritt für Schritt durchspielen, Randfälle testen) und Aufgabe 4 (Strategie begründet wählen, Grenzen der Häufigkeitsanalyse erkennen).
 
 ## Leistungsüberprüfung, Differenzierung, Material
 
