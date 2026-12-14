@@ -9,12 +9,14 @@ var CM = (function(){
   function daten(){ var L = KR.laden(); if (!L.conceptmap) L.conceptmap = {knoten:[], kanten:[]}; return L.conceptmap; }
   function nid(){ return 'k' + Date.now().toString(36) + Math.floor(Math.random() * 1000); }
   function finde(D, text){ for (var i = 0; i < D.knoten.length; i++) if (D.knoten[i].art !== 'frage' && D.knoten[i].text === text) return D.knoten[i]; return null; }
+  function alle(D, text){ return D.knoten.filter(function(k){ return k.art !== 'frage' && k.text === text; }); }
+  function haken(D, text){ var n = alle(D, text).length; return n ? ' <span class="haken">' + new Array(n + 1).join('✔') + '</span>' : ''; }
   function grad(D, id){ return D.kanten.filter(function(k){ return k.a === id || k.b === id; }).length; }
 
   /* Stand einer Stunde: wie viele neue Begriffe liegen in der Map und sind verbunden? */
   function stand(n, neu){
     var D = daten(), ok = 0;
-    neu.forEach(function(t){ var k = finde(D, t); if (k && grad(D, k.id) > 0) ok++; });
+    neu.forEach(function(t){ if (alle(D, t).some(function(k){ return grad(D, k.id) > 0; })) ok++; });
     return { ok:ok, gesamt:neu.length };
   }
 
@@ -26,7 +28,7 @@ var CM = (function(){
 
     var wrap = h('div', {class:'cm'});
     wrap.innerHTML = '<div class="cm-area"><div class="cm-canvas"><svg></svg></div><div class="cm-hint"></div><div class="cm-status"></div></div>' +
-      '<div class="cm-side"><div class="hd">Begriffe</div><div class="list"></div>' +
+      '<div class="cm-side"><div class="hd">Begriffe <span class="small" style="font-weight:700">– antippen zum Einfügen, auch mehrfach</span></div><div class="list"></div>' +
       '<div class="cm-tools"><button class="btn" data-t="verb">↔ Verbinden</button><button class="btn" data-t="del">Löschen</button><button class="btn ghost" data-t="eigen">+ Eigener Begriff</button><button class="btn ghost" data-t="frage">+ Offene Frage</button></div></div>';
     root.appendChild(wrap);
     var area = $('.cm-area', wrap), canvas = $('.cm-canvas', area), svg = $('svg', area), list = $('.list', wrap);
@@ -68,20 +70,19 @@ var CM = (function(){
       var html = '';
       if (cfg.neu && cfg.neu.length){
         html += '<div class="small" style="margin:2px 0">Neu in dieser Stunde</div>';
-        cfg.neu.forEach(function(t){ html += '<button class="item neu' + (finde(D, t) ? ' used' : '') + '" data-t="' + esc(t) + '">' + esc(t) + (finde(D, t) ? ' ✔' : '') + '</button>'; });
+        cfg.neu.forEach(function(t){ html += '<button class="item neu" data-t="' + esc(t) + '">' + esc(t) + haken(D, t) + '</button>'; });
       }
       var frueher = (cfg.begriffe || []).filter(function(b){ return !cfg.neu || cfg.neu.indexOf(b.text) < 0; });
       if (frueher.length){
         html += '<div class="small" style="margin:8px 0 2px">Begriffe aus früheren Stunden</div>';
-        frueher.forEach(function(b){ html += '<button class="item' + (finde(D, b.text) ? ' used' : '') + '" data-t="' + esc(b.text) + '">' + esc(b.text) + '</button>'; });
+        frueher.forEach(function(b){ html += '<button class="item" data-t="' + esc(b.text) + '">' + esc(b.text) + haken(D, b.text) + '</button>'; });
       }
       list.innerHTML = html;
     }
     list.onclick = function(e){
       var x = e.target.closest('button'); if (!x) return;
-      var t = x.getAttribute('data-t'), k = finde(D, t);
-      if (k){ wahl = k.id; zeichnen(); return; }
-      neuerKnoten(t, 'begriff');
+      // Begriffe dürfen mehrfach verwendet werden: jeder Tipp legt eine neue Karte in die Map
+      neuerKnoten(x.getAttribute('data-t'), 'begriff');
     };
 
     $('.cm-tools', wrap).onclick = function(e){

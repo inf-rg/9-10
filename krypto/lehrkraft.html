@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lehrkraft-Ansicht – Geheim ist geheim?</title>
-<link href="assets/css/fonts.css?v=20261214c" rel="stylesheet">
+<link href="assets/css/fonts.css?v=20261214d" rel="stylesheet">
 <style>
 :root{--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--line:#d5dee8;--green:#2f9e55;--red:#c0392b;--orange:#f58220;--grey:#5b6f86}
 *{box-sizing:border-box}
@@ -39,10 +39,10 @@ textarea{width:100%;min-height:50px}
     <div class="small" style="margin-top:6px">Die Dateien werden nur in diesem Browser gelesen. Es wird nichts gespeichert oder hochgeladen.</div></div>
   <div id="out"></div>
 </main>
-<script src="assets/js/basis.js?v=20261214c"></script>
-<script src="assets/js/daten.js?v=20261214c"></script>
-<script src="assets/js/editor.js?v=20261214c"></script>
-<script src="assets/js/aufgaben.js?v=20261214c"></script>
+<script src="assets/js/basis.js?v=20261214d"></script>
+<script src="assets/js/daten.js?v=20261214d"></script>
+<script src="assets/js/editor.js?v=20261214d"></script>
+<script src="assets/js/aufgaben.js?v=20261214d"></script>
 <script>
 (function(){
   'use strict';
@@ -77,7 +77,7 @@ textarea{width:100%;min-height:50px}
   function bloecke(K){ var a = []; K.schritte.forEach(function(st){ st.bloecke.forEach(function(b){ a.push(b); }); }); return a; }
   function cmStand(s, K){
     var D = s.d.conceptmap || {knoten:[], kanten:[]}, ok = 0;
-    K.begriffe.forEach(function(t){ var kn = D.knoten.filter(function(x){ return x.text === t && x.art !== 'frage'; })[0]; if (kn && D.kanten.some(function(e){ return e.a === kn.id || e.b === kn.id; })) ok++; });
+    K.begriffe.forEach(function(t){ var ks = D.knoten.filter(function(x){ return x.text === t && x.art !== 'frage'; }); if (ks.some(function(kn){ return D.kanten.some(function(e){ return e.a === kn.id || e.b === kn.id; }); })) ok++; });
     return ok + '/' + K.begriffe.length;
   }
 
