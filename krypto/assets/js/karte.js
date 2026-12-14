@@ -183,7 +183,7 @@
     var pr = AUFGABEN.pruefStand(K, S), cm = CM.stand(n, K.begriffe);
     var ub = '<div class="box"><b>Dein Stand</b><ul style="margin:6px 0 0;padding-left:20px">' +
       (pr.gesamt ? '<li>Prüfaufgaben gelöst: <b>' + pr.ok + ' von ' + pr.gesamt + '</b></li>' : '') +
-      '<li>Concept Map: <b>' + cm.ok + ' von ' + cm.gesamt + '</b> neuen Begriffen eingebaut</li>' +
+      '<li>Concept Map: <b>' + cm.ok + ' von ' + cm.gesamt + '</b> neuen Begriffen verwendet</li>' +
       '<li>Hilfe genutzt: ' + (S.hilfe.length ? S.hilfe.length + '-mal' : 'nein') + '</li></ul></div>';
     ub += '<div class="box"><b>Das hast du heute gelernt</b><ul class="kann">' + K.kann.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
     if (rueckmeldung()) ub += '<div class="box green"><b>Rückmeldung deiner Lehrkraft</b><p style="margin:4px 0 0">' + esc(rueckmeldung()) + '</p></div>';

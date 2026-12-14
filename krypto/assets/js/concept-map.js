@@ -13,10 +13,10 @@ var CM = (function(){
   function haken(D, text){ var n = alle(D, text).length; return n ? ' <span class="haken">' + new Array(n + 1).join('✔') + '</span>' : ''; }
   function grad(D, id){ return D.kanten.filter(function(k){ return k.a === id || k.b === id; }).length; }
 
-  /* Stand einer Stunde: wie viele neue Begriffe liegen in der Map und sind verbunden? */
+  /* Stand einer Stunde: wie viele neue Begriffe liegen in der Map? (Verbindungen sind keine Voraussetzung) */
   function stand(n, neu){
     var D = daten(), ok = 0;
-    neu.forEach(function(t){ if (alle(D, t).some(function(k){ return grad(D, k.id) > 0; })) ok++; });
+    neu.forEach(function(t){ if (alle(D, t).length) ok++; });
     return { ok:ok, gesamt:neu.length };
   }
 
@@ -158,7 +158,7 @@ var CM = (function(){
       });
       kanten();
       var st = stand(cfg.karte, neu);
-      $('.cm-status', area).innerHTML = neu.length ? 'Neue Begriffe eingebaut und verbunden: <b>' + st.ok + ' von ' + st.gesamt + '</b>' + (st.ok === st.gesamt ? ' ✔' : '') : 'Begriffe: ' + D.knoten.length + ' · Verbindungen: ' + D.kanten.length;
+      $('.cm-status', area).innerHTML = neu.length ? 'Neue Begriffe verwendet: <b>' + st.ok + ' von ' + st.gesamt + '</b>' + (st.ok === st.gesamt ? ' ✔' : '') : 'Begriffe: ' + D.knoten.length + ' · Verbindungen: ' + D.kanten.length;
     }
     function rand(k, zx, zy){
       var el = $('[data-id="' + k.id + '"]', canvas), w = el ? el.offsetWidth / 2 + 4 : 50, hh = el ? el.offsetHeight / 2 + 4 : 16;
