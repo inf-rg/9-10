@@ -74,6 +74,12 @@ var AUFGABEN = (function(){
     return el;
   };
 
+  R.struktogramm = function(b, S, ctx){
+    var t = task(b, ctx);
+    if (window.STG) STG.editor(t, b, S); else t.appendChild(h('div', null, 'Struktogramm-Editor fehlt.'));
+    return t;
+  };
+
   R.text = function(b, S, ctx){
     var t = task(b, ctx), ta = h('textarea', {rows:b.rows || 3, class:'fill' + (b.mono ? ' mono' : '')});
     ta.value = S.antworten[b.id] || '';

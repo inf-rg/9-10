@@ -29,9 +29,10 @@ Materialien für das Wahlpflichtfach Mathematik-Informatik. Die Seiten laufen im
 | `assets/js/daten.js` | Inhalte aller Karten (Texte, Aufgaben, Tipps, Begriffe, Strategien) |
 | `assets/js/karte.js` | Ablauf einer Karte, Plan, Abschluss, Hilfe in drei Stufen |
 | `assets/js/aufgaben.js` | Aufgabentypen (Freitext, Prüfen, Auswahl, Zuordnen, Tabelle, Skala) |
-| `assets/js/werkzeuge.js` | Skytale-Raster, Caesar-Scheibe, Häufigkeitsanalyse, Werkstatt mit Ersetzungstabelle, Schloss-Simulation, Passwortrechner |
+| `assets/js/werkzeuge.js` | Skytale-Raster, Caesar-Scheibe, Häufigkeitsanalyse, Werkstatt mit Ersetzungstabelle, Schloss-Simulation, RSA-Rechner, Passwortrechner |
 | `assets/js/concept-map.js` | Concept Map: Begriffe legen, ziehen, beschriftet verbinden |
 | `assets/js/editor.js` | Editor-Fenster zu jedem Textfeld (Knopf »✎ Editor«): fett, kursiv, unterstrichen, Listen, Tabellen; beim Schließen wird der Text als lesbare Textschreibweise (`**fett**`, `- Liste`, `| Tabelle |`) ins Textfeld geschrieben |
+| `assets/js/struktogramm.js`, `assets/css/struktogramm.css` | Struktogramm-Editor (Anweisung, Schleife, Verzweigung) für Stunde 3; Lehrkraft-Ansicht zeigt das Struktogramm und eine Textfassung |
 
 ### Lösungen
 

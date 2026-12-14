@@ -138,7 +138,9 @@ var DATEN = (function(){
       ]},
       { titel:'Algorithmus formulieren', bloecke:[
         {t:'info', html:'Ein Roboter soll beliebige Nachrichten mit beliebiger Verschiebung <i>k</i> verschlüsseln. Er kennt nur die Nummern der Buchstaben aus der Tabelle (A = 1 … Z = 26).'},
-        {t:'text', id:'k3.algo', q:'Schreibe eine genaue Handlungsanweisung (nummerierte Schritte). Du kannst auch auf Papier ein Struktogramm zeichnen. Denke an Leerzeichen.', rows:7, mono:true}
+        {t:'info', html:'Ein <b>Struktogramm</b> zeigt eine Handlungsanweisung als Bausteine: <b>Anweisung</b> (ein Schritt), <b>Schleife</b> (Schritte, die wiederholt werden) und <b>Verzweigung</b> (je nach Bedingung »ja« oder »nein«).'},
+        {t:'struktogramm', id:'k3.stg', q:'Baue eine genaue Handlungsanweisung als Struktogramm. Denke an den Übergang von Z nach A und an Leerzeichen.'},
+        {t:'text', id:'k3.algo', q:'Notizen oder Handlungsanweisung in nummerierten Schritten (freiwillig)', rows:3, mono:true}
       ]},
       { titel:'Mias Fehler', bloecke:[
         {t:'info', html:'Mia hat folgenden Algorithmus geschrieben:'},
@@ -167,6 +169,7 @@ var DATEN = (function(){
     ],
     tipps:{
       0:['Lies in der Tabelle ab: Welche Nummer hat X? Was ist X + 3?','Nach Z soll das Alphabet wieder von vorne beginnen.','X → A, Y → B. Mach mit L, O, F, O, N weiter.'],
+      1:['Was muss für jeden einzelnen Buchstaben passieren? Das gehört in eine Schleife.','Wann muss der Roboter etwas anders machen? Das ist eine Verzweigung, z. B. »Ist das Zeichen ein Leerzeichen?« oder »Ist die neue Nummer größer als 26?«','Schleife »für jedes Zeichen der Nachricht« → darin: Nummer bestimmen, k addieren, Verzweigung »größer als 26?« (ja: 26 abziehen), Buchstaben aufschreiben.'],
       2:['Spiele den Algorithmus wie ein Roboter Schritt für Schritt durch – mit einem Buchstaben vom Ende des Alphabets.','X hat die Nummer 24. Was liefert Mias Algorithmus für 24 + 3? Was müsste herauskommen?','Nach 26 soll wieder 1 kommen: aus 27 wird 1, aus 28 wird 2.'],
       4:['Verschieben im Kreis: 26 Schritte vorwärts ergeben wieder denselben Buchstaben.','3 Schritte vor und dann noch einmal x Schritte vor soll insgesamt 26 ergeben.','3 + x = 26']
     },
