@@ -32,9 +32,9 @@
   DATEN.KANN_REIHE.forEach(function(k, i){ var v = (R.ampelVorher || {})[i]; t += '<tr><td>… ' + KR.esc(k) + '</td><td style="text-align:center;font-size:18px">' + (AMP[v] || '–') + '</td><td><div class="chips" data-i="' + i + '">' + ampel(R.ampelNachher[i]) + '</div></td></tr>'; });
   t += '</table></div><div class="cols"><div>';
   t += '<div class="task"><div class="q">Mein Ziel für die Reihe</div><p style="margin:0 0 8px">' + (R.ziel ? '»' + KR.esc(R.ziel) + '«' : '<span class="small">In Stunde 1 hast du kein Ziel notiert.</span>') + '</p><div class="chips" id="ze">' + ['ja','teilweise','nein'].map(function(x){ return '<button class="chip' + (R.zielErreicht === x ? ' on' : '') + '" data-v="' + x + '">' + (x === 'ja' ? 'erreicht' : x === 'teilweise' ? 'teilweise erreicht' : 'nicht erreicht') + '</button>'; }).join('') + '</div>' +
-    '<p class="small" style="margin:10px 0 4px">… weil</p><textarea id="zw" rows="2"></textarea></div>';
-  t += '</div><div><div class="task"><div class="q">Welche Lernstrategie hat dir in dieser Reihe am meisten geholfen? Woran merkst du das?</div><textarea id="hs" rows="2"></textarea></div>';
-  t += '<div class="task"><div class="q">Wenn ich das nächste Mal ein Thema lerne, will ich …</div><textarea id="nm" rows="2"></textarea></div>';
+    '<p class="small" style="margin:10px 0 4px">… weil</p><textarea id="zw" class="fill" rows="2"></textarea></div>';
+  t += '</div><div><div class="task"><div class="q">Welche Lernstrategie hat dir in dieser Reihe am meisten geholfen? Woran merkst du das?</div><textarea id="hs" class="fill" rows="2"></textarea></div>';
+  t += '<div class="task"><div class="q">Wenn ich das nächste Mal ein Thema lerne, will ich …</div><textarea id="nm" class="fill" rows="2"></textarea></div>';
   var ok = 0, ges = 0, cmok = 0, cmg = 0, fertig = 0;
   DATEN.KARTEN.forEach(function(k){ var p = AUFGABEN.pruefStand(k, L.karten[k.n]); ok += p.ok; ges += p.gesamt; var c = CM.stand(k.n, k.begriffe); cmok += c.ok; cmg += c.gesamt; if (L.karten[k.n] && L.karten[k.n].fertig) fertig++; });
   t += '<div class="box"><b>Deine Reihe in Zahlen</b><ul style="margin:6px 0 0;padding-left:20px"><li>Stunden abgeschlossen: <b>' + fertig + ' von 9</b></li><li>Prüfaufgaben gelöst: <b>' + ok + ' von ' + ges + '</b></li><li>Begriffe in der Concept Map verbunden: <b>' + cmok + ' von ' + cmg + '</b></li></ul>' +
@@ -46,6 +46,7 @@
   [['zw','zielWeil'],['hs','hilfreicheStrategie'],['nm','vorsatz']].forEach(function(p){ var x = KR.$('#' + p[0]); x.value = R[p[1]] || ''; x.oninput = function(){ R[p[1]] = x.value; KR.speichern(); }; });
   var d = KR.h('button', {class:'btn'}, 'Drucken'); d.onclick = function(){ window.print(); }; document.getElementById('mid').appendChild(d);
   var s = KR.h('button', {class:'btn or'}, 'Lernstand speichern'); s.onclick = KR.exportieren; document.getElementById('mid').appendChild(s);
+  KR.fuelleSpaeter(sc); window.addEventListener('kartegroesse', function(){ KR.fuelle(sc); });
   KR.menu('ab');
 })();
 </script>

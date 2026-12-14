@@ -164,6 +164,26 @@ var KR = (function(){
     document.addEventListener('click', function(e){ if (!m.contains(e.target)) zu(); });
   }
 
+
+  /* ---------- Textfelder nutzen die Bildschirmhöhe ----------
+     Freitextfelder (Klasse »fill«) wachsen beim Schreiben mit. Bleibt unter den Aufgaben eines Schritts Platz frei,
+     wird er gleichmäßig auf die Textfelder verteilt. */
+  function wachse(t){ if (t.scrollHeight > t.clientHeight) t.style.height = (t.offsetHeight + t.scrollHeight - t.clientHeight) + 'px'; }
+  function fuelle(sc){
+    if (!sc) return;
+    var tas = $all('textarea.fill', sc); if (!tas.length) return;
+    tas.forEach(function(t){ t.style.height = 'auto'; var basis = t.offsetHeight; t.style.height = basis + 'px'; wachse(t); });
+    var last = sc.lastElementChild, pb = parseFloat(getComputedStyle(sc).paddingBottom) || 0;
+    var unten = last ? last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(last).marginBottom || 0) : 0;
+    var frei = sc.clientHeight - unten - pb - 4;
+    if (frei > 10){ var je = Math.floor(frei / tas.length); tas.forEach(function(t){ t.style.height = (t.offsetHeight + je) + 'px'; }); }
+  }
+  function fuelleSpaeter(sc){
+    requestAnimationFrame(function(){ fuelle(sc); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fuelle(sc); });
+  }
+  document.addEventListener('input', function(e){ var t = e.target; if (t && t.tagName === 'TEXTAREA' && t.classList.contains('fill')) wachse(t); });
+
   /* ---------- Dialog ---------- */
   function dialog(html, opt){
     opt = opt || {};
@@ -177,7 +197,7 @@ var KR = (function(){
 
   document.addEventListener('DOMContentLoaded', scale);
   if (document.getElementById('stage')) scale();
-  return { skala:function(){ return SKALA; }, esc:esc, $:$, $all:$all, h:h, param:param, scale:scale, sha256:sha256, norm:norm, pruefe:pruefe,
+  return { fuelle:fuelle, fuelleSpaeter:fuelleSpaeter, skala:function(){ return SKALA; }, esc:esc, $:$, $all:$all, h:h, param:param, scale:scale, sha256:sha256, norm:norm, pruefe:pruefe,
     laden:laden, speichern:speichern, sofort:sofort, karte:karte, status:status, exportieren:exportieren,
     importieren:importieren, abmelden:abmelden, neu:neu, menu:menu, dialog:dialog, pfad:pfad, heute:heute };
 })();

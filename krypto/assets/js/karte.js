@@ -58,6 +58,7 @@
       if (st.art === 'plan') zeigePlan(sc);
       if (st.art === 'aufgabe') zeigeAufgabe(sc, K.schritte[st.i], st.i);
       if (st.art === 'ende') zeigeEnde(sc);
+      KR.fuelleSpaeter(sc);
     }
     fuss();
   }
@@ -111,7 +112,7 @@
       t += '</table>';
       var box = h('div', null, t); sc.appendChild(box);
       $all('.chips', box).forEach(function(c){ c.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; L.reihe.ampelVorher[c.getAttribute('data-i')] = b.getAttribute('data-v'); c.innerHTML = ampel(b.getAttribute('data-v')); KR.speichern(); }; });
-      var zt = h('div', {class:'task'}, '<div class="q">Mein persönliches Ziel für diese Reihe</div><p class="small">Ein gutes Ziel ist individuell, in Teilziele einteilbar, realistisch und nicht zu leicht. Beispiel: »Ich will am Ende einen Caesar-Text ohne Schlüssel in unter 10 Minuten knacken können.«</p><textarea id="ziel" rows="2"></textarea>');
+      var zt = h('div', {class:'task'}, '<div class="q">Mein persönliches Ziel für diese Reihe</div><p class="small">Ein gutes Ziel ist individuell, in Teilziele einteilbar, realistisch und nicht zu leicht. Beispiel: »Ich will am Ende einen Caesar-Text ohne Schlüssel in unter 10 Minuten knacken können.«</p><textarea id="ziel" class="fill" rows="2"></textarea>');
       sc.appendChild(zt); var ta = $('#ziel'); ta.value = L.reihe.ziel || ''; ta.oninput = function(){ L.reihe.ziel = ta.value; KR.speichern(); };
       return;
     }
@@ -120,7 +121,7 @@
       (vorschlag ? '<p class="small">Letzte Stunde hast du dir vorgenommen: <b>' + esc(vorschlag) + '</b></p>' : '') + '<div class="chips" id="strat">';
     K.strategien.forEach(function(id){ var s = DATEN.STRATEGIEN[id]; html += '<button class="chip' + (S.plan.strategie === id ? ' on' : '') + '" data-v="' + id + '" style="text-align:left;border-radius:12px;padding:6px 12px"><b>' + esc(s.name) + '</b><br><span style="font-weight:600;font-size:13.5px">' + esc(s.kurz) + '</span></button>'; });
     html += '</div></div>';
-    html += '<div class="task"><div class="q">Warum passt diese Strategie zur heutigen Aufgabe?</div><textarea id="warum" rows="2"></textarea></div>';
+    html += '<div class="task"><div class="q">Warum passt diese Strategie zur heutigen Aufgabe?</div><textarea id="warum" class="fill" rows="2"></textarea></div>';
     html += '<div class="task"><div class="q">Wenn ich nicht weiterkomme, dann …</div><div class="chips" id="wenn">' +
       ['frage ich meine Partnerin oder meinen Partner','nutze ich die Tippkarte (Hilfe)','wechsle ich die Strategie','frage ich die Lehrkraft'].map(function(w, i){ return '<button class="chip' + ((S.plan.wenn || []).indexOf(i) >= 0 ? ' on' : '') + '" data-v="' + i + '">' + esc(w) + '</button>'; }).join('') + '</div></div>';
     sc.appendChild(h('div', null, html));
@@ -219,5 +220,5 @@
   if (!S.schrittZeit[cur]) S.schrittZeit[cur] = Date.now();
   KR.speichern();
   zeigen();
-  window.addEventListener('kartegroesse', stepNav);
+  window.addEventListener('kartegroesse', function(){ stepNav(); KR.fuelle($('#main .scroll')); });
 })();

@@ -24,8 +24,7 @@ var AUFGABEN = (function(){
   R.geheim = function(b){ var p = h('pre', {class:'geheim'}); p.textContent = b.text; if (b.code){ p.style.color = '#d7ecff'; p.style.fontSize = '15px'; p.style.letterSpacing = '0'; } return p; };
 
   R.text = function(b, S, ctx){
-    var t = task(b, ctx), ta = h('textarea', {rows:b.rows || 3});
-    if (b.mono) ta.className = 'mono';
+    var t = task(b, ctx), ta = h('textarea', {rows:b.rows || 3, class:'fill' + (b.mono ? ' mono' : '')});
     ta.value = S.antworten[b.id] || '';
     ta.oninput = function(){ S.antworten[b.id] = ta.value; KR.speichern(); };
     t.appendChild(ta); return t;

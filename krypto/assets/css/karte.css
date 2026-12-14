@@ -55,6 +55,7 @@ code,.mono{font-family:Consolas,'Courier New',monospace}
 pre.geheim{margin:6px 0 8px;padding:10px 12px;background:#14233a;color:#ffe9a8;border-radius:10px;font:700 17px/1.5 Consolas,'Courier New',monospace;letter-spacing:1px;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}
 textarea,input[type=text],input[type=number]{width:100%;border:2px solid #b9c8d8;border-radius:9px;background:#fff;padding:8px 10px;font-size:16px}
 textarea{min-height:70px;resize:vertical}
+textarea.fill{resize:none;overflow-y:hidden;min-height:60px}
 input.mono{font:700 17px Consolas,'Courier New',monospace;letter-spacing:1px;text-transform:uppercase}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{border:0;border-radius:10px;min-height:40px;padding:0 16px;background:var(--blue);color:var(--deep);font-weight:900;font-size:15px}
