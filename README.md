@@ -34,7 +34,7 @@ Materialien für das Wahlpflichtfach Mathematik-Informatik. Die Seiten laufen im
 | `assets/js/editor.js` | Editor-Fenster zu jedem Textfeld (Knopf »✎ Editor«): fett, kursiv, unterstrichen, Listen, Tabellen; beim Schließen wird der Text als lesbare Textschreibweise (`**fett**`, `- Liste`, `| Tabelle |`) ins Textfeld geschrieben |
 | `assets/js/diagramm.js`, `assets/css/diagramm.css` | Diagramm-Editoren für Stunde 3 im eigenen Fenster: Struktogramm (Nassi-Shneiderman) oder Programmablaufplan (Anweisung, Ein-/Ausgabe, Schleife, Verzweigung); Lehrkraft-Ansicht zeigt beide Diagramme und eine Textfassung |
 | `assets/js/srl.js` | Seite »Mein Lernprozess« nach dem Vorbild von inf-rg/5-6: Stunde 6 vollständig (Emotionen, Ziel und Teilziele, Motivation), Stunde 9 nur Motivation; Rückblick im Abschluss |
-| `assets/js/strategiekarten.js`, `karten/strategiekarte.html` | Strategiekarte zu jedem Thema (je 4–5 Lernstrategien mit Art, »So geht’s«, »Hilft, wenn …«, Beispiel aus der Stunde; markierbar als »probiere ich aus« / »hat mir geholfen«) und »Meine Wenn-dann-Regeln«; Auswahl im Menü und oben auf der Seite |
+| `assets/js/strategiekarten.js`, `karten/strategiekarte.html` | Strategiekarte zu jedem Thema (je 4–5 Lernstrategien mit Art, »So geht’s«, »Hilft, wenn …«, Beispiel aus der Stunde; markierbar als »probiere ich aus« / »hat mir geholfen«) und »Meine Wenn-dann-Regeln«; Menüpunkt »Strategiekarten«, Auswahl oben auf der Seite |
 
 ### Lösungen
 

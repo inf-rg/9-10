@@ -289,8 +289,5 @@ html.klein .srl.voll,html.hoch .srl.voll{grid-template-columns:1fr}
 .sk-knoepfe button.on[data-v="hilft"]{background:#e3f5e9;border-color:var(--green);color:#1d6b38}
 html.klein .sk-grid,html.hoch .sk-grid{grid-template-columns:1fr}
 @media print{.sk-knoepfe,.sk-wahl{display:none}.sk-grid{grid-template-columns:repeat(3,1fr)}}
-#menu .sk-menu{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:8px;color:var(--deep);font-weight:800;font-size:14.5px;flex-wrap:wrap}
-#menu .sk-menu.cur{background:var(--soft)}
-#menu .sk-menu select{flex:1 1 100%;margin-left:36px;font:700 14px Nunito,sans-serif;padding:5px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--deep);max-width:calc(100% - 36px)}
 .sk-start{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
 .sk-start img{width:40px;height:40px;flex:none}

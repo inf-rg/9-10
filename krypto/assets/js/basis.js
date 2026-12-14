@@ -147,10 +147,7 @@ var KR = (function(){
       });
       html += '<div class="sep"></div>';
       html += '<a href="' + pfad('karten/conceptmap.html') + '"' + (aktuell === 'cm' ? ' class="cur"' : '') + '><span class="n">✱</span>Meine Concept Map</a>';
-      var skw = String(aktuell).indexOf('sk') === 0 ? String(aktuell).slice(2) || 'regeln' : (typeof aktuell === 'number' ? String(aktuell) : '');
-      html += '<div class="sk-menu' + (String(aktuell).indexOf('sk') === 0 ? ' cur' : '') + '"><span class="n">◆</span><label for="skmenu">Strategiekarten</label>' +
-        '<select id="skmenu"><option value="">auswählen …</option>' + (window.DATEN ? DATEN.KARTEN : []).map(function(k){ return '<option value="' + k.n + '"' + (skw === String(k.n) && String(aktuell).indexOf('sk') === 0 ? ' selected' : '') + '>' + k.n + ': ' + esc(k.titel) + '</option>'; }).join('') +
-        '<option value="regeln"' + (aktuell === 'sk' ? ' selected' : '') + '>◆ Meine Wenn-dann-Regeln</option></select></div>';
+      html += '<a href="' + pfad('karten/strategiekarte.html' + (typeof aktuell === 'number' ? '?n=' + aktuell : '')) + '"' + (String(aktuell).indexOf('sk') === 0 ? ' class="cur"' : '') + '><span class="n">◆</span>Strategiekarten</a>';
       html += '<a href="' + pfad('karten/lernplan.html') + '"' + (aktuell === 'lp' ? ' class="cur"' : '') + '><span class="n">≡</span>Lernplan</a>';
       html += '<a href="' + pfad('karten/abschluss.html') + '"' + (aktuell === 'ab' ? ' class="cur"' : '') + '><span class="n">★</span>Abschluss der Reihe</a>';
       html += '<div class="sep"></div>';
@@ -160,7 +157,6 @@ var KR = (function(){
       html += '<button class="lnk" data-a="ab"><span class="n">⏻</span>Sichern &amp; abmelden</button>';
       html += '<a href="' + pfad('datenschutz.html') + '"><span class="n">i</span>Datenschutz</a>';
       m.innerHTML = html;
-      var sel = $('#skmenu', m); if (sel) sel.onchange = function(){ if (sel.value) location.href = pfad('karten/strategiekarte.html?n=' + sel.value); };
       $all('button[data-a]', m).forEach(function(x){ x.onclick = function(){ var a = x.getAttribute('data-a'); zu(); if (a === 'exp') exportieren(); if (a === 'imp') importieren(); if (a === 'ab') abmelden(); }; });
     }
     function zu(){ m.classList.remove('open'); b.classList.remove('open'); b.setAttribute('aria-expanded','false'); }
