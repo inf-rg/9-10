@@ -27,20 +27,28 @@ var CM = (function(){
     var modus = null, wahl = null, erster = null, letzterTipp = {id:null, zeit:0};
 
     var wrap = h('div', {class:'cm'});
-    wrap.innerHTML = '<div class="cm-area"><div class="cm-canvas"><svg></svg></div><div class="cm-hint"></div><div class="cm-status"></div></div>' +
+    wrap.innerHTML = '<div class="cm-area"><div class="cm-canvas"><div class="cm-ebene"><svg></svg></div></div><div class="cm-hint"></div><div class="cm-status"></div></div>' +
       '<div class="cm-side"><div class="hd">Begriffe <span class="small" style="font-weight:700">– antippen zum Einfügen, auch mehrfach</span></div><div class="list"></div>' +
       '<div class="cm-tools"><button class="btn" data-t="verb">↔ Verbinden</button><button class="btn" data-t="edit">Bearbeiten</button><button class="btn" data-t="del">Löschen</button><button class="btn ghost" data-t="eigen">+ Eigener Begriff</button><button class="btn ghost" data-t="text">+ Freier Text</button><button class="btn ghost" data-t="frage">+ Offene Frage</button></div></div>';
     root.appendChild(wrap);
-    var area = $('.cm-area', wrap), canvas = $('.cm-canvas', area), svg = $('svg', area), list = $('.list', wrap);
+    var area = $('.cm-area', wrap), canvas = $('.cm-canvas', area), ebene = $('.cm-ebene', area), svg = $('svg', area), list = $('.list', wrap);
     /* Die Leinwand hat immer 774 × 648 Punkte und wird in die verfügbare Fläche eingepasst –
        so sieht die Map auf iPad, Laptop und Smartphone gleich aus. */
-    var F = 1;
+    /* Die Fläche wächst mit dem Bildschirm: Die Koordinaten beziehen sich auf eine Grundfläche von 774 × 648 Punkten,
+       deren Mitte immer in der Mitte bleibt. Ist der Platz breiter oder höher, kommt links/rechts bzw. oben/unten
+       nutzbarer Rand dazu (OX, OY). Liegen Karten außerhalb, wird die Fläche so groß, dass alle sichtbar sind. */
+    var F = 1, OX = 0, OY = 0;
     function einpassen(){
       var aw = area.clientWidth, ah = area.clientHeight - 30; if (!aw || ah <= 0) return;
       F = Math.max(0.75, Math.min(aw / W, ah / H));   // nie kleiner als 75 %, sonst ist die Schrift zu klein – dann wird gescrollt
+      var halbW = Math.max(W / 2, aw / F / 2), halbH = Math.max(H / 2, ah / F / 2);
+      D.knoten.forEach(function(k){ halbW = Math.max(halbW, Math.abs(k.x - W / 2) + breite(k.text) / 2 + 12); halbH = Math.max(halbH, Math.abs(k.y - H / 2) + hoehe(k.text) / 2 + 12); });
+      OX = halbW - W / 2; OY = halbH - H / 2;
+      canvas.style.width = (2 * halbW) + 'px'; canvas.style.height = (2 * halbH) + 'px';
+      ebene.style.left = OX + 'px'; ebene.style.top = OY + 'px';
       canvas.style.transform = 'scale(' + F + ')';
-      canvas.style.left = Math.max(0, (aw - W * F) / 2) + 'px';
-      canvas.style.top = (26 + Math.max(0, (ah - H * F) / 2)) + 'px';
+      canvas.style.left = Math.max(0, (aw - 2 * halbW * F) / 2) + 'px';
+      canvas.style.top = (26 + Math.max(0, (ah - 2 * halbH * F) / 2)) + 'px';
     }
     window.addEventListener('resize', einpassen); window.addEventListener('kartegroesse', einpassen);
     $('.cm-hint', area).textContent = cfg.frage || 'Ordne die Begriffe und verbinde sie.';
@@ -54,8 +62,8 @@ var CM = (function(){
         var schritte = 6 + ring * 4;
         for (var a = 0; a < schritte; a++){
           var w = a / schritte * 2 * Math.PI + ring * .7;
-          var x = W / 2 + Math.cos(w) * ring * 105, y = H / 2 + Math.sin(w) * ring * 75;
-          if (x - bw / 2 < 8 || x + bw / 2 > W - 8 || y - bh / 2 < 34 || y + bh / 2 > H - 40) continue;
+          var x = W / 2 + Math.cos(w) * ring * 105 * (1 + OX / W), y = H / 2 + Math.sin(w) * ring * 75;
+          if (x - bw / 2 < 8 - OX || x + bw / 2 > W + OX - 8 || y - bh / 2 < 34 - OY || y + bh / 2 > H + OY - 40) continue;
           var frei = D.knoten.every(function(k){ return Math.abs(k.x - x) > (bw + breite(k.text)) / 2 + 14 || Math.abs(k.y - y) > (bh + hoehe(k.text)) / 2 + 36; });
           if (frei) return {x:x, y:y};
         }
@@ -148,20 +156,20 @@ var CM = (function(){
 
     /* Zeichnen */
     function zeichnen(){
-      $all('.cm-node', canvas).forEach(function(x){ x.remove(); });
+      $all('.cm-node', ebene).forEach(function(x){ x.remove(); });
       var neu = cfg.neu || [];
       D.knoten.forEach(function(k){
         var cls = 'cm-node' + (k.art === 'zentrum' ? ' zentrum' : '') + (k.art === 'eigen' ? ' eigen' : '') + (k.art === 'frage' ? ' frage' : '') + (k.art === 'text' ? ' text' : '') + ((k.art === 'begriff' && neu.indexOf(k.text) >= 0) || (k.art === 'eigen' && cfg.karte && k.karte === cfg.karte) ? ' neu' : '') + (wahl === k.id || erster === k.id ? ' sel' : '');
         var el = h('div', {class:cls, 'data-id':k.id}, (k.art === 'frage' ? '? ' : '') + esc(k.text));
         el.style.left = k.x + 'px'; el.style.top = k.y + 'px';
-        canvas.appendChild(el); ziehbar(el, k);
+        ebene.appendChild(el); ziehbar(el, k);
       });
-      kanten();
+      kanten(); einpassen();
       var st = stand(cfg.karte, neu);
       $('.cm-status', area).innerHTML = neu.length ? 'Neue Begriffe verwendet: <b>' + st.ok + ' von ' + st.gesamt + '</b>' + (st.ok === st.gesamt ? ' ✔' : '') : 'Begriffe: ' + D.knoten.length + ' · Verbindungen: ' + D.kanten.length;
     }
     function rand(k, zx, zy){
-      var el = $('[data-id="' + k.id + '"]', canvas), w = el ? el.offsetWidth / 2 + 4 : 50, hh = el ? el.offsetHeight / 2 + 4 : 16;
+      var el = $('[data-id="' + k.id + '"]', ebene), w = el ? el.offsetWidth / 2 + 4 : 50, hh = el ? el.offsetHeight / 2 + 4 : 16;
       var dx = zx - k.x, dy = zy - k.y; if (!dx && !dy) return {x:k.x, y:k.y};
       var s = Math.min(w / Math.abs(dx || 1e-9), hh / Math.abs(dy || 1e-9));
       return {x:k.x + dx * s, y:k.y + dy * s};
@@ -185,12 +193,13 @@ var CM = (function(){
         var dx = (e.clientX - start.x) / start.s, dy = (e.clientY - start.y) / start.s;
         if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
         if (!moved) return;
-        k.x = Math.max(50, Math.min(W - 50, start.kx + dx)); k.y = Math.max(20, Math.min(H - 20, start.ky + dy));
+        var rx = breite(k.text) / 2 + 12, ry = hoehe(k.text) / 2 + 12;
+        k.x = Math.max(rx - OX, Math.min(W + OX - rx, start.kx + dx)); k.y = Math.max(ry - OY, Math.min(H + OY - ry, start.ky + dy));
         el.style.left = k.x + 'px'; el.style.top = k.y + 'px'; kanten();
       });
       el.addEventListener('pointerup', function(){
         if (!start) return; start = null;
-        if (moved){ speichern(); return; }
+        if (moved){ speichern(); einpassen(); return; }
         if (modus === 'verb'){
           if (!erster){ erster = k.id; werkzeuge(); zeichnen(); }
           else if (erster !== k.id){
@@ -210,7 +219,7 @@ var CM = (function(){
       });
     }
     function skala(){ return KR.skala() * F; }
-    area.addEventListener('click', function(e){ if (e.target === area || e.target === canvas || e.target === svg){ wahl = null; if (!modus) zeichnen(); } });
+    area.addEventListener('click', function(e){ if (e.target === area || e.target === canvas || e.target === ebene || e.target === svg){ wahl = null; if (!modus) zeichnen(); } });
 
     speichern(); seite(); zeichnen(); werkzeuge(); einpassen(); setTimeout(einpassen, 0);
   }

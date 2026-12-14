@@ -112,7 +112,8 @@ small,.small{font-size:13.5px;color:var(--grey);font-weight:700}
 .cm{position:absolute;inset:0;display:grid;grid-template-columns:1fr 250px}
 .cm-area{position:relative;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;background:#f7fafc;background-image:radial-gradient(#d5dee8 1px,transparent 1px);background-size:22px 22px;touch-action:pan-x pan-y}
 .cm-canvas{position:absolute;left:0;top:0;width:774px;height:648px;transform-origin:0 0}
-.cm-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cm-ebene{position:absolute;left:0;top:0;width:774px;height:648px}
+.cm-ebene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cm-node{position:absolute;transform:translate(-50%,-50%);padding:6px 11px;border-radius:10px;background:#fff;border:2.5px solid var(--deep);font-weight:900;font-size:14.5px;color:var(--deep);white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .cm-node.neu{background:#fff3b0}
 .cm-node.eigen{border-style:dashed}
