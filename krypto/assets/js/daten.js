@@ -338,7 +338,7 @@ var DATEN = (function(){
         {t:'check', id:'k7.rsa1', q:'Alina will Ben den Buchstaben D (= 4) schicken. Rechne von Hand: 4 hoch 3 = ? Welcher Rest bleibt beim Teilen durch 33?', klein:true, hash:'9e1d3a531e43099a84810b1364d9cbd349b49117e57cbb97e1a40589378b2bc4', hint:'4 · 4 · 4 = 64. Wie oft passt 33 in 64, und was bleibt übrig?'},
         {t:'tool', tool:'rsa'},
         {t:'check', id:'k7.rsa2', q:'Ben erhält die Geheimzahl 17. Entschlüssle sie mit dem Rechner. Welcher Buchstabe war es?', klein:true, hash:['16cd2832294a3c502252ae962d68113c6a570b22f89b0d4e12dfff4f5a207533','dffaf5030879f48068a4a1bd78d5dc10112cee2350043b32e5f263b3b5c9afa7'], hint:'Gib 17 ein und wähle Bens privaten Schlüssel (hoch 7). Das Ergebnis ist eine Zahl von 1 bis 26.'},
-        {t:'text', id:'k7.rsabote', q:'Der Bote fängt die 31 ab und kennt Bens öffentlichen Schlüssel (3 und 33). Mit hoch 3 kommt er nicht zurück zum Klartext. Wie könnte er bei einzelnen Buchstaben trotzdem herausfinden, was Alina geschickt hat? Denk an Karte 4.', rows:3}
+        {t:'text', id:'k7.rsabote', q:'Der Bote fängt Alinas Geheimzahl ab und kennt Bens öffentlichen Schlüssel (3 und 33). Mit hoch 3 kommt er nicht zurück zum Klartext. Wie könnte er bei einzelnen Buchstaben trotzdem herausfinden, was Alina geschickt hat? Denk an Karte 4.', rows:3}
       ]},
       { titel:'Den privaten Schlüssel knacken?', bloecke:[
         {t:'info', html:'Ben hat seine Schlüssel aus zwei <b>Primzahlen</b> gebaut: Ihr Produkt ist die 33. Wer diese beiden Primzahlen kennt, kann daraus den privaten Schlüssel 7 ausrechnen. Der Bote kennt aber nur die 33.'},
