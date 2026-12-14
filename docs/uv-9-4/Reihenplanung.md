@@ -37,7 +37,7 @@ Die Reihe führt in drei Phasen von der Geschichte zur Gegenwart: Verfahren entw
 | 4 | Wie sicher ist Caesar? | Zeitaufwand schätzen, dann Brute Force; „Doppelt verschlüsseln“ widerlegen | AB 4, Caesar-Scheiben |
 | 5 | Häufigkeitsanalyse | Geheimtext über Buchstabenhäufigkeit knacken; Grenzen der Methode entdecken | AB 5 |
 | 6 | Viele Schlüssel = sicher? | Widerspruch 26! Schlüssel vs. schnell geknackt; optional Implementierung | AB 5 (Teil B), Scratch oder Tabellenkalkulation |
-| 7 | Das Schlüsselproblem | Vorhängeschloss-Rollenspiel; Idee der Ende-zu-Ende-Verschlüsselung | AB 6, Kiste/Box, zwei Schlösser |
+| 7 | Das Schlüsselproblem | Vorhängeschloss-Rollenspiel; Idee der Ende-zu-Ende-Verschlüsselung; RSA mit kleinen Zahlen | AB 6, Kiste/Box, zwei Schlösser |
 | 8 | Privatsphäre heute | Was schützt Ende-zu-Ende, was nicht? Metadaten; Passwortstärke berechnen | AB 7 |
 | 9 | Generalschlüssel für Behörden? | Begründetes Urteil mit Fachargumenten der Reihe; Sicherung | AB 8 |
 
@@ -101,11 +101,13 @@ Zeitangaben beziehen sich auf 45 Minuten. In der Doppelstunde lassen sich zwei a
 
 ### Stunde 7: Das Schlüsselproblem
 
-**Ziel:** Die Lernenden beschreiben das Problem der Schlüsselübergabe und erklären eine Lösungsidee ohne vorherigen Schlüsseltausch.
+**Ziel:** Die Lernenden beschreiben das Problem der Schlüsselübergabe, erklären eine Lösungsidee ohne vorherigen Schlüsseltausch und ver- und entschlüsseln mit RSA eine kleine Zahl. Sie begründen, warum RSA sicher ist, obwohl der öffentliche Schlüssel bekannt ist.
 
 1. **Einstieg (5 min):** Rückgriff: „Alle bisherigen Verfahren setzen voraus, dass beide den Schlüssel kennen. Wie kommt er zu Person B, wenn der Bote alles mitliest?“
-2. **Erarbeitung (25 min):** Rollenspiel mit Box und zwei Vorhängeschlössern (AB 6). Die Gruppen entwickeln selbst ein Protokoll, bei dem keine Schlüssel getauscht werden.
-3. **Sicherung (15 min):** Übertragung auf digitale Kommunikation: Jedes Gerät hat ein eigenes Schloss (öffentlicher Schlüssel) und einen eigenen Schlüssel (privater Schlüssel). Begriff Ende-zu-Ende-Verschlüsselung.
+2. **Erarbeitung I (15 min):** Rollenspiel mit Box und zwei Vorhängeschlössern (AB 6) oder Simulation auf der Lernkarte. Die Gruppen entwickeln selbst ein Protokoll, bei dem keine Schlüssel getauscht werden.
+3. **Sicherung I (5 min):** Übertragung auf digitale Kommunikation: Jedes Gerät hat ein eigenes Schloss (öffentlicher Schlüssel) und einen eigenen Schlüssel (privater Schlüssel). Begriff Ende-zu-Ende-Verschlüsselung.
+4. **Erarbeitung II (15 min):** Lernkarte »Schlösser aus Zahlen«: RSA mit kleinen Zahlen. Öffentlicher Schlüssel 3 und 33, privater Schlüssel 7 und 33, Buchstaben als Zahlen (A = 1 … Z = 26). D (= 4) von Hand verschlüsseln (4³ = 64, Rest 31), die Geheimzahl 17 mit dem RSA-Rechner entschlüsseln (Rest 8 = H). Kognitiv aktivierend: Wie kann der Bote trotzdem herausfinden, welcher Buchstabe verschickt wurde? (Er verschlüsselt alle 26 Buchstaben selbst – Brute Force wie in Stunde 4.)
+5. **Sicherung II (5 min):** 33 = 3 · 11: Wer die Primzahlen kennt, kann den privaten Schlüssel berechnen. Bei echtem RSA hat die Zahl über 600 Stellen. Merksatz: Multiplizieren ist leicht, Zerlegen in Primzahlen sehr schwer. Messenger nutzen dieselbe Grundidee, rechnen heute aber meist mit anderen Verfahren.
 
 ### Stunde 8: Privatsphäre heute
 
@@ -220,6 +222,7 @@ Jede Aufgabe der Lernkarten verlangt mindestens eine Lernstrategie. Die fachlich
 | 7 | Das Problem (AB 6, 1) | Problem präzisieren (Schlüssel für den Schlüssel) | Elaboration |
 | 7 | Zwei Schlösser (AB 6, 2–3) | Vorgehen modellieren und protokollieren, jeden Transport prüfen | Organisation, Überwachen |
 | 7 | Abkürzung, Übertragung (AB 6, 4–5) | Analogie Schloss → öffentlicher Schlüssel nutzen | Elaboration (Analogie) |
+| 7 | Schlösser aus Zahlen (RSA) | mit kleinen Zahlen rechnen und rückwärts prüfen; Angreiferperspektive einnehmen (alle Buchstaben durchprobieren); Sicherheit über die schwere Primzahlzerlegung begründen | fachlich, Überwachen, Elaboration |
 | 8 | Metadaten (AB 7, A) | Schlüsse aus Daten ziehen und mit Zeilen belegen | Elaboration |
 | 8 | Passwörter (AB 7, B) | Vorhersage vor der Rechnung, Ergebnis vergleichen, eigene Regel ableiten | Überwachen, Elaboration |
 | 9 | Argumente sammeln (AB 8, 1) | Argumente ordnen und jeweils mit einem Fachbegriff stützen | Organisation, Elaboration |
@@ -227,7 +230,7 @@ Jede Aufgabe der Lernkarten verlangt mindestens eine Lernstrategie. Die fachlich
 | 9 | Urteil schreiben (AB 8, 3; M6) | Text planen, kriteriengeleitet prüfen und überarbeiten | Planen, Überwachen, Regulieren |
 | 9 | Abschluss der Reihe | Ampel vorher/nachher vergleichen, Ziel prüfen, Vorsatz formulieren | Bewerten |
 
-**In der Klausur** werden die fachlichen Strategien gezielt abgefragt: Aufgabe 2 (Länge untersuchen), Aufgabe 3 (Schritt für Schritt durchspielen, Randfälle testen) und Aufgabe 4 (Strategie begründet wählen, Grenzen der Häufigkeitsanalyse erkennen).
+**In der Klausur** werden die fachlichen Strategien gezielt abgefragt: Aufgabe 2 (Länge untersuchen), Aufgabe 3 (Schritt für Schritt durchspielen, Randfälle testen), Aufgabe 4 (Strategie begründet wählen, Grenzen der Häufigkeitsanalyse erkennen) und Aufgabe 5 (RSA mit kleinen Zahlen, Angreiferperspektive).
 
 ## Leistungsüberprüfung, Differenzierung, Material
 
