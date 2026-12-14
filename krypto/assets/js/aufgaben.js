@@ -70,7 +70,7 @@ var AUFGABEN = (function(){
     }
     knopf.onclick = function(){ var o = !el.classList.contains('offen'); S.antworten[b.id] = o; KR.speichern(); zeige(o); };
     el.appendChild(knopf); el.appendChild(inner);
-    zeige(!!S.antworten[b.id]);
+    zeige(false);   /* beim Aufrufen immer geschlossen */
     return el;
   };
 
