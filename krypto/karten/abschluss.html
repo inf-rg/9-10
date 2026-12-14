@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Abschluss der Reihe – Geheim ist geheim?</title>
-<link href="../assets/css/fonts.css?v=20261214v" rel="stylesheet">
-<link href="../assets/css/karte.css?v=20261214v" rel="stylesheet">
+<link href="../assets/css/fonts.css?v=20261214x" rel="stylesheet">
+<link href="../assets/css/karte.css?v=20261214x" rel="stylesheet">
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -18,11 +18,11 @@
   <main id="main"></main>
   <footer class="bar" id="bar"><a class="btn ghost" href="../index.html" style="display:inline-flex;align-items:center;text-decoration:none">← Übersicht</a><div class="mid" id="mid"></div></footer>
 </div></div>
-<script src="../assets/js/basis.js?v=20261214v"></script>
-<script src="../assets/js/daten.js?v=20261214v"></script>
-<script src="../assets/js/editor.js?v=20261214v"></script>
-<script src="../assets/js/aufgaben.js?v=20261214v"></script>
-<script src="../assets/js/concept-map.js?v=20261214v"></script>
+<script src="../assets/js/basis.js?v=20261214x"></script>
+<script src="../assets/js/daten.js?v=20261214x"></script>
+<script src="../assets/js/editor.js?v=20261214x"></script>
+<script src="../assets/js/aufgaben.js?v=20261214x"></script>
+<script src="../assets/js/concept-map.js?v=20261214x"></script>
 <script>
 (function(){
   var L = KR.laden(), R = L.reihe, sc = KR.h('div', {class:'scroll'}); document.getElementById('main').appendChild(sc);
@@ -34,6 +34,10 @@
   t += '</table></div><div class="cols"><div>';
   t += '<div class="task"><div class="q">Mein Ziel für die Reihe</div><p style="margin:0 0 8px">' + (R.ziel ? '»' + KR.esc(R.ziel) + '«' : '<span class="small">In Stunde 1 hast du kein Ziel notiert.</span>') + '</p><div class="chips" id="ze">' + ['ja','teilweise','nein'].map(function(x){ return '<button class="chip' + (R.zielErreicht === x ? ' on' : '') + '" data-v="' + x + '">' + (x === 'ja' ? 'erreicht' : x === 'teilweise' ? 'teilweise erreicht' : 'nicht erreicht') + '</button>'; }).join('') + '</div>' +
     '<p class="small" style="margin:10px 0 4px">… weil</p><textarea id="zw" class="fill" rows="2"></textarea></div>';
+  var TZ = (R.teilziele || []).map(function(z, i){ return [z, i]; }).filter(function(x){ return x[0] && x[0].trim(); });
+  if (!R.teilzielStand) R.teilzielStand = {};
+  if (TZ.length) t += '<div class="task"><div class="q">Meine Teilziele aus Stunde 1</div><table class="t">' + TZ.map(function(x){ return '<tr><td>' + KR.esc(x[0]) + '</td><td style="width:300px"><div class="chips" data-tz="' + x[1] + '">' +
+    [['ja','erreicht'],['teil','teilweise'],['nein','noch nicht']].map(function(o){ return '<button class="chip' + (R.teilzielStand[x[1]] === o[0] ? ' on' : '') + '" data-v="' + o[0] + '" style="padding:2px 9px;font-size:13.5px;min-height:32px">' + o[1] + '</button>'; }).join('') + '</div></td></tr>'; }).join('') + '</table></div>';
   t += '</div><div><div class="task"><div class="q">Welche Lernstrategie hat dir in dieser Reihe am meisten geholfen? Woran merkst du das?</div><textarea id="hs" class="fill" rows="2"></textarea></div>';
   t += '<div class="task"><div class="q">Wenn ich das nächste Mal ein Thema lerne, will ich …</div><textarea id="nm" class="fill" rows="2"></textarea></div>';
   var ok = 0, ges = 0, cmok = 0, cmg = 0, fertig = 0;
@@ -43,6 +47,7 @@
   t += '<div class="box yellow"><b>Feedback zur Reihe</b><p style="margin:4px 0 0">Deine Lehrkraft gibt dir dafür einen anonymen Bogen. Sichere jetzt deinen Lernstand (☰ → »Lernstand speichern«) und gib die Datei ab.</p></div></div></div>';
   sc.innerHTML = t;
   KR.$all('.chips[data-i]', sc).forEach(function(c){ c.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; R.ampelNachher[c.getAttribute('data-i')] = b.getAttribute('data-v'); c.innerHTML = ampel(b.getAttribute('data-v')); KR.speichern(); }; });
+  KR.$all('[data-tz]', sc).forEach(function(c){ c.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; R.teilzielStand[c.getAttribute('data-tz')] = b.getAttribute('data-v'); KR.$all('.chip', c).forEach(function(x){ x.classList.toggle('on', x === b); }); KR.speichern(); }; });
   KR.$('#ze').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; R.zielErreicht = b.getAttribute('data-v'); KR.$all('#ze .chip').forEach(function(x){ x.classList.toggle('on', x === b); }); KR.speichern(); };
   [['zw','zielWeil'],['hs','hilfreicheStrategie'],['nm','vorsatz']].forEach(function(p){ var x = KR.$('#' + p[0]); x.value = R[p[1]] || ''; x.oninput = function(){ R[p[1]] = x.value; KR.speichern(); };
     if (window.EDITOR){ var r = KR.h('div', {class:'ed-zeile'}); r.appendChild(EDITOR.knopf(x, x.closest('.task').querySelector('.q').textContent)); x.parentNode.insertBefore(r, x.nextSibling); } });

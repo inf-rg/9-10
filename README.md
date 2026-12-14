@@ -33,6 +33,7 @@ Materialien für das Wahlpflichtfach Mathematik-Informatik. Die Seiten laufen im
 | `assets/js/concept-map.js` | Concept Map: Begriffe legen, ziehen, beschriftet verbinden |
 | `assets/js/editor.js` | Editor-Fenster zu jedem Textfeld (Knopf »✎ Editor«): fett, kursiv, unterstrichen, Listen, Tabellen; beim Schließen wird der Text als lesbare Textschreibweise (`**fett**`, `- Liste`, `| Tabelle |`) ins Textfeld geschrieben |
 | `assets/js/diagramm.js`, `assets/css/diagramm.css` | Diagramm-Editoren für Stunde 3 im eigenen Fenster: Struktogramm (Nassi-Shneiderman) oder Programmablaufplan (Anweisung, Ein-/Ausgabe, Schleife, Verzweigung); Lehrkraft-Ansicht zeigt beide Diagramme und eine Textfassung |
+| `assets/js/srl.js` | Seite »Mein Lernprozess« nach dem Vorbild von inf-rg/5-6: Stunde 6 vollständig (Emotionen, Ziel und Teilziele, Motivation), Stunde 9 nur Motivation; Rückblick im Abschluss |
 
 ### Lösungen
 

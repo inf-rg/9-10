@@ -218,3 +218,50 @@ td.ed-zelle textarea{padding-right:34px}
 .digital>.btn{margin-bottom:6px}
 .digital.offen .digital-inhalt{border-top:2px dashed var(--line);padding-top:10px;margin-top:4px}
 
+
+/* SRL-Seite »Mein Lernprozess« (Stunde 6 und 9), nach dem Vorbild der Ozobot-Lernkarten */
+.srl.voll{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:14px;align-items:start}
+.srl.nurmot{max-width:620px}
+.srl-sp{position:relative;border-radius:10px;padding-top:34px}
+.srl-sp h3{margin:0;color:#fff;font-size:18px;padding:8px 12px;border-radius:8px 8px 0 0}
+.srl-sp .srl-body{padding:10px 12px 12px;border-radius:0 0 8px 8px}
+.srl-sp.emo h3{background:#943634}.srl-sp.emo .srl-body{background:#f2dcdb}
+.srl-sp.mot h3{background:#215968}.srl-sp.mot .srl-body{background:#dce6f2}
+.srl-ico{position:absolute;top:-4px;left:10px;width:46px;height:46px}
+.srl-sp h3{padding-left:64px}
+.srl-q{font-weight:800;color:var(--deep);margin:10px 0 5px;font-size:15px}
+.srl-q:first-child{margin-top:0}
+.srl-lbl{font-size:12.5px;font-weight:700;color:var(--grey);min-height:16px;margin-top:2px}
+.srl-faces{display:flex;gap:6px}
+.srl-faces button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.srl-faces svg{width:44px;height:44px}
+.srl-faces circle{fill:#fff;stroke:#b06a68;stroke-width:2}
+.srl-faces circle.a{fill:#b06a68;stroke:none}
+.srl-faces path{fill:none;stroke:#b06a68;stroke-width:2.4;stroke-linecap:round}
+.srl-faces button.on circle:not(.a){fill:#ffc928;stroke:#943634;stroke-width:3}
+.srl-grp{display:flex;flex-wrap:wrap;gap:5px;padding:6px;border-radius:8px;margin-bottom:6px;border-left:4px solid}
+.srl-grp.neg{background:#fbe9e8;border-color:#c0392b}.srl-grp.pos{background:#e6f5eb;border-color:#2f9e55}.srl-grp.neu{background:#eef1f5;border-color:#9aa9b9}
+.srl-grp button{border:1.5px solid #c9b3b2;background:#fff;border-radius:16px;padding:4px 10px;font:700 13.5px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.srl-grp.pos button{border-color:#9fd0ae}.srl-grp.neu button{border-color:#c3ccd7}
+.srl-grp button.on{background:#943634;border-color:#943634;color:#fff}
+.srl-grp.pos button.on{background:#2f9e55;border-color:#2f9e55}.srl-grp.neu button.on{background:#5b6f86;border-color:#5b6f86}
+.srl-skala{display:flex;gap:8px}
+.srl-skala button{width:42px;height:42px;border-radius:50%;border:2px solid #215968;background:#fff;color:#215968;font:900 17px Nunito,sans-serif;cursor:pointer}
+.srl-skala button.on{background:#215968;color:#fff}
+.srl-tipp{margin-top:10px;background:#fff;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.35;border-left:4px solid var(--acc)}
+.srl-ok{margin-top:10px;font-weight:800;color:var(--green)}
+.srl-ta{width:100%;box-sizing:border-box;margin-top:2px}
+.srl-mitte{border:2.5px dashed var(--ink);border-radius:18px;padding:10px 14px 14px;background:#fff}
+.srl-mitte h3{text-align:center;margin:0 0 8px;font-size:21px;letter-spacing:.5px;color:var(--ink)}
+.srl-ziel{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.srl-ziel img{width:46px;height:46px}
+.srl-ziel b{font-size:17px;display:block}
+.srl-ziel small{font-size:12.5px;color:var(--grey);font-weight:700}
+.srl-teil{margin:4px 0 6px;padding-left:22px}
+.srl-teil li{margin-bottom:5px}
+.srl-teil input{width:100%;box-sizing:border-box}
+.srl-plus{padding:4px 10px;min-height:32px;font-size:13.5px;border-style:dashed}
+.srl-zyklus{display:flex;justify-content:space-between;margin-top:12px;opacity:.7}
+.srl-zyklus span{display:flex;flex-direction:column;align-items:center;gap:2px;width:33%;font-size:11.5px;font-weight:800;text-align:center;color:var(--grey)}
+.srl-zyklus img{width:32px;height:32px}
+html.klein .srl.voll,html.hoch .srl.voll{grid-template-columns:1fr}

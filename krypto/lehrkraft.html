@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lehrkraft-Ansicht – Geheim ist geheim?</title>
-<link href="assets/css/fonts.css?v=20261214v" rel="stylesheet">
-<link href="assets/css/diagramm.css?v=20261214v" rel="stylesheet">
+<link href="assets/css/fonts.css?v=20261214x" rel="stylesheet">
+<link href="assets/css/diagramm.css?v=20261214x" rel="stylesheet">
 <style>
 :root{--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--line:#d5dee8;--green:#2f9e55;--red:#c0392b;--orange:#f58220;--grey:#5b6f86}
 *{box-sizing:border-box}
@@ -40,11 +40,12 @@ textarea{width:100%;min-height:50px}
     <div class="small" style="margin-top:6px">Die Dateien werden nur in diesem Browser gelesen. Es wird nichts gespeichert oder hochgeladen.</div></div>
   <div id="out"></div>
 </main>
-<script src="assets/js/basis.js?v=20261214v"></script>
-<script src="assets/js/daten.js?v=20261214v"></script>
-<script src="assets/js/editor.js?v=20261214v"></script>
-<script src="assets/js/diagramm.js?v=20261214v"></script>
-<script src="assets/js/aufgaben.js?v=20261214v"></script>
+<script src="assets/js/basis.js?v=20261214x"></script>
+<script src="assets/js/daten.js?v=20261214x"></script>
+<script src="assets/js/editor.js?v=20261214x"></script>
+<script src="assets/js/diagramm.js?v=20261214x"></script>
+<script src="assets/js/srl.js?v=20261214x"></script>
+<script src="assets/js/aufgaben.js?v=20261214x"></script>
 <script>
 (function(){
   'use strict';
@@ -95,7 +96,7 @@ textarea{width:100%;min-height:50px}
           t += '<td class="c">' + (!kk ? '–' : (kk.fertig ? '<span class="ok">✔</span>' : '<span class="w">…</span>') + '<div class="small">' + p.ok + '/' + p.gesamt + ' · CM ' + cmStand(s, K) + '</div>') + '</td>';
         });
         var gv = 0, gn = 0; Object.keys(R.ampelVorher || {}).forEach(function(i){ if (R.ampelVorher[i] === 's') gv++; }); Object.keys(R.ampelNachher || {}).forEach(function(i){ if (R.ampelNachher[i] === 's') gn++; });
-        t += '<td class="c">' + hil + '</td><td class="c">' + gv + ' → ' + gn + ' von 10</td><td>' + esc(R.ziel || '') + (R.zielErreicht ? '<div class="small">erreicht: ' + esc(R.zielErreicht) + '</div>' : '') + '</td><td class="small">' + esc((s.d.geaendert || '').slice(0, 16).replace('T', ' ')) + '</td></tr>';
+        t += '<td class="c">' + hil + '</td><td class="c">' + gv + ' → ' + gn + ' von 10</td><td>' + esc(R.ziel || '') + (R.zielErreicht ? '<div class="small">erreicht: ' + esc(R.zielErreicht) + '</div>' : '') + ((R.teilziele || []).filter(function(z){ return z && z.trim(); }).length ? '<div class="small">Teilziele: ' + R.teilziele.map(function(z, i){ return z && z.trim() ? esc(z) + ((R.teilzielStand || {})[i] ? ' (' + {ja:'erreicht',teil:'teilweise',nein:'noch nicht'}[R.teilzielStand[i]] + ')' : '') : ''; }).filter(String).join(' · ') + '</div>' : '') + '</td><td class="small">' + esc((s.d.geaendert || '').slice(0, 16).replace('T', ' ')) + '</td></tr>';
       });
       return t + '</table><p class="small">Je Stunde: ✔ abgeschlossen · … begonnen · Zahlen = gelöste Prüfaufgaben und neue Begriffe, die in der Concept Map verwendet wurden.</p>';
     },
@@ -118,7 +119,8 @@ textarea{width:100%;min-height:50px}
       return t;
     },
     strat: function(){
-      var t = '<table><tr><th>Name</th>' + DATEN.KARTEN.filter(function(x){ return x.strategien; }).map(function(x){ return '<th>' + x.n + ': ' + esc(x.titel) + '</th>'; }).join('') + '<th>Strategiekarte (Stunde 6)</th></tr>';
+      var SRLK = DATEN.KARTEN.filter(function(x){ return x.srl; });
+      var t = '<table><tr><th>Name</th>' + DATEN.KARTEN.filter(function(x){ return x.strategien; }).map(function(x){ return '<th>' + x.n + ': ' + esc(x.titel) + '</th>'; }).join('') + '<th>Strategiekarte (Stunde 6)</th>' + SRLK.map(function(x){ return '<th>Mein Lernprozess – ' + x.n + ': ' + esc(x.titel) + '</th>'; }).join('') + '</tr>';
       SUS.forEach(function(s){
         t += '<tr><td><b>' + esc(name(s)) + '</b></td>';
         DATEN.KARTEN.filter(function(x){ return x.strategien; }).forEach(function(K){
@@ -126,7 +128,9 @@ textarea{width:100%;min-height:50px}
           t += '<td>' + (p.strategie ? '<b>' + esc(DATEN.STRATEGIEN[p.strategie].name) + '</b>' : '–') + (p.warum ? '<div class="small">' + esc(p.warum) + '</div>' : '') + (r.wirkung ? '<div>wirkte: ' + esc(r.wirkung) + '</div>' : '') + (r.weiter ? '<div>nächstes Mal: ' + esc(r.weiter) + (r.wie ? ' – ' + esc(r.wie) : '') + '</div>' : '') + '</td>';
         });
         var sk = s.d.strategiekarte || {};
-        t += '<td>' + WR.map(function(x){ var v = sk[x[0]]; return v ? '<div class="antwort"><b>' + x[1] + ':</b> passt, wenn ' + EDITOR.zuHtml(v.passt || '…') + ' nicht, wenn ' + EDITOR.zuHtml(v.nicht || '…') + '</div>' : ''; }).join('') + '</td></tr>';
+        t += '<td>' + WR.map(function(x){ var v = sk[x[0]]; return v ? '<div class="antwort"><b>' + x[1] + ':</b> passt, wenn ' + EDITOR.zuHtml(v.passt || '…') + ' nicht, wenn ' + EDITOR.zuHtml(v.nicht || '…') + '</div>' : ''; }).join('') + '</td>';
+        SRLK.forEach(function(K){ var kk = k(s, K.n) || {}; t += '<td class="small">' + (SRL.kurz(kk.srl) || '–') + '</td>'; });
+        t += '</tr>';
       });
       return t + '</table>';
     },

@@ -1,7 +1,8 @@
 /* Ablauf einer Lernkarte (karten/karte.html?n=1 … 9).
    Schritte: Start · (Plan) · Aufgaben · Concept Map · Abschluss.
    SRL bewusst knapp: Plan mit Strategiewahl nur, wo die Stunde Strategien hat; Rückblick auf die Strategie
-   im Abschluss; Ich-kann-Ampel nur zu Beginn (Karte 1) und am Ende der Reihe; Concept Map in jeder Stunde.
+   im Abschluss; Ich-kann-Ampel, Reihenziel und Teilziele nur zu Beginn (Karte 1) und am Ende der Reihe;
+   Seite »Mein Lernprozess« (srl.js) nur in Stunde 6 (ganz) und 9 (Motivation); Concept Map in jeder Stunde.
    Lizenz: CC BY-NC-SA 4.0, Carsten Reinhardt, Rhein-Gymnasium Köln. */
 (function(){
   'use strict';
@@ -12,7 +13,7 @@
   var STEPS = [];
 
   STEPS.push({ art:'start', titel:'Start' });
-  if (K.start || K.strategien) STEPS.push({ art:'plan', titel:'Plan' });
+  if (K.start || K.strategien || K.srl) STEPS.push({ art:'plan', titel:'Plan' });
   K.schritte.forEach(function(s, i){ STEPS.push({ art:'aufgabe', titel:s.titel, i:i }); });
   STEPS.push({ art:'cm', titel:'Concept Map' });
   STEPS.push({ art:'ende', titel:'Abschluss' });
@@ -118,6 +119,7 @@
   /* ---------- Plan ---------- */
   function zeigePlan(sc){
     if (!S.plan) S.plan = {};
+    if (K.srl && window.SRL){ SRL.seite(sc, S, K); return; }
     sc.appendChild(h('h2', null, K.start ? 'Start der Reihe' : 'Mein Plan'));
     if (K.start){
       if (!L.reihe.ampelVorher) L.reihe.ampelVorher = {};
@@ -129,6 +131,15 @@
       var zt = h('div', {class:'task'}, '<div class="q">Mein persönliches Ziel für diese Reihe</div><p class="small">Ein gutes Ziel ist individuell, in Teilziele einteilbar, realistisch und nicht zu leicht. Beispiel: »Ich will am Ende einen Caesar-Text ohne Schlüssel in unter 10 Minuten knacken können.«</p><textarea id="ziel" class="fill" rows="2"></textarea>');
       sc.appendChild(zt); var ta = $('#ziel'); ta.value = L.reihe.ziel || ''; ta.oninput = function(){ L.reihe.ziel = ta.value; KR.speichern(); };
       editorKnopf(ta, 'Mein persönliches Ziel für diese Reihe');
+      if (!L.reihe.teilziele || !L.reihe.teilziele.length) L.reihe.teilziele = [''];
+      var tzb = h('div', {class:'task'}); zt.appendChild(tzb);
+      (function teile(){
+        tzb.innerHTML = '<div class="q">Sehe ich Teilziele?</div><p class="small" style="margin:0 0 6px">Teile dein Ziel in kleinere Schritte. Am Ende der Reihe hakst du sie ab.</p><ol class="srl-teil">' +
+          L.reihe.teilziele.map(function(z, i){ return '<li><input type="text" data-i="' + i + '" value="' + esc(z) + '" placeholder="' + (i ? 'Weiteres Teilziel …' : 'Mein erstes Teilziel …') + '"></li>'; }).join('') + '</ol>' +
+          (L.reihe.teilziele.length < 5 ? '<button class="btn ghost" id="tzplus">+ weiteres Teilziel</button>' : '');
+        $all('input[data-i]', tzb).forEach(function(x){ x.oninput = function(){ L.reihe.teilziele[+x.getAttribute('data-i')] = x.value; KR.speichern(); }; });
+        var pl = $('#tzplus', tzb); if (pl) pl.onclick = function(){ L.reihe.teilziele.push(''); KR.speichern(); teile(); var a = $all('input[data-i]', tzb); a[a.length - 1].focus(); };
+      })();
       return;
     }
     var vorschlag = letzteRegulation();
@@ -191,6 +202,9 @@
       $('#rk', box).onclick = wahl('wirkung', '#rk'); $('#rw', box).onclick = wahl('weiter', '#rw');
       var wi = $('#rwie', box); wi.value = S.rueck.wie || ''; wi.oninput = function(){ S.rueck.wie = wi.value; KR.speichern(); };
     }
+    // Rückblick SRL (Stunde 6 und 9)
+    if (K.srl && window.SRL){ var sb = h('div', {class:'task'}); SRL.rueckblick(sb, S, K); li.appendChild(sb); }
+    var rechts = (K.strategien || K.srl) ? re : li;
     // Überblick
     var pr = AUFGABEN.pruefStand(K, S), cm = CM.stand(n, K.begriffe);
     var ub = '<div class="box"><b>Dein Stand</b><ul style="margin:6px 0 0;padding-left:20px">' +
@@ -199,14 +213,14 @@
       '<li>Hilfe genutzt: ' + (S.hilfe.length ? S.hilfe.length + '-mal' : 'nein') + '</li></ul></div>';
     ub += '<div class="box"><b>Das hast du heute gelernt</b><ul class="kann">' + K.kann.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
     if (rueckmeldung()) ub += '<div class="box green"><b>Rückmeldung deiner Lehrkraft</b><p style="margin:4px 0 0">' + esc(rueckmeldung()) + '</p></div>';
-    (K.strategien ? re : li).appendChild(h('div', null, ub));
+    rechts.appendChild(h('div', null, ub));
     var fin = h('div', {class:'task' + (S.fertig ? ' ok' : '')});
     function fz(){
       fin.innerHTML = S.fertig ? '<div class="q">✔ Thema abgeschlossen</div><p class="small">Du kannst jederzeit zurückkehren und weiterarbeiten.</p>'
         : '<div class="q">Fertig für heute?</div>' + (cm.ok < cm.gesamt ? '<p class="small">Tipp: Baue vorher noch die neuen Begriffe in deine Concept Map ein.</p>' : '') + '<button class="btn or" id="fertig">Thema abschließen ✔</button>';
       var b = $('#fertig', fin); if (b) b.onclick = function(){ S.fertig = true; S.zeit.ende = new Date().toISOString(); KR.sofort(); fin.className = 'task ok'; fz(); stepNav(); };
     }
-    fz(); (K.strategien ? re : li).appendChild(fin);
+    fz(); rechts.appendChild(fin);
   }
   function ch(opts, v){ return opts.map(function(o){ var id = typeof o === 'string' ? o : o[0], lab = typeof o === 'string' ? o : o[1]; return '<button class="chip' + (v === id ? ' on' : '') + '" data-v="' + id + '">' + esc(lab) + '</button>'; }).join(''); }
   function wahl(feld, sel){ return function(e){ var b = e.target.closest('button'); if (!b) return; S.rueck[feld] = b.getAttribute('data-v'); $all(sel + ' .chip').forEach(function(x){ x.classList.toggle('on', x === b); }); KR.speichern(); }; }

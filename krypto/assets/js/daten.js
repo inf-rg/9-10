@@ -267,6 +267,7 @@ var DATEN = (function(){
     kann:['Ich kann erklären, warum ein großer Schlüsselraum allein keine Sicherheit garantiert.',
           'Ich kann für einen Geheimtext begründet eine passende Strategie wählen und überprüfen, ob sie gewirkt hat.'],
     einstieg:'<p class="lead">Behauptung: »Mit 400 Quadrillionen Schlüsseln ist meine Geheimschrift unknackbar.«</p><p>Stimmst du zu? Halte deine Meinung fest – am Ende der Stunde schauen wir noch einmal darauf.</p>',
+    srl:'voll', srlZiel:{ zielPh:'Mein Ziel: Ich möchte heute … (z. B. drei der vier Texte knacken und für jeden begründen, welche Strategie passt)' },
     schritte:[
       { titel:'Viele Schlüssel = sicher?', bloecke:[
         {t:'wahl', id:'k6.meinung', q:'Meine erste Meinung zur Behauptung:', opts:[['ja','stimme zu'],['teils','teils'],['nein','stimme nicht zu']], frei:true},
@@ -399,6 +400,7 @@ var DATEN = (function(){
     leitfrage:'Sollen Behörden einen Generalschlüssel für verschlüsselte Chats bekommen?',
     kann:['Ich kann ein begründetes Urteil mit Fachargumenten aus der Reihe formulieren.'],
     einstieg:'<p class="lead">In einem Land wird diskutiert, ob Messenger-Anbieter einen Generalschlüssel einbauen müssen.</p><p>Mit ihm könnten Polizei und Geheimdienste bei Verdacht auf schwere Straftaten verschlüsselte Chats mitlesen. Befürworter verweisen auf Ermittlungen gegen Kriminelle, die Messenger nutzen. Kritiker warnen vor Risiken für alle Nutzerinnen und Nutzer.</p>',
+    srl:'motivation', srlHinweis:'Heute schreibst du ein begründetes Urteil. Bevor du loslegst: Wie steht es um deine Motivation?',
     schritte:[
       { titel:'Argumente sammeln', bloecke:[
         {t:'tabelle', id:'k9.argumente', q:'Sammle Argumente dafür und dagegen. Jedes Argument soll sich auf etwas stützen, das du in dieser Reihe gelernt hast.', cols:['Argument','dafür / dagegen','Fachlicher Bezug'],
