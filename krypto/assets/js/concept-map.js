@@ -109,8 +109,8 @@ var CM = (function(){
       wahl = null; speichern(); zeichnen(); seite();
     }
     function eingabe(titel, ph, fertig, mehrzeilig, start, knopf){
-      var feld = mehrzeilig ? '<textarea id="cmin" rows="5" maxlength="300" placeholder="' + esc(ph) + '" style="width:100%"></textarea>'
-                            : '<input type="text" id="cmin" placeholder="' + esc(ph) + '" style="flex:1" maxlength="60">';
+      var feld = mehrzeilig ? '<textarea id="cmin" autocapitalize="off" autocomplete="off" rows="5" maxlength="300" placeholder="' + esc(ph) + '" style="width:100%"></textarea>'
+                            : '<input type="text" id="cmin" autocapitalize="off" autocomplete="off" placeholder="' + esc(ph) + '" style="flex:1" maxlength="60">';
       var d = KR.dialog('<h2>' + esc(titel) + '</h2><div class="row"' + (mehrzeilig ? ' style="flex-direction:column;align-items:stretch"' : '') + '>' + feld +
         '<button class="btn or" id="cmok"' + (mehrzeilig ? ' style="align-self:flex-end"' : '') + '>' + (knopf || 'Hinzufügen') + '</button></div>');
       var i = $('#cmin', d.el); if (start) i.value = start; i.focus();
@@ -129,7 +129,7 @@ var CM = (function(){
       var ka = knoten(a), kb = knoten(b);
       var d = KR.dialog('<h2>Verbindung</h2><p class="lead"><b>' + esc(ka.text) + '</b> … <b>' + esc(kb.text) + '</b></p><p class="small">Wähle ein Verbindungswort oder schreibe ein eigenes. Die Verbindung liest man in Pfeilrichtung.</p>' +
         '<div class="chips" id="ww">' + DATEN.WOERTER.map(function(w){ return '<button class="chip' + (alt && alt.wort === w ? ' on' : '') + '">' + esc(w) + '</button>'; }).join('') + '</div>' +
-        '<div class="row" style="margin-top:10px"><input type="text" id="wwe" placeholder="eigenes Verbindungswort" style="flex:1" maxlength="40"><button class="btn or" id="wwok">Übernehmen</button></div>' +
+        '<div class="row" style="margin-top:10px"><input type="text" id="wwe" autocapitalize="off" autocomplete="off" placeholder="eigenes Verbindungswort" style="flex:1" maxlength="40"><button class="btn or" id="wwok">Übernehmen</button></div>' +
         (alt ? '<div class="row" style="margin-top:12px"><button class="btn ghost" id="wwdreh">Richtung umdrehen</button><button class="btn ghost" id="wwdel" style="color:var(--red)">Verbindung löschen</button></div>' : ''));
       function setze(w){
         if (alt){ alt.wort = w; }
