@@ -215,5 +215,11 @@ var CM = (function(){
     speichern(); seite(); zeichnen(); werkzeuge(); einpassen(); setTimeout(einpassen, 0);
   }
 
-  return { mount:mount, stand:stand, daten:daten };
+  /* Wurde die Concept Map in dieser Stunde bearbeitet (Karte gelegt oder Verbindung gezogen)? */
+  function bearbeitet(n){
+    var D = daten();
+    return D.knoten.some(function(k){ return k.karte === n && k.art !== 'zentrum'; }) || D.kanten.some(function(e){ return e.karte === n; });
+  }
+
+  return { mount:mount, stand:stand, daten:daten, bearbeitet:bearbeitet };
 })();

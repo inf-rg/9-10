@@ -31,8 +31,11 @@
     var nav = $('#steps'); nav.innerHTML = '';
     STEPS.forEach(function(st, i){
       var klein = document.documentElement.classList.contains('klein');
-      var b = h('button', { title:st.titel, 'aria-label':'Schritt ' + (i+1) + ': ' + st.titel }, i === cur && !klein ? esc(st.titel) : String(i + 1));
-      if (i === cur) b.className = 'cur'; else if (S.besucht && S.besucht[i]) b.className = 'done';
+      // Der Schritt »Concept Map« behält seinen Namen, sobald die Map in dieser Stunde bearbeitet wurde
+      var cmFertig = st.art === 'cm' && CM.bearbeitet(n);
+      var text = (i === cur || cmFertig) && !klein ? esc(st.titel) + (cmFertig ? ' ✔' : '') : (cmFertig ? 'CM ✔' : String(i + 1));
+      var b = h('button', { title:st.titel, 'aria-label':'Schritt ' + (i+1) + ': ' + st.titel }, text);
+      if (i === cur) b.className = 'cur'; else if (cmFertig || (S.besucht && S.besucht[i])) b.className = 'done';
       b.onclick = function(){ gehe(i); };
       nav.appendChild(b);
     });
